@@ -67,6 +67,7 @@ class BagSession {
 public:
   using Callback = std::function<bool(const TopicPlan&, const MessageView&, std::span<const std::byte> cdr)>;
   using ErrorCallback = std::function<void(const TopicPlan&, const std::exception&)>;
+  using TopicSelector = std::function<bool(const TopicPlan&)>;
 
   explicit BagSession(const std::filesystem::path& bag, SessionOptions options = {});
   ~BagSession();
@@ -82,9 +83,10 @@ public:
   [[nodiscard]] std::string ros2_definition(const TopicPlan& topic) const;
 
   /// Reads convertible topics in timestamp order and hands each message over as CDR. Messages
-  /// that fail to translate go to `on_error` and are skipped. Return false to stop.
+  /// that fail to translate go to `on_error` and are skipped. Return false to stop. Topics
+  /// rejected by `select` are not even decompressed.
   void read(std::optional<Time> start, std::optional<Time> end, const Callback& callback,
-            const ErrorCallback& on_error = {}) const;
+            const ErrorCallback& on_error = {}, const TopicSelector& select = {}) const;
 
 private:
   /// Makes sure the ROS2 registry knows `ros1_type`'s ROS2 counterpart, deriving it (and its

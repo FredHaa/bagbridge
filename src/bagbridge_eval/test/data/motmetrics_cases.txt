@@ -1,0 +1,9693 @@
+# CLEAR-MOT reference cases generated with motmetrics 1.2.0 (see scripts/gen_mot_cases.py)
+case readme
+frame
+o 1 2
+h 1 2 3
+d 0.1 nan 0.3
+d 0.5 0.2 0.3
+frame
+o 1 2
+h 1
+d 0.2
+d 0.4
+frame
+o 1 2
+h 1 3
+d 0.6 0.2
+d 0.1 0.6
+frame
+o 
+h 
+frame
+o 2
+h 
+d 
+event MATCH 1 1 0.1
+event MATCH 2 2 0.2
+event FP - 3 nan
+event MATCH 1 1 0.2
+event MISS 2 - nan
+event MATCH 1 1 0.6
+event SWITCH 2 3 0.6
+event MISS 2 - nan
+metrics num_frames=5 num_switches=1 num_misses=2 num_false_positives=1 num_unique_objects=2 mostly_tracked=1 num_fragmentations=1 num_matches=4 num_objects=7 motp=0.33999999999999997 mota=0.4285714285714286
+case random_0
+frame
+o 1 2
+h 100 103
+d 0.835277 1.335229
+d 1.660492 2.377986
+frame
+o 0 2 3
+h 101 102
+d 2.751503 1.542353
+d 0.742545 nan
+d 2.076096 1.108609
+frame
+o 0 2 3
+h 
+d 
+d 
+d 
+frame
+o 0 1 2 3
+h 101 103
+d 0.969109 2.449014
+d 2.936244 1.815169
+d 2.029351 1.32094
+d 1.207495 nan
+frame
+o 1 2 3
+h 102
+d 2.71175
+d 0.43638
+d 2.783717
+frame
+o 0 1 3
+h 101 102 103
+d nan 1.403191 0.96649
+d 0.075591 0.091051 nan
+d 1.973282 1.57122 1.032632
+frame
+o 0 1 2 3
+h 102
+d nan
+d 2.43158
+d nan
+d 2.445769
+frame
+o 0 1 3
+h 101 102 103
+d 1.038184 1.719998 0.814574
+d 1.333435 1.546568 2.689622
+d 1.741959 2.634564 2.768279
+frame
+o 0 1 2
+h 100
+d 2.914682
+d 1.194827
+d 0.152112
+frame
+o 0 3
+h 101
+d 2.884053
+d 1.884303
+frame
+o 0 1 2 3
+h 103
+d 2.40611
+d 1.569912
+d 0.139957
+d nan
+frame
+o 0 1 2 3
+h 101 103
+d 0.063226 2.815024
+d 2.434762 1.832252
+d 1.723184 nan
+d 2.880213 0.152129
+frame
+o 0 1 2 3
+h 101
+d nan
+d 2.647862
+d 1.720924
+d 1.828003
+frame
+o 0 1 2
+h 101
+d 0.484537
+d nan
+d 0.644029
+frame
+o 0 2 3
+h 100 102 103
+d nan 2.491658 1.115172
+d 0.645173 0.989557 0.244594
+d 1.737164 0.23264 0.393237
+frame
+o 0 1 2
+h 100 101
+d 1.30444 1.126122
+d 0.290423 2.329421
+d 2.022603 0.192636
+frame
+o 0 2 3
+h 103
+d 2.398611
+d 2.162918
+d 2.81754
+frame
+o 2 3
+h 100
+d 1.134541
+d 0.100018
+frame
+o 1 2 3
+h 101
+d 0.413448
+d 2.978847
+d nan
+frame
+o 0 3
+h 100 102 103
+d 1.338819 0.571672 0.651585
+d 0.202811 0.097675 0.936692
+frame
+o 0 1 2
+h 102 103
+d 0.374719 nan
+d 0.369401 2.581427
+d 0.551111 0.797595
+frame
+o 0 1 2 3
+h 101
+d 0.408926
+d nan
+d 2.824774
+d 2.909723
+frame
+o 0 1 2
+h 100 101 103
+d 1.39519 2.282879 2.283209
+d 2.54908 2.207049 0.502922
+d 0.497512 1.789929 2.809929
+frame
+o 0 1 2
+h 102
+d 1.931044
+d 1.300474
+d 2.076363
+frame
+o 1 2 3
+h 102
+d nan
+d 1.406009
+d 2.161334
+frame
+o 0 1 2 3
+h 102 103
+d 1.652241 nan
+d 0.666591 2.636073
+d 1.362872 2.121946
+d 2.421137 1.861156
+frame
+o 1 2 3
+h 101 103
+d 2.266371 1.014098
+d 1.142888 2.355721
+d 2.138673 nan
+frame
+o 0 2 3
+h 103
+d 0.877926
+d 1.292235
+d 1.057656
+frame
+o 0 1 2
+h 101 102
+d 2.056623 nan
+d 0.938895 0.594063
+d 2.484147 1.421016
+frame
+o 1 2 3
+h 100 101
+d nan 2.45229
+d 0.187362 0.738491
+d 1.129868 0.774405
+frame
+o 0 1 2 3
+h 101 102 103
+d nan 2.315509 0.586717
+d nan 2.304765 2.769553
+d 1.86272 2.250775 0.771025
+d 1.467742 nan 1.91947
+frame
+o 0 1 2 3
+h 101 102 103
+d 0.045218 0.488767 2.377322
+d 1.851386 1.252787 0.482745
+d 2.680473 0.148342 1.801043
+d 0.641495 2.658591 nan
+frame
+o 0 1
+h 
+d 
+d 
+frame
+o 0 2 3
+h 101
+d 2.554443
+d 1.010054
+d nan
+frame
+o 0 1 2 3
+h 101
+d 1.20976
+d nan
+d 0.736428
+d nan
+frame
+o 1 2 3
+h 101 103
+d 0.35277 0.105653
+d 2.539865 nan
+d 2.294079 0.938391
+frame
+o 0 1 3
+h 103
+d 2.095278
+d 0.079357
+d 2.140801
+frame
+o 0 1 2 3
+h 101 102 103
+d nan 0.813319 0.189197
+d 0.643188 2.767583 1.716745
+d 0.225326 nan 1.422456
+d 0.199742 2.595936 0.017167
+frame
+o 0 1 3
+h 100 102 103
+d 0.959672 nan 0.460121
+d nan 2.860727 1.941344
+d 1.713369 1.767855 1.651412
+frame
+o 0 1 2 3
+h 102
+d 1.209053
+d 1.116841
+d 2.059981
+d 0.321075
+frame
+o 2 3
+h 100 103
+d 0.577484 2.764771
+d nan 1.461088
+frame
+o 0 1 2 3
+h 100 103
+d 0.932779 0.038164
+d 0.486931 1.985267
+d 0.496193 nan
+d 0.157175 0.390315
+frame
+o 0 1 2 3
+h 100 101 103
+d 2.264923 2.661372 0.931589
+d 0.759351 nan 1.807417
+d 0.437705 1.426394 nan
+d 2.087307 nan 0.309282
+frame
+o 0 1 3
+h 102
+d 1.691954
+d 2.035857
+d 0.470007
+frame
+o 1
+h 101 102
+d 1.118622 1.217673
+frame
+o 0 2 3
+h 100 101 102 103
+d 1.6935 2.407006 0.701319 0.911775
+d 1.122545 1.908905 0.31926 2.269336
+d 1.908124 nan 1.733875 1.044645
+frame
+o 0 1 2 3
+h 100 102 103
+d 2.974497 1.815877 2.850204
+d nan 1.803914 1.007728
+d 0.012852 nan 0.227661
+d 0.999816 nan nan
+frame
+o 1 2 3
+h 100 101
+d 0.279608 0.083798
+d 0.076302 nan
+d 0.301329 2.708424
+frame
+o 0 1 2
+h 103
+d 1.750925
+d 2.451396
+d 1.556456
+frame
+o 0 2 3
+h 103
+d 0.105907
+d 2.933092
+d 2.598229
+frame
+o 0 1 2 3
+h 100 101
+d 2.689945 0.841151
+d 1.511993 nan
+d nan 1.737491
+d nan 1.512314
+frame
+o 0 3
+h 100 101
+d 1.728175 2.453296
+d nan 0.583019
+frame
+o 0 2 3
+h 100 102 103
+d nan 1.144433 0.88751
+d 0.519258 2.880244 1.39617
+d 0.869513 0.861923 1.002034
+frame
+o 0 2
+h 101 102 103
+d 1.869411 nan 2.88676
+d 2.667724 0.53386 0.60817
+frame
+o 2 3
+h 100 102 103
+d nan 2.76721 nan
+d nan 0.403317 1.749981
+frame
+o 0 1 2 3
+h 100 101 102
+d 2.155998 2.683279 1.515485
+d 2.018283 nan nan
+d 0.087316 2.876683 nan
+d 0.640093 nan 1.777314
+event MATCH 1 103 1.335229
+event MATCH 2 100 1.660492
+event SWITCH 2 101 0.742545
+event MATCH 3 102 1.108609
+event MISS 0 - nan
+event MISS 0 - nan
+event MISS 2 - nan
+event MISS 3 - nan
+event MATCH 1 103 1.815169
+event MATCH 2 101 2.029351
+event MISS 0 - nan
+event MISS 3 - nan
+event MATCH 3 102 2.783717
+event MISS 1 - nan
+event MISS 2 - nan
+event MATCH 3 102 1.57122
+event MATCH 0 103 0.96649
+event SWITCH 1 101 0.075591
+event MATCH 3 102 2.445769
+event MISS 0 - nan
+event MISS 1 - nan
+event MISS 2 - nan
+event MATCH 0 103 0.814574
+event MATCH 1 101 1.333435
+event MATCH 3 102 2.634564
+event SWITCH 2 100 0.152112
+event MISS 0 - nan
+event MISS 1 - nan
+event SWITCH 3 101 1.884303
+event MISS 0 - nan
+event MATCH 0 103 2.40611
+event MISS 1 - nan
+event MISS 2 - nan
+event MISS 3 - nan
+event MATCH 0 103 2.815024
+event MATCH 1 101 2.434762
+event MISS 2 - nan
+event MISS 3 - nan
+event MATCH 1 101 2.647862
+event MISS 0 - nan
+event MISS 2 - nan
+event MISS 3 - nan
+event SWITCH 0 101 0.484537
+event MISS 1 - nan
+event MISS 2 - nan
+event MATCH 2 100 0.645173
+event SWITCH 0 103 1.115172
+event SWITCH 3 102 0.23264
+event MATCH 1 101 2.329421
+event MATCH 2 100 2.022603
+event MISS 0 - nan
+event MATCH 0 103 2.398611
+event MISS 2 - nan
+event MISS 3 - nan
+event MATCH 2 100 1.134541
+event MISS 3 - nan
+event MATCH 1 101 0.413448
+event MISS 2 - nan
+event MISS 3 - nan
+event MATCH 0 103 0.651585
+event MATCH 3 102 0.097675
+event FP - 100 nan
+event SWITCH 1 102 0.369401
+event SWITCH 2 103 0.797595
+event MISS 0 - nan
+event SWITCH 0 101 0.408926
+event MISS 1 - nan
+event MISS 2 - nan
+event MISS 3 - nan
+event MATCH 0 101 2.282879
+event MATCH 2 103 2.809929
+event SWITCH 1 100 2.54908
+event SWITCH 1 102 1.300474
+event MISS 0 - nan
+event MISS 2 - nan
+event MATCH 3 102 2.161334
+event MISS 1 - nan
+event MISS 2 - nan
+event MATCH 1 102 0.666591
+event MATCH 2 103 2.121946
+event MISS 0 - nan
+event MISS 3 - nan
+event MATCH 2 103 2.355721
+event SWITCH 3 101 2.138673
+event MISS 1 - nan
+event MATCH 2 103 1.292235
+event MISS 0 - nan
+event MISS 3 - nan
+event MATCH 0 101 2.056623
+event MATCH 1 102 0.594063
+event MISS 2 - nan
+event MATCH 3 101 0.774405
+event SWITCH 2 100 0.187362
+event MISS 1 - nan
+event MATCH 1 102 2.304765
+event MATCH 3 101 1.467742
+event SWITCH 0 103 0.586717
+event MISS 2 - nan
+event MATCH 0 103 2.377322
+event MATCH 1 102 1.252787
+event MATCH 3 101 0.641495
+event MISS 2 - nan
+event MISS 0 - nan
+event MISS 1 - nan
+event SWITCH 2 101 1.010054
+event MISS 0 - nan
+event MISS 3 - nan
+event MATCH 2 101 0.736428
+event MISS 0 - nan
+event MISS 1 - nan
+event MISS 3 - nan
+event MATCH 2 101 2.539865
+event SWITCH 1 103 0.105653
+event MISS 3 - nan
+event MATCH 0 103 2.095278
+event MISS 1 - nan
+event MISS 3 - nan
+event MATCH 0 103 0.189197
+event MATCH 2 101 0.225326
+event SWITCH 3 102 2.595936
+event MISS 1 - nan
+event MATCH 0 103 0.460121
+event MATCH 3 102 1.767855
+event MISS 1 - nan
+event FP - 100 nan
+event MATCH 3 102 0.321075
+event MISS 0 - nan
+event MISS 1 - nan
+event MISS 2 - nan
+event SWITCH 2 100 0.577484
+event SWITCH 3 103 1.461088
+event MATCH 0 103 0.038164
+event MATCH 2 100 0.496193
+event MISS 1 - nan
+event MISS 3 - nan
+event MATCH 0 103 0.931589
+event MATCH 2 100 0.437705
+event MISS 1 - nan
+event MISS 3 - nan
+event FP - 101 nan
+event SWITCH 3 102 0.470007
+event MISS 0 - nan
+event MISS 1 - nan
+event SWITCH 1 101 1.118622
+event FP - 102 nan
+event MATCH 0 103 0.911775
+event MATCH 2 100 1.122545
+event MATCH 3 102 1.733875
+event FP - 101 nan
+event MATCH 0 103 2.850204
+event MATCH 2 100 0.012852
+event SWITCH 1 102 1.803914
+event MISS 3 - nan
+event MATCH 2 100 0.076302
+event SWITCH 1 101 0.083798
+event MISS 3 - nan
+event MATCH 0 103 1.750925
+event MISS 1 - nan
+event MISS 2 - nan
+event MATCH 0 103 0.105907
+event MISS 2 - nan
+event MISS 3 - nan
+event SWITCH 0 101 0.841151
+event SWITCH 1 100 1.511993
+event MISS 2 - nan
+event MISS 3 - nan
+event MATCH 0 101 2.453296
+event MISS 3 - nan
+event FP - 100 nan
+event MATCH 2 100 0.519258
+event MATCH 3 102 0.861923
+event SWITCH 0 103 0.88751
+event MATCH 0 103 2.88676
+event SWITCH 2 102 0.53386
+event FP - 101 nan
+event MATCH 2 102 2.76721
+event SWITCH 3 103 1.749981
+event FP - 100 nan
+event MATCH 1 100 2.018283
+event SWITCH 0 102 1.515485
+event SWITCH 2 101 2.876683
+event MISS 3 - nan
+metrics num_frames=56 num_switches=31 num_misses=78 num_false_positives=8 num_unique_objects=4 mostly_tracked=0 num_fragmentations=40 num_matches=65 num_objects=174 motp=1.3347242604166667 mota=0.3275862068965517
+case random_1
+frame
+o 0 3
+h 100
+d 1.888572
+d 2.59159
+frame
+o 0 1 2 3
+h 
+d 
+d 
+d 
+d 
+frame
+o 0 1 3
+h 100
+d 2.337976
+d 1.918882
+d 1.54902
+frame
+o 1 2 3
+h 
+d 
+d 
+d 
+frame
+o 0 1 2
+h 
+d 
+d 
+d 
+frame
+o 0 2 3
+h 100
+d nan
+d 0.556363
+d 0.9141
+frame
+o 0 3
+h 
+d 
+d 
+frame
+o 0 1 3
+h 
+d 
+d 
+d 
+frame
+o 0 1 3
+h 
+d 
+d 
+d 
+frame
+o 0 1 3
+h 100
+d 0.890907
+d 2.231142
+d 0.177001
+frame
+o 0 2
+h 100
+d 1.746159
+d 2.361354
+frame
+o 1 2 3
+h 100
+d 1.773944
+d 2.794328
+d nan
+frame
+o 0 1 3
+h 
+d 
+d 
+d 
+frame
+o 1 2 3
+h 100
+d 1.794423
+d nan
+d 1.153836
+frame
+o 0 1 3
+h 100
+d 2.659172
+d 1.412656
+d 1.455918
+frame
+o 1 2
+h 100
+d 1.828214
+d 0.261095
+frame
+o 1
+h 100
+d nan
+frame
+o 1 2 3
+h 100
+d 1.920723
+d 2.402789
+d 1.432007
+frame
+o 0 2 3
+h 
+d 
+d 
+d 
+frame
+o 0 1 2 3
+h 
+d 
+d 
+d 
+d 
+frame
+o 0 1 2 3
+h 100
+d 2.680894
+d 0.768386
+d nan
+d 2.887689
+frame
+o 1 2
+h 
+d 
+d 
+frame
+o 0 3
+h 100
+d 0.41074
+d 2.987208
+frame
+o 0 1 3
+h 
+d 
+d 
+d 
+frame
+o 1 2 3
+h 
+d 
+d 
+d 
+frame
+o 0 1 3
+h 
+d 
+d 
+d 
+frame
+o 0 1 2 3
+h 100
+d 2.209016
+d 1.849943
+d nan
+d 2.692484
+frame
+o 0 1 2
+h 100
+d 1.640343
+d 2.812357
+d 1.042105
+event MATCH 0 100 1.888572
+event MISS 3 - nan
+event MISS 0 - nan
+event MISS 1 - nan
+event MISS 2 - nan
+event MISS 3 - nan
+event MATCH 0 100 2.337976
+event MISS 1 - nan
+event MISS 3 - nan
+event MISS 1 - nan
+event MISS 2 - nan
+event MISS 3 - nan
+event MISS 0 - nan
+event MISS 1 - nan
+event MISS 2 - nan
+event MATCH 2 100 0.556363
+event MISS 0 - nan
+event MISS 3 - nan
+event MISS 0 - nan
+event MISS 3 - nan
+event MISS 0 - nan
+event MISS 1 - nan
+event MISS 3 - nan
+event MISS 0 - nan
+event MISS 1 - nan
+event MISS 3 - nan
+event MATCH 0 100 0.890907
+event MISS 1 - nan
+event MISS 3 - nan
+event MATCH 0 100 1.746159
+event MISS 2 - nan
+event MATCH 2 100 2.794328
+event MISS 1 - nan
+event MISS 3 - nan
+event MISS 0 - nan
+event MISS 1 - nan
+event MISS 3 - nan
+event MATCH 3 100 1.153836
+event MISS 1 - nan
+event MISS 2 - nan
+event MATCH 0 100 2.659172
+event MISS 1 - nan
+event MISS 3 - nan
+event MATCH 2 100 0.261095
+event MISS 1 - nan
+event MISS 1 - nan
+event FP - 100 nan
+event MATCH 2 100 2.402789
+event MISS 1 - nan
+event MISS 3 - nan
+event MISS 0 - nan
+event MISS 2 - nan
+event MISS 3 - nan
+event MISS 0 - nan
+event MISS 1 - nan
+event MISS 2 - nan
+event MISS 3 - nan
+event MATCH 0 100 2.680894
+event MISS 1 - nan
+event MISS 2 - nan
+event MISS 3 - nan
+event MISS 1 - nan
+event MISS 2 - nan
+event MATCH 0 100 0.41074
+event MISS 3 - nan
+event MISS 0 - nan
+event MISS 1 - nan
+event MISS 3 - nan
+event MISS 1 - nan
+event MISS 2 - nan
+event MISS 3 - nan
+event MISS 0 - nan
+event MISS 1 - nan
+event MISS 3 - nan
+event MATCH 0 100 2.209016
+event MISS 1 - nan
+event MISS 2 - nan
+event MISS 3 - nan
+event MATCH 0 100 1.640343
+event MISS 1 - nan
+event MISS 2 - nan
+metrics num_frames=28 num_switches=0 num_misses=66 num_false_positives=1 num_unique_objects=4 mostly_tracked=0 num_fragmentations=7 num_matches=14 num_objects=80 motp=1.6880135714285716 mota=0.16249999999999998
+case random_2
+frame
+o 1 3
+h 100
+d 1.843279
+d 2.062206
+frame
+o 0 1 2 3
+h 100
+d 0.843546
+d 0.4454
+d 0.879784
+d 2.543682
+frame
+o 0 1 3
+h 
+d 
+d 
+d 
+frame
+o 0 1 3
+h 
+d 
+d 
+d 
+frame
+o 0 2
+h 100
+d 0.792339
+d 2.044471
+frame
+o 0 1
+h 
+d 
+d 
+frame
+o 0 1 2 3
+h 
+d 
+d 
+d 
+d 
+frame
+o 0 1 2 3
+h 100
+d 1.09254
+d nan
+d 1.868284
+d 2.663264
+frame
+o 0 2 3
+h 100
+d 1.464851
+d 2.08345
+d 2.034767
+frame
+o 0 1 2 3
+h 100
+d 0.052615
+d 0.659904
+d 0.221312
+d 2.680565
+frame
+o 0 1 2 3
+h 
+d 
+d 
+d 
+d 
+frame
+o 0 1 2 3
+h 100
+d 2.139901
+d 1.088512
+d 0.421023
+d 1.29814
+frame
+o 0 2 3
+h 100
+d 2.977295
+d 2.615096
+d 2.221636
+frame
+o 0 1 2 3
+h 
+d 
+d 
+d 
+d 
+frame
+o 0 1 2 3
+h 100
+d 0.700965
+d 2.019278
+d 0.565817
+d 2.235129
+frame
+o 0 1 2 3
+h 
+d 
+d 
+d 
+d 
+frame
+o 3
+h 100
+d 2.184283
+frame
+o 0 1 3
+h 
+d 
+d 
+d 
+frame
+o 0 1 2 3
+h 100
+d 1.264549
+d 2.044536
+d 2.952138
+d 1.523686
+frame
+o 0 1 3
+h 
+d 
+d 
+d 
+frame
+o 1 3
+h 100
+d 0.58423
+d 0.916129
+frame
+o 1 2
+h 100
+d 2.559934
+d 1.283424
+frame
+o 0 1 2 3
+h 100
+d 1.608682
+d 2.162664
+d nan
+d 0.478112
+frame
+o 0 2 3
+h 100
+d 1.383447
+d nan
+d 0.770038
+frame
+o 1 2 3
+h 
+d 
+d 
+d 
+frame
+o 2 3
+h 100
+d nan
+d 0.744343
+frame
+o 1 3
+h 100
+d 1.322044
+d 1.264328
+event MATCH 1 100 1.843279
+event MISS 3 - nan
+event MATCH 1 100 0.4454
+event MISS 0 - nan
+event MISS 2 - nan
+event MISS 3 - nan
+event MISS 0 - nan
+event MISS 1 - nan
+event MISS 3 - nan
+event MISS 0 - nan
+event MISS 1 - nan
+event MISS 3 - nan
+event MATCH 0 100 0.792339
+event MISS 2 - nan
+event MISS 0 - nan
+event MISS 1 - nan
+event MISS 0 - nan
+event MISS 1 - nan
+event MISS 2 - nan
+event MISS 3 - nan
+event MATCH 0 100 1.09254
+event MISS 1 - nan
+event MISS 2 - nan
+event MISS 3 - nan
+event MATCH 0 100 1.464851
+event MISS 2 - nan
+event MISS 3 - nan
+event MATCH 0 100 0.052615
+event MISS 1 - nan
+event MISS 2 - nan
+event MISS 3 - nan
+event MISS 0 - nan
+event MISS 1 - nan
+event MISS 2 - nan
+event MISS 3 - nan
+event MATCH 0 100 2.139901
+event MISS 1 - nan
+event MISS 2 - nan
+event MISS 3 - nan
+event MATCH 0 100 2.977295
+event MISS 2 - nan
+event MISS 3 - nan
+event MISS 0 - nan
+event MISS 1 - nan
+event MISS 2 - nan
+event MISS 3 - nan
+event MATCH 0 100 0.700965
+event MISS 1 - nan
+event MISS 2 - nan
+event MISS 3 - nan
+event MISS 0 - nan
+event MISS 1 - nan
+event MISS 2 - nan
+event MISS 3 - nan
+event MATCH 3 100 2.184283
+event MISS 0 - nan
+event MISS 1 - nan
+event MISS 3 - nan
+event MATCH 0 100 1.264549
+event MISS 1 - nan
+event MISS 2 - nan
+event MISS 3 - nan
+event MISS 0 - nan
+event MISS 1 - nan
+event MISS 3 - nan
+event MATCH 1 100 0.58423
+event MISS 3 - nan
+event MATCH 1 100 2.559934
+event MISS 2 - nan
+event MATCH 0 100 1.608682
+event MISS 1 - nan
+event MISS 2 - nan
+event MISS 3 - nan
+event MATCH 0 100 1.383447
+event MISS 2 - nan
+event MISS 3 - nan
+event MISS 1 - nan
+event MISS 2 - nan
+event MISS 3 - nan
+event MATCH 3 100 0.744343
+event MISS 2 - nan
+event MATCH 1 100 1.322044
+event MISS 3 - nan
+metrics num_frames=27 num_switches=0 num_misses=66 num_false_positives=0 num_unique_objects=4 mostly_tracked=0 num_fragmentations=8 num_matches=17 num_objects=83 motp=1.3623939411764705 mota=0.20481927710843373
+case random_3
+frame
+o 0 1 2
+h 
+d 
+d 
+d 
+frame
+o 0 1 2
+h 100
+d 0.845063
+d 2.979953
+d 0.099139
+frame
+o 0
+h 
+d 
+frame
+o 0 1 2
+h 
+d 
+d 
+d 
+frame
+o 0 1 2
+h 100
+d 1.873754
+d 0.208385
+d 2.387128
+frame
+o 0 1 2
+h 
+d 
+d 
+d 
+frame
+o 0 1 2
+h 
+d 
+d 
+d 
+frame
+o 0 1 2
+h 100
+d 0.189076
+d 0.60056
+d 0.965093
+frame
+o 0 2
+h 100
+d 1.601895
+d 0.801952
+frame
+o 0 1
+h 
+d 
+d 
+frame
+o 0 1
+h 100
+d 2.574467
+d 2.587503
+frame
+o 0 2
+h 100
+d 1.006182
+d 2.495127
+frame
+o 0 1 2
+h 100
+d 2.825076
+d 2.189266
+d 0.811173
+frame
+o 0 1
+h 100
+d nan
+d 0.96951
+frame
+o 0 1 2
+h 
+d 
+d 
+d 
+frame
+o 1 2
+h 100
+d 2.282164
+d 0.483055
+frame
+o 0 1 2
+h 100
+d 1.346152
+d 1.152909
+d 1.130507
+frame
+o 0 1 2
+h 
+d 
+d 
+d 
+frame
+o 0 1 2
+h 
+d 
+d 
+d 
+frame
+o 2
+h 
+d 
+frame
+o 0 1 2
+h 100
+d nan
+d 0.059633
+d 2.244308
+frame
+o 1 2
+h 
+d 
+d 
+frame
+o 0 1 2
+h 100
+d 1.616616
+d 1.965331
+d 2.058894
+frame
+o 0 1 2
+h 
+d 
+d 
+d 
+frame
+o 0 2
+h 100
+d 1.552805
+d 0.743875
+frame
+o 0 1
+h 100
+d nan
+d 0.604088
+frame
+o 0 2
+h 
+d 
+d 
+frame
+o 0 1
+h 
+d 
+d 
+frame
+o 0 1 2
+h 100
+d 2.345988
+d 2.025756
+d nan
+frame
+o 0 1 2
+h 100
+d 2.522157
+d nan
+d 0.869805
+frame
+o 1 2
+h 100
+d 0.460252
+d 0.589369
+frame
+o 0 1
+h 100
+d 2.516082
+d 0.278478
+frame
+o 0 1 2
+h 
+d 
+d 
+d 
+frame
+o 0 1 2
+h 100
+d 0.482713
+d 0.794675
+d 2.348474
+frame
+o 0 1 2
+h 100
+d 1.120149
+d 2.023005
+d 2.557916
+frame
+o 0 1 2
+h 100
+d 0.205979
+d 1.985943
+d 0.835942
+frame
+o 1 2
+h 100
+d 0.309011
+d 2.656723
+frame
+o 
+h 100
+frame
+o 0 1 2
+h 
+d 
+d 
+d 
+frame
+o 0 1 2
+h 100
+d 0.228149
+d 2.062884
+d 2.524692
+frame
+o 1
+h 
+d 
+frame
+o 0 1
+h 
+d 
+d 
+frame
+o 0 1
+h 
+d 
+d 
+frame
+o 0 1 2
+h 
+d 
+d 
+d 
+frame
+o 0 1 2
+h 100
+d 0.655019
+d 2.91632
+d nan
+frame
+o 0 2
+h 
+d 
+d 
+frame
+o 1 2
+h 
+d 
+d 
+frame
+o 0 1 2
+h 100
+d 0.527186
+d 2.662272
+d 2.079654
+frame
+o 0 1 2
+h 
+d 
+d 
+d 
+frame
+o 0 1
+h 100
+d 0.342242
+d 2.420063
+frame
+o 2
+h 
+d 
+frame
+o 0 1 2
+h 100
+d 2.159041
+d 0.050965
+d 0.7417
+frame
+o 0
+h 
+d 
+frame
+o 0 1
+h 100
+d 2.346028
+d 2.689665
+frame
+o 0 1 2
+h 100
+d 1.81812
+d 0.332157
+d 2.899814
+frame
+o 0 2
+h 100
+d 1.298895
+d 2.48167
+frame
+o 0 1
+h 
+d 
+d 
+frame
+o 1
+h 
+d 
+frame
+o 0 1 2
+h 100
+d 0.994609
+d nan
+d 1.280858
+frame
+o 0 1 2
+h 
+d 
+d 
+d 
+frame
+o 0 1 2
+h 
+d 
+d 
+d 
+frame
+o 1 2
+h 
+d 
+d 
+event MISS 0 - nan
+event MISS 1 - nan
+event MISS 2 - nan
+event MATCH 2 100 0.099139
+event MISS 0 - nan
+event MISS 1 - nan
+event MISS 0 - nan
+event MISS 0 - nan
+event MISS 1 - nan
+event MISS 2 - nan
+event MATCH 2 100 2.387128
+event MISS 0 - nan
+event MISS 1 - nan
+event MISS 0 - nan
+event MISS 1 - nan
+event MISS 2 - nan
+event MISS 0 - nan
+event MISS 1 - nan
+event MISS 2 - nan
+event MATCH 2 100 0.965093
+event MISS 0 - nan
+event MISS 1 - nan
+event MATCH 2 100 0.801952
+event MISS 0 - nan
+event MISS 0 - nan
+event MISS 1 - nan
+event MATCH 0 100 2.574467
+event MISS 1 - nan
+event MATCH 0 100 1.006182
+event MISS 2 - nan
+event MATCH 0 100 2.825076
+event MISS 1 - nan
+event MISS 2 - nan
+event MATCH 1 100 0.96951
+event MISS 0 - nan
+event MISS 0 - nan
+event MISS 1 - nan
+event MISS 2 - nan
+event MATCH 1 100 2.282164
+event MISS 2 - nan
+event MATCH 0 100 1.346152
+event MISS 1 - nan
+event MISS 2 - nan
+event MISS 0 - nan
+event MISS 1 - nan
+event MISS 2 - nan
+event MISS 0 - nan
+event MISS 1 - nan
+event MISS 2 - nan
+event MISS 2 - nan
+event MATCH 1 100 0.059633
+event MISS 0 - nan
+event MISS 2 - nan
+event MISS 1 - nan
+event MISS 2 - nan
+event MATCH 0 100 1.616616
+event MISS 1 - nan
+event MISS 2 - nan
+event MISS 0 - nan
+event MISS 1 - nan
+event MISS 2 - nan
+event MATCH 0 100 1.552805
+event MISS 2 - nan
+event MATCH 1 100 0.604088
+event MISS 0 - nan
+event MISS 0 - nan
+event MISS 2 - nan
+event MISS 0 - nan
+event MISS 1 - nan
+event MATCH 0 100 2.345988
+event MISS 1 - nan
+event MISS 2 - nan
+event MATCH 0 100 2.522157
+event MISS 1 - nan
+event MISS 2 - nan
+event MATCH 1 100 0.460252
+event MISS 2 - nan
+event MATCH 0 100 2.516082
+event MISS 1 - nan
+event MISS 0 - nan
+event MISS 1 - nan
+event MISS 2 - nan
+event MATCH 0 100 0.482713
+event MISS 1 - nan
+event MISS 2 - nan
+event MATCH 0 100 1.120149
+event MISS 1 - nan
+event MISS 2 - nan
+event MATCH 0 100 0.205979
+event MISS 1 - nan
+event MISS 2 - nan
+event MATCH 1 100 0.309011
+event MISS 2 - nan
+event FP - 100 nan
+event MISS 0 - nan
+event MISS 1 - nan
+event MISS 2 - nan
+event MATCH 0 100 0.228149
+event MISS 1 - nan
+event MISS 2 - nan
+event MISS 1 - nan
+event MISS 0 - nan
+event MISS 1 - nan
+event MISS 0 - nan
+event MISS 1 - nan
+event MISS 0 - nan
+event MISS 1 - nan
+event MISS 2 - nan
+event MATCH 0 100 0.655019
+event MISS 1 - nan
+event MISS 2 - nan
+event MISS 0 - nan
+event MISS 2 - nan
+event MISS 1 - nan
+event MISS 2 - nan
+event MATCH 0 100 0.527186
+event MISS 1 - nan
+event MISS 2 - nan
+event MISS 0 - nan
+event MISS 1 - nan
+event MISS 2 - nan
+event MATCH 0 100 0.342242
+event MISS 1 - nan
+event MISS 2 - nan
+event MATCH 0 100 2.159041
+event MISS 1 - nan
+event MISS 2 - nan
+event MISS 0 - nan
+event MATCH 0 100 2.346028
+event MISS 1 - nan
+event MATCH 0 100 1.81812
+event MISS 1 - nan
+event MISS 2 - nan
+event MATCH 0 100 1.298895
+event MISS 2 - nan
+event MISS 0 - nan
+event MISS 1 - nan
+event MISS 1 - nan
+event MATCH 0 100 0.994609
+event MISS 1 - nan
+event MISS 2 - nan
+event MISS 0 - nan
+event MISS 1 - nan
+event MISS 2 - nan
+event MISS 0 - nan
+event MISS 1 - nan
+event MISS 2 - nan
+event MISS 1 - nan
+event MISS 2 - nan
+metrics num_frames=62 num_switches=0 num_misses=117 num_false_positives=1 num_unique_objects=3 mostly_tracked=0 num_fragmentations=18 num_matches=31 num_objects=148 motp=1.2716653225806454 mota=0.20270270270270274
+case random_4
+frame
+o 0 1
+h 
+d 
+d 
+frame
+o 0 2
+h 
+d 
+d 
+frame
+o 0 2
+h 
+d 
+d 
+frame
+o 0 1 2
+h 
+d 
+d 
+d 
+frame
+o 1
+h 100
+d 1.39085
+frame
+o 1 2
+h 
+d 
+d 
+frame
+o 0 1 2
+h 
+d 
+d 
+d 
+frame
+o 0 2
+h 100
+d 1.961716
+d 2.638401
+frame
+o 0 1 2
+h 100
+d 2.692558
+d 2.748316
+d nan
+frame
+o 0 2
+h 
+d 
+d 
+frame
+o 0 1
+h 
+d 
+d 
+frame
+o 0 1
+h 
+d 
+d 
+frame
+o 1 2
+h 100
+d 1.487967
+d 0.485849
+frame
+o 0 1 2
+h 
+d 
+d 
+d 
+frame
+o 0
+h 
+d 
+frame
+o 1
+h 100
+d 2.939604
+frame
+o 0 1
+h 100
+d 0.055637
+d 0.531742
+frame
+o 0 2
+h 100
+d 2.109268
+d 1.149859
+frame
+o 0 2
+h 100
+d 1.477761
+d 2.186556
+frame
+o 0 1 2
+h 
+d 
+d 
+d 
+frame
+o 0 1 2
+h 
+d 
+d 
+d 
+frame
+o 0 2
+h 
+d 
+d 
+frame
+o 0 2
+h 
+d 
+d 
+frame
+o 1 2
+h 100
+d 1.069498
+d nan
+frame
+o 0 1 2
+h 
+d 
+d 
+d 
+event MISS 0 - nan
+event MISS 1 - nan
+event MISS 0 - nan
+event MISS 2 - nan
+event MISS 0 - nan
+event MISS 2 - nan
+event MISS 0 - nan
+event MISS 1 - nan
+event MISS 2 - nan
+event MATCH 1 100 1.39085
+event MISS 1 - nan
+event MISS 2 - nan
+event MISS 0 - nan
+event MISS 1 - nan
+event MISS 2 - nan
+event MATCH 0 100 1.961716
+event MISS 2 - nan
+event MATCH 0 100 2.692558
+event MISS 1 - nan
+event MISS 2 - nan
+event MISS 0 - nan
+event MISS 2 - nan
+event MISS 0 - nan
+event MISS 1 - nan
+event MISS 0 - nan
+event MISS 1 - nan
+event MATCH 1 100 1.487967
+event MISS 2 - nan
+event MISS 0 - nan
+event MISS 1 - nan
+event MISS 2 - nan
+event MISS 0 - nan
+event MATCH 1 100 2.939604
+event MATCH 0 100 0.055637
+event MISS 1 - nan
+event MATCH 0 100 2.109268
+event MISS 2 - nan
+event MATCH 0 100 1.477761
+event MISS 2 - nan
+event MISS 0 - nan
+event MISS 1 - nan
+event MISS 2 - nan
+event MISS 0 - nan
+event MISS 1 - nan
+event MISS 2 - nan
+event MISS 0 - nan
+event MISS 2 - nan
+event MISS 0 - nan
+event MISS 2 - nan
+event MATCH 1 100 1.069498
+event MISS 2 - nan
+event MISS 0 - nan
+event MISS 1 - nan
+event MISS 2 - nan
+metrics num_frames=25 num_switches=0 num_misses=45 num_false_positives=0 num_unique_objects=3 mostly_tracked=0 num_fragmentations=4 num_matches=9 num_objects=54 motp=1.6872065555555555 mota=0.16666666666666663
+case random_5
+frame
+o 0 2 3
+h 100 101 102
+d 0.117007 2.970802 1.080034
+d 0.548853 2.554972 nan
+d 2.002294 nan nan
+frame
+o 0 1 2
+h 100 101 102
+d 0.26107 2.299051 1.985603
+d 1.819653 2.095484 nan
+d 1.344411 nan nan
+frame
+o 0 1 2 3
+h 100
+d 0.12174
+d 2.971943
+d 2.177424
+d 1.95338
+frame
+o 0 1 3
+h 100 101
+d 0.138101 2.074671
+d nan 2.068079
+d 1.511695 1.907046
+frame
+o 0 1 2
+h 
+d 
+d 
+d 
+frame
+o 0 1 2 3
+h 100 101
+d 0.075223 nan
+d 2.571734 2.249913
+d 0.308313 2.588961
+d 1.895511 0.45026
+frame
+o 0 1 2 3
+h 101
+d 2.260235
+d 1.435482
+d 2.155146
+d 1.018026
+frame
+o 1
+h 
+d 
+frame
+o 0 1
+h 100 101
+d 0.446561 1.037824
+d 2.257757 1.088102
+frame
+o 0 1 2
+h 101
+d 2.819648
+d 0.464996
+d 2.111073
+frame
+o 0 2 3
+h 100
+d 2.316508
+d 0.551572
+d 1.719917
+frame
+o 0 1 2 3
+h 101 102
+d 0.148858 2.719428
+d 2.550922 2.29247
+d 0.511933 2.768641
+d 1.174605 nan
+frame
+o 2 3
+h 102
+d 0.743353
+d 0.149462
+frame
+o 0 2 3
+h 101
+d 2.004136
+d 2.203705
+d 2.911248
+event MATCH 0 102 1.080034
+event MATCH 2 101 2.554972
+event MATCH 3 100 2.002294
+event MATCH 0 102 1.985603
+event MATCH 1 101 2.095484
+event SWITCH 2 100 1.344411
+event MATCH 2 100 2.177424
+event MISS 0 - nan
+event MISS 1 - nan
+event MISS 3 - nan
+event MATCH 1 101 2.068079
+event MATCH 3 100 1.511695
+event MISS 0 - nan
+event MISS 0 - nan
+event MISS 1 - nan
+event MISS 2 - nan
+event MATCH 1 101 2.249913
+event MATCH 2 100 0.308313
+event MISS 0 - nan
+event MISS 3 - nan
+event MATCH 1 101 1.435482
+event MISS 0 - nan
+event MISS 2 - nan
+event MISS 3 - nan
+event MISS 1 - nan
+event MATCH 1 101 1.088102
+event SWITCH 0 100 0.446561
+event MATCH 1 101 0.464996
+event MISS 0 - nan
+event MISS 2 - nan
+event MATCH 0 100 2.316508
+event MISS 2 - nan
+event MISS 3 - nan
+event MATCH 1 101 2.550922
+event SWITCH 0 102 2.719428
+event MISS 2 - nan
+event MISS 3 - nan
+event SWITCH 3 102 0.149462
+event MISS 2 - nan
+event SWITCH 0 101 2.004136
+event MISS 2 - nan
+event MISS 3 - nan
+metrics num_frames=14 num_switches=5 num_misses=22 num_false_positives=0 num_unique_objects=4 mostly_tracked=0 num_fragmentations=8 num_matches=15 num_objects=42 motp=1.6276909500000003 mota=0.3571428571428571
+case random_6
+frame
+o 0 1
+h 102 104
+d nan 2.292452
+d nan 0.574967
+frame
+o 1 2
+h 104
+d 2.244522
+d 0.216637
+frame
+o 0 2
+h 100 101 103 105
+d 0.286667 0.299295 1.679949 2.888559
+d 1.009026 1.139947 0.891347 0.187449
+frame
+o 0 1 2
+h 101 102 103 105
+d 0.98554 2.805533 1.951411 2.463454
+d 0.235784 0.510018 nan 1.879758
+d 0.409335 1.599016 2.946815 2.781423
+frame
+o 1 2
+h 101 103 104
+d 2.091753 2.505911 2.540212
+d 2.781841 0.129845 1.166478
+frame
+o 0 1
+h 100 101 103 104
+d 1.345995 nan 2.943489 0.209637
+d 1.128092 0.886338 nan nan
+frame
+o 0
+h 102 103
+d 2.327924 2.991007
+frame
+o 0 1 2
+h 100 101 102 103
+d 0.459913 1.78839 1.415324 1.784071
+d 2.604227 1.231566 2.61175 2.554132
+d 0.858474 2.611861 1.101493 1.144178
+frame
+o 0 1 2
+h 100 101 102 104
+d 1.331901 0.414071 1.689486 2.677572
+d 0.362729 1.649381 0.479929 2.099747
+d 2.417434 2.498177 2.006063 1.216404
+frame
+o 
+h 100 102 105
+frame
+o 0 1 2
+h 101 102 103 105
+d 0.584218 1.191706 1.998993 0.753454
+d nan 2.806951 2.765281 1.817466
+d 1.066832 0.667314 1.522925 nan
+frame
+o 0 1 2
+h 104 105
+d 2.838072 0.031728
+d 2.578826 2.450753
+d 2.714437 1.332394
+frame
+o 0 1 2
+h 100 103
+d 0.061785 nan
+d 2.829346 2.738531
+d nan 2.631943
+frame
+o 0 1 2
+h 100 104 105
+d 2.501327 0.222993 1.557518
+d 2.631442 2.90622 1.350773
+d nan 0.686287 0.7934
+frame
+o 1 2
+h 100 104 105
+d 2.2938 2.991416 0.53567
+d 0.86189 1.37797 2.764129
+frame
+o 1
+h 104 105
+d 1.972539 1.268458
+frame
+o 0 1 2
+h 100 102 103
+d 2.286987 0.200462 2.848836
+d 2.8434 0.180737 1.233759
+d 2.808827 2.904591 0.742255
+frame
+o 0 1 2
+h 101 102 103
+d 1.841267 0.057885 2.993274
+d 2.839881 0.667669 nan
+d 0.964509 1.341515 1.422446
+frame
+o 0 1
+h 100 102 104 105
+d 2.728975 0.257591 nan 0.941207
+d nan 2.534686 0.455135 0.799468
+frame
+o 0 2
+h 100 104 105
+d 1.750491 2.901729 1.026238
+d 0.371569 0.21231 nan
+frame
+o 0 1 2
+h 101 102
+d 1.988773 2.224086
+d nan 2.22436
+d 1.592257 1.293825
+frame
+o 1 2
+h 100 103
+d 1.993159 1.651228
+d 2.527295 nan
+frame
+o 0 1 2
+h 103 104
+d 2.503055 1.013274
+d 0.640482 0.484744
+d 2.923291 nan
+event MATCH 1 104 0.574967
+event MISS 0 - nan
+event FP - 102 nan
+event MATCH 1 104 2.244522
+event MISS 2 - nan
+event MATCH 0 100 0.286667
+event MATCH 2 105 0.187449
+event FP - 101 nan
+event FP - 103 nan
+event MATCH 2 105 2.781423
+event SWITCH 0 101 0.98554
+event SWITCH 1 102 0.510018
+event FP - 103 nan
+event SWITCH 1 101 2.091753
+event SWITCH 2 103 0.129845
+event FP - 104 nan
+event MATCH 1 101 0.886338
+event SWITCH 0 104 0.209637
+event FP - 100 nan
+event FP - 103 nan
+event SWITCH 0 102 2.327924
+event FP - 103 nan
+event MATCH 0 102 1.415324
+event MATCH 1 101 1.231566
+event MATCH 2 103 1.144178
+event FP - 100 nan
+event MATCH 0 102 1.689486
+event MATCH 1 101 1.649381
+event SWITCH 2 104 1.216404
+event FP - 100 nan
+event FP - 100 nan
+event FP - 102 nan
+event FP - 105 nan
+event MATCH 0 102 1.191706
+event SWITCH 1 105 1.817466
+event SWITCH 2 101 1.066832
+event FP - 103 nan
+event MATCH 1 105 2.450753
+event SWITCH 2 104 2.714437
+event MISS 0 - nan
+event SWITCH 0 100 0.061785
+event SWITCH 2 103 2.631943
+event MISS 1 - nan
+event MATCH 0 100 2.501327
+event MATCH 1 105 1.350773
+event SWITCH 2 104 0.686287
+event MATCH 1 105 0.53567
+event MATCH 2 104 1.37797
+event FP - 100 nan
+event MATCH 1 105 1.268458
+event FP - 104 nan
+event MATCH 0 100 2.286987
+event SWITCH 1 102 0.180737
+event SWITCH 2 103 0.742255
+event MATCH 1 102 0.667669
+event MATCH 2 103 1.422446
+event SWITCH 0 101 1.841267
+event MATCH 1 102 2.534686
+event SWITCH 0 105 0.941207
+event FP - 100 nan
+event FP - 104 nan
+event MATCH 0 105 1.026238
+event SWITCH 2 104 0.21231
+event FP - 100 nan
+event MATCH 1 102 2.22436
+event SWITCH 2 101 1.592257
+event MISS 0 - nan
+event SWITCH 1 103 1.651228
+event SWITCH 2 100 2.527295
+event MATCH 1 103 0.640482
+event SWITCH 0 104 1.013274
+event MISS 2 - nan
+metrics num_frames=23 num_switches=22 num_misses=6 num_false_positives=19 num_unique_objects=3 mostly_tracked=3 num_fragmentations=3 num_matches=25 num_objects=53 motp=1.3345218510638297 mota=0.1132075471698113
+case random_7
+frame
+o 0 2
+h 101 102
+d 2.068985 nan
+d 1.703405 0.625016
+frame
+o 0 1 2
+h 100 101
+d 2.52021 1.686339
+d 2.041886 2.177928
+d 0.966944 1.185679
+frame
+o 2
+h 100
+d 2.588936
+frame
+o 0 1 2
+h 100
+d nan
+d nan
+d 1.228393
+frame
+o 0
+h 102
+d 1.761825
+frame
+o 1 2
+h 100 101 102
+d 0.715093 nan 1.337843
+d 1.919809 1.018858 1.154306
+frame
+o 0 2
+h 100 102
+d 0.284824 1.869174
+d 2.998086 0.438954
+frame
+o 0 1 2
+h 
+d 
+d 
+d 
+frame
+o 0 1 2
+h 
+d 
+d 
+d 
+event MATCH 0 101 2.068985
+event MATCH 2 102 0.625016
+event MATCH 0 101 1.686339
+event SWITCH 2 100 0.966944
+event MISS 1 - nan
+event MATCH 2 100 2.588936
+event MATCH 2 100 1.228393
+event MISS 0 - nan
+event MISS 1 - nan
+event SWITCH 0 102 1.761825
+event MATCH 2 100 1.919809
+event MATCH 1 102 1.337843
+event FP - 101 nan
+event MATCH 0 102 1.869174
+event MATCH 2 100 2.998086
+event MISS 0 - nan
+event MISS 1 - nan
+event MISS 2 - nan
+event MISS 0 - nan
+event MISS 1 - nan
+event MISS 2 - nan
+metrics num_frames=9 num_switches=2 num_misses=9 num_false_positives=1 num_unique_objects=3 mostly_tracked=0 num_fragmentations=1 num_matches=9 num_objects=20 motp=1.731940909090909 mota=0.4
+case random_8
+frame
+o 0 2
+h 101 102 103 104 105
+d 2.585324 1.142178 1.679004 nan 1.832615
+d 0.744937 1.483755 1.677599 0.118117 0.923131
+frame
+o 1 2
+h 100 103
+d 2.747498 2.365395
+d nan 1.517266
+frame
+o 2
+h 100 101 102 105
+d 2.302738 nan 2.012702 2.130992
+frame
+o 0 1 2
+h 100 101 102 104
+d 2.482355 2.024904 1.745532 1.394924
+d 0.716067 nan 2.3097 0.491963
+d 0.12439 1.955416 1.237825 0.020347
+frame
+o 0 1 2
+h 100 102 105
+d 1.598702 2.213127 0.355201
+d 1.430574 1.120828 2.686056
+d 0.20015 1.493323 0.139374
+frame
+o 2
+h 100 101 103 105
+d 1.96072 0.64341 0.11939 0.980143
+frame
+o 0 1 2
+h 103 104 105
+d 1.885627 2.877645 2.442316
+d 2.697977 0.710156 1.209685
+d 2.858689 1.748786 nan
+event MATCH 0 102 1.142178
+event MATCH 2 104 0.118117
+event FP - 101 nan
+event FP - 103 nan
+event FP - 105 nan
+event MATCH 1 100 2.747498
+event SWITCH 2 103 1.517266
+event SWITCH 2 102 2.012702
+event FP - 100 nan
+event FP - 101 nan
+event FP - 105 nan
+event MATCH 0 102 1.745532
+event MATCH 1 100 0.716067
+event SWITCH 2 104 0.020347
+event FP - 101 nan
+event MATCH 0 102 2.213127
+event MATCH 1 100 1.430574
+event SWITCH 2 105 0.139374
+event MATCH 2 105 0.980143
+event FP - 100 nan
+event FP - 101 nan
+event FP - 103 nan
+event SWITCH 0 103 1.885627
+event SWITCH 1 105 1.209685
+event SWITCH 2 104 1.748786
+metrics num_frames=7 num_switches=7 num_misses=0 num_false_positives=10 num_unique_objects=3 mostly_tracked=3 num_fragmentations=0 num_matches=8 num_objects=15 motp=1.3084681999999999 mota=-0.1333333333333333
+case random_9
+frame
+o 0
+h 100 101
+d 2.174896 0.912854
+frame
+o 
+h 100 102
+frame
+o 0
+h 101 102
+d 2.105283 0.499481
+frame
+o 0
+h 100 101 102
+d 0.327135 2.341668 2.508662
+frame
+o 0
+h 100 101
+d 2.018638 2.025765
+frame
+o 0
+h 101 102
+d 1.78418 1.821406
+frame
+o 0
+h 101 102
+d 1.032166 nan
+frame
+o 0
+h 102
+d 2.391551
+frame
+o 0
+h 100 102
+d nan 0.494086
+frame
+o 0
+h 100
+d 2.93042
+frame
+o 0
+h 101
+d 2.484465
+frame
+o 0
+h 100
+d 0.060482
+frame
+o 0
+h 101 102
+d nan 1.149949
+frame
+o 0
+h 101
+d 1.625533
+frame
+o 0
+h 100 102
+d 2.636395 0.307061
+frame
+o 0
+h 101 102
+d 0.839158 2.396903
+frame
+o 0
+h 101 102
+d 1.526153 1.710271
+frame
+o 0
+h 101 102
+d 0.048783 nan
+frame
+o 0
+h 100 101
+d 2.649515 1.862903
+frame
+o 0
+h 101 102
+d 0.611212 2.23416
+frame
+o 0
+h 100 102
+d 2.660194 0.991814
+frame
+o 
+h 100
+frame
+o 
+h 100 101
+frame
+o 
+h 100 101 102
+frame
+o 0
+h 100
+d nan
+frame
+o 0
+h 100 101 102
+d 1.12003 nan 2.918719
+frame
+o 
+h 101 102
+frame
+o 0
+h 102
+d 1.956597
+frame
+o 0
+h 100 101 102
+d 2.400743 2.468217 1.308169
+frame
+o 
+h 100 102
+frame
+o 
+h 101
+frame
+o 
+h 100 102
+frame
+o 0
+h 102
+d 1.685233
+frame
+o 0
+h 100 101 102
+d 2.028335 1.374181 2.284224
+frame
+o 0
+h 101
+d 0.541481
+frame
+o 0
+h 102
+d 1.884708
+frame
+o 
+h 100 101 102
+frame
+o 0
+h 100 101 102
+d 1.421035 2.678259 2.903033
+frame
+o 
+h 100
+frame
+o 0
+h 102
+d 0.096249
+frame
+o 0
+h 100 101 102
+d 1.40499 2.754596 0.862832
+frame
+o 0
+h 100 101
+d nan 2.201521
+frame
+o 0
+h 100 102
+d 1.771831 2.423045
+frame
+o 0
+h 100 101 102
+d 0.961996 2.930383 2.481324
+frame
+o 0
+h 100 101
+d 0.655637 nan
+frame
+o 0
+h 100 101
+d 0.502445 0.498476
+frame
+o 
+h 100 102
+frame
+o 0
+h 101
+d 1.701158
+frame
+o 0
+h 100 101
+d 0.618427 nan
+event MATCH 0 101 0.912854
+event FP - 100 nan
+event FP - 100 nan
+event FP - 102 nan
+event MATCH 0 101 2.105283
+event FP - 102 nan
+event MATCH 0 101 2.341668
+event FP - 100 nan
+event FP - 102 nan
+event MATCH 0 101 2.025765
+event FP - 100 nan
+event MATCH 0 101 1.78418
+event FP - 102 nan
+event MATCH 0 101 1.032166
+event FP - 102 nan
+event SWITCH 0 102 2.391551
+event MATCH 0 102 0.494086
+event FP - 100 nan
+event SWITCH 0 100 2.93042
+event SWITCH 0 101 2.484465
+event SWITCH 0 100 0.060482
+event SWITCH 0 102 1.149949
+event FP - 101 nan
+event SWITCH 0 101 1.625533
+event SWITCH 0 102 0.307061
+event FP - 100 nan
+event MATCH 0 102 2.396903
+event FP - 101 nan
+event MATCH 0 102 1.710271
+event FP - 101 nan
+event SWITCH 0 101 0.048783
+event FP - 102 nan
+event MATCH 0 101 1.862903
+event FP - 100 nan
+event MATCH 0 101 0.611212
+event FP - 102 nan
+event SWITCH 0 102 0.991814
+event FP - 100 nan
+event FP - 100 nan
+event FP - 100 nan
+event FP - 101 nan
+event FP - 100 nan
+event FP - 101 nan
+event FP - 102 nan
+event MISS 0 - nan
+event FP - 100 nan
+event MATCH 0 102 2.918719
+event FP - 100 nan
+event FP - 101 nan
+event FP - 101 nan
+event FP - 102 nan
+event MATCH 0 102 1.956597
+event MATCH 0 102 1.308169
+event FP - 100 nan
+event FP - 101 nan
+event FP - 100 nan
+event FP - 102 nan
+event FP - 101 nan
+event FP - 100 nan
+event FP - 102 nan
+event MATCH 0 102 1.685233
+event MATCH 0 102 2.284224
+event FP - 100 nan
+event FP - 101 nan
+event SWITCH 0 101 0.541481
+event SWITCH 0 102 1.884708
+event FP - 100 nan
+event FP - 101 nan
+event FP - 102 nan
+event MATCH 0 102 2.903033
+event FP - 100 nan
+event FP - 101 nan
+event FP - 100 nan
+event MATCH 0 102 0.096249
+event MATCH 0 102 0.862832
+event FP - 100 nan
+event FP - 101 nan
+event SWITCH 0 101 2.201521
+event FP - 100 nan
+event SWITCH 0 100 1.771831
+event FP - 102 nan
+event MATCH 0 100 0.961996
+event FP - 101 nan
+event FP - 102 nan
+event MATCH 0 100 0.655637
+event FP - 101 nan
+event MATCH 0 100 0.502445
+event FP - 101 nan
+event FP - 100 nan
+event FP - 102 nan
+event SWITCH 0 101 1.701158
+event SWITCH 0 100 0.618427
+event FP - 101 nan
+metrics num_frames=49 num_switches=15 num_misses=1 num_false_positives=55 num_unique_objects=1 mostly_tracked=1 num_fragmentations=1 num_matches=22 num_objects=38 motp=1.462746189189189 mota=-0.868421052631579
+case random_10
+frame
+o 0
+h 
+d 
+frame
+o 0
+h 102
+d 0.56128
+frame
+o 
+h 100 102
+frame
+o 0
+h 
+d 
+frame
+o 0
+h 101 102
+d 2.720506 1.550289
+frame
+o 0
+h 102
+d 1.107807
+frame
+o 
+h 
+frame
+o 
+h 102
+frame
+o 0
+h 102
+d nan
+frame
+o 0
+h 102
+d 1.539103
+frame
+o 0
+h 100
+d 0.545048
+frame
+o 
+h 100
+frame
+o 0
+h 
+d 
+frame
+o 0
+h 
+d 
+frame
+o 0
+h 100 102
+d nan nan
+event MISS 0 - nan
+event MATCH 0 102 0.56128
+event FP - 100 nan
+event FP - 102 nan
+event MISS 0 - nan
+event MATCH 0 102 1.550289
+event FP - 101 nan
+event MATCH 0 102 1.107807
+event FP - 102 nan
+event MISS 0 - nan
+event FP - 102 nan
+event MATCH 0 102 1.539103
+event SWITCH 0 100 0.545048
+event FP - 100 nan
+event MISS 0 - nan
+event MISS 0 - nan
+event MISS 0 - nan
+event FP - 100 nan
+event FP - 102 nan
+metrics num_frames=15 num_switches=1 num_misses=6 num_false_positives=8 num_unique_objects=1 mostly_tracked=0 num_fragmentations=2 num_matches=4 num_objects=11 motp=1.0607054 mota=-0.36363636363636354
+case random_11
+frame
+o 0 1
+h 100
+d 2.639027
+d 2.306007
+frame
+o 0 1
+h 100
+d 2.095329
+d 2.080292
+frame
+o 0 1
+h 100
+d 2.727216
+d 2.153851
+frame
+o 0 1
+h 
+d 
+d 
+frame
+o 0 1 2
+h 100
+d 1.083114
+d 2.738391
+d nan
+frame
+o 0 1 2
+h 100
+d 2.687675
+d 0.015537
+d nan
+frame
+o 1 2
+h 100
+d 1.67108
+d 0.748543
+frame
+o 1 2
+h 
+d 
+d 
+frame
+o 1 2
+h 100
+d 2.312323
+d nan
+frame
+o 0 1 2
+h 
+d 
+d 
+d 
+frame
+o 0 1
+h 100
+d 1.855931
+d 0.053672
+frame
+o 1 2
+h 
+d 
+d 
+frame
+o 2
+h 
+d 
+frame
+o 1
+h 100
+d 0.717102
+frame
+o 0 1
+h 100
+d 0.497119
+d 0.634422
+frame
+o 1
+h 100
+d 2.251009
+frame
+o 0 1 2
+h 100
+d nan
+d 1.779964
+d 0.039895
+frame
+o 1 2
+h 100
+d 1.205059
+d 0.970978
+frame
+o 0 2
+h 100
+d 0.821434
+d 0.251973
+frame
+o 0 1 2
+h 
+d 
+d 
+d 
+frame
+o 0 1 2
+h 
+d 
+d 
+d 
+frame
+o 0
+h 100
+d 2.366209
+frame
+o 0 1 2
+h 
+d 
+d 
+d 
+frame
+o 2
+h 100
+d 1.980974
+frame
+o 1 2
+h 
+d 
+d 
+frame
+o 0 1 2
+h 
+d 
+d 
+d 
+frame
+o 1 2
+h 100
+d 1.172431
+d 0.267664
+frame
+o 0 2
+h 100
+d 1.626548
+d 1.231451
+frame
+o 1 2
+h 
+d 
+d 
+frame
+o 2
+h 100
+d 2.902703
+frame
+o 0 1 2
+h 
+d 
+d 
+d 
+frame
+o 0 1 2
+h 
+d 
+d 
+d 
+frame
+o 1 2
+h 
+d 
+d 
+frame
+o 0 1 2
+h 
+d 
+d 
+d 
+frame
+o 1 2
+h 
+d 
+d 
+frame
+o 1
+h 
+d 
+frame
+o 1 2
+h 
+d 
+d 
+frame
+o 2
+h 100
+d 2.481317
+frame
+o 0 1 2
+h 
+d 
+d 
+d 
+frame
+o 0 1
+h 100
+d 0.39163
+d 0.399907
+frame
+o 0 1 2
+h 
+d 
+d 
+d 
+frame
+o 1 2
+h 
+d 
+d 
+frame
+o 0 1 2
+h 
+d 
+d 
+d 
+frame
+o 0 1 2
+h 100
+d 1.232225
+d 0.875864
+d 1.536779
+frame
+o 0 1
+h 
+d 
+d 
+frame
+o 0 2
+h 
+d 
+d 
+frame
+o 0 1
+h 
+d 
+d 
+frame
+o 2
+h 
+d 
+frame
+o 1 2
+h 
+d 
+d 
+frame
+o 0 1 2
+h 100
+d 1.296265
+d 1.552148
+d 0.327108
+frame
+o 0 2
+h 
+d 
+d 
+frame
+o 0 1 2
+h 100
+d nan
+d 0.381849
+d 0.587566
+frame
+o 0 1 2
+h 100
+d 2.048186
+d nan
+d 1.292417
+event MATCH 1 100 2.306007
+event MISS 0 - nan
+event MATCH 1 100 2.080292
+event MISS 0 - nan
+event MATCH 1 100 2.153851
+event MISS 0 - nan
+event MISS 0 - nan
+event MISS 1 - nan
+event MATCH 1 100 2.738391
+event MISS 0 - nan
+event MISS 2 - nan
+event MATCH 1 100 0.015537
+event MISS 0 - nan
+event MISS 2 - nan
+event MATCH 1 100 1.67108
+event MISS 2 - nan
+event MISS 1 - nan
+event MISS 2 - nan
+event MATCH 1 100 2.312323
+event MISS 2 - nan
+event MISS 0 - nan
+event MISS 1 - nan
+event MISS 2 - nan
+event MATCH 1 100 0.053672
+event MISS 0 - nan
+event MISS 1 - nan
+event MISS 2 - nan
+event MISS 2 - nan
+event MATCH 1 100 0.717102
+event MATCH 1 100 0.634422
+event MISS 0 - nan
+event MATCH 1 100 2.251009
+event MATCH 1 100 1.779964
+event MISS 0 - nan
+event MISS 2 - nan
+event MATCH 1 100 1.205059
+event MISS 2 - nan
+event MATCH 2 100 0.251973
+event MISS 0 - nan
+event MISS 0 - nan
+event MISS 1 - nan
+event MISS 2 - nan
+event MISS 0 - nan
+event MISS 1 - nan
+event MISS 2 - nan
+event MATCH 0 100 2.366209
+event MISS 0 - nan
+event MISS 1 - nan
+event MISS 2 - nan
+event MATCH 2 100 1.980974
+event MISS 1 - nan
+event MISS 2 - nan
+event MISS 0 - nan
+event MISS 1 - nan
+event MISS 2 - nan
+event MATCH 1 100 1.172431
+event MISS 2 - nan
+event MATCH 0 100 1.626548
+event MISS 2 - nan
+event MISS 1 - nan
+event MISS 2 - nan
+event MATCH 2 100 2.902703
+event MISS 0 - nan
+event MISS 1 - nan
+event MISS 2 - nan
+event MISS 0 - nan
+event MISS 1 - nan
+event MISS 2 - nan
+event MISS 1 - nan
+event MISS 2 - nan
+event MISS 0 - nan
+event MISS 1 - nan
+event MISS 2 - nan
+event MISS 1 - nan
+event MISS 2 - nan
+event MISS 1 - nan
+event MISS 1 - nan
+event MISS 2 - nan
+event MATCH 2 100 2.481317
+event MISS 0 - nan
+event MISS 1 - nan
+event MISS 2 - nan
+event MATCH 0 100 0.39163
+event MISS 1 - nan
+event MISS 0 - nan
+event MISS 1 - nan
+event MISS 2 - nan
+event MISS 1 - nan
+event MISS 2 - nan
+event MISS 0 - nan
+event MISS 1 - nan
+event MISS 2 - nan
+event MATCH 0 100 1.232225
+event MISS 1 - nan
+event MISS 2 - nan
+event MISS 0 - nan
+event MISS 1 - nan
+event MISS 0 - nan
+event MISS 2 - nan
+event MISS 0 - nan
+event MISS 1 - nan
+event MISS 2 - nan
+event MISS 1 - nan
+event MISS 2 - nan
+event MATCH 0 100 1.296265
+event MISS 1 - nan
+event MISS 2 - nan
+event MISS 0 - nan
+event MISS 2 - nan
+event MATCH 1 100 0.381849
+event MISS 0 - nan
+event MISS 2 - nan
+event MATCH 0 100 2.048186
+event MISS 1 - nan
+event MISS 2 - nan
+metrics num_frames=53 num_switches=0 num_misses=90 num_false_positives=0 num_unique_objects=3 mostly_tracked=0 num_fragmentations=14 num_matches=25 num_objects=115 motp=1.52204076 mota=0.21739130434782605
+case random_12
+frame
+o 0 1 3
+h 102 103 104 105
+d 0.250849 1.429793 2.093096 2.137414
+d 1.43447 0.609554 1.728968 2.3249
+d 0.476575 0.042427 0.790934 1.483962
+frame
+o 0 1 2
+h 100 101 103 104
+d 2.726007 2.458602 2.651612 0.52348
+d 0.742028 2.083587 1.999382 0.17919
+d nan 1.725791 0.247535 1.737743
+frame
+o 0 2
+h 101 102 103 104 105
+d 0.537046 0.335498 1.65104 nan 0.765711
+d 1.441918 0.45502 1.288738 1.40992 0.932078
+frame
+o 0 1 2
+h 100 101 102
+d 1.946429 0.728662 2.12962
+d 0.43444 0.630508 1.63361
+d 0.439569 nan 2.829258
+frame
+o 0 1 2 3
+h 100 102 104 105
+d 0.821747 0.595302 1.312926 1.49289
+d 2.130382 1.754105 nan 0.096809
+d 0.195143 0.449763 0.282894 2.111422
+d 1.778321 0.776853 0.047538 0.215504
+frame
+o 0 1 3
+h 100 105
+d 2.961713 1.431582
+d 0.163606 nan
+d 2.826442 nan
+frame
+o 0 1 2 3
+h 102 104
+d 1.029801 0.011133
+d 0.795051 0.488698
+d 2.098301 0.591387
+d 1.84427 nan
+frame
+o 0 2 3
+h 104 105
+d 1.905708 0.254049
+d 1.055462 nan
+d 2.949023 2.181336
+frame
+o 1 3
+h 101 102 103
+d nan 0.639298 1.719419
+d 2.181415 nan 1.728822
+frame
+o 1 2 3
+h 100 101 102 103
+d 0.478257 2.021553 1.595398 1.092216
+d 2.444851 1.620298 0.989616 0.996409
+d 2.077823 2.174392 0.444255 1.165628
+frame
+o 1 2
+h 100 101 102 104
+d 1.831268 2.930817 2.628635 0.604246
+d nan 0.412976 1.672311 nan
+frame
+o 1 2 3
+h 100 103
+d 0.596917 nan
+d nan 0.009718
+d 1.756016 2.704423
+frame
+o 0 1 2 3
+h 100 101 103 105
+d 2.721976 1.715368 0.706186 1.344282
+d 2.458411 0.144154 0.668005 0.635975
+d 0.411693 1.802867 0.145372 2.204787
+d nan 0.204799 nan 0.859581
+frame
+o 1 2 3
+h 100 102 103 104
+d nan nan 1.372771 0.883345
+d 2.397349 nan 2.255583 2.854046
+d 1.58282 1.501472 0.138276 2.369275
+frame
+o 0 1 2 3
+h 
+d 
+d 
+d 
+d 
+frame
+o 0 1 2 3
+h 100 101 105
+d 0.778321 0.047599 1.718405
+d 2.562793 1.111699 nan
+d 1.768933 0.13544 0.911748
+d 2.075375 2.670538 0.98777
+frame
+o 0 1 2 3
+h 100 101 102 104 105
+d 0.602838 0.665134 0.528083 2.601657 1.581592
+d 0.210046 nan 1.02106 1.238084 0.585062
+d 1.645168 0.088338 1.425526 0.424395 2.080362
+d 0.673036 0.893894 1.089049 0.040177 0.099296
+frame
+o 0 1 2
+h 102 103
+d nan 0.005356
+d 1.479857 2.624954
+d nan 0.726202
+frame
+o 0 1 2 3
+h 100 101 103 105
+d 2.907307 1.310744 2.64401 nan
+d 0.849661 nan 1.465854 2.656435
+d 0.828888 1.500714 0.695303 2.205138
+d 2.988239 0.817952 nan 1.115565
+frame
+o 0 2
+h 100 101 102 104
+d nan 0.67894 2.021365 1.581546
+d 0.490222 0.552164 nan 1.369994
+frame
+o 0 2 3
+h 100 105
+d 0.844095 2.653798
+d 2.741483 0.261656
+d 2.385951 2.528212
+frame
+o 0 2 3
+h 100 102 104
+d 0.237177 2.60826 2.616101
+d 1.689465 nan 1.728399
+d 1.266386 0.253913 nan
+frame
+o 1
+h 102 103 104 105
+d nan 2.730718 0.759158 2.457523
+frame
+o 0 1 2 3
+h 101 102 103 105
+d 0.968995 2.466693 2.536558 0.827675
+d nan 0.358057 0.141954 2.370484
+d 2.920467 0.135315 0.85886 0.058104
+d nan 2.052331 1.596614 0.392822
+frame
+o 0 1 2 3
+h 100 101 102 103
+d nan 0.71327 0.085434 nan
+d nan nan 0.23502 2.407818
+d 2.074539 0.348742 1.396677 0.863838
+d nan 0.593168 2.784327 0.948531
+frame
+o 1 2 3
+h 101 103 104
+d 2.874699 0.844325 nan
+d 0.975269 0.793778 2.573897
+d 2.459414 nan 2.858183
+frame
+o 0 1 2 3
+h 100 103 105
+d 0.205321 1.695154 nan
+d 2.904651 2.324309 2.844104
+d 0.017718 nan 0.11508
+d 1.893481 1.87875 2.657259
+frame
+o 0 1 2 3
+h 100 101 102 104
+d nan 1.938046 nan 0.489424
+d 2.209513 2.630122 0.941908 2.580052
+d 0.864293 1.232665 0.682253 2.139876
+d 0.942102 2.790047 1.848818 1.189888
+frame
+o 1 2 3
+h 101 105
+d 2.094208 1.472331
+d 2.78769 0.201128
+d 1.341782 2.288443
+frame
+o 0 2 3
+h 103 104
+d 2.122356 2.227178
+d 1.702351 2.343362
+d 0.058455 nan
+frame
+o 0 1 3
+h 101 105
+d 1.606229 1.451846
+d 2.639446 2.051775
+d 1.086367 2.39207
+frame
+o 1
+h 100 102
+d 0.880293 nan
+event MATCH 0 102 0.250849
+event MATCH 1 103 0.609554
+event MATCH 3 104 0.790934
+event FP - 105 nan
+event MATCH 1 103 1.999382
+event SWITCH 0 104 0.52348
+event MATCH 2 101 1.725791
+event FP - 100 nan
+event MATCH 2 101 1.441918
+event SWITCH 0 102 0.335498
+event FP - 103 nan
+event FP - 104 nan
+event FP - 105 nan
+event MATCH 0 102 2.12962
+event SWITCH 1 101 0.630508
+event SWITCH 2 100 0.439569
+event MATCH 0 102 0.595302
+event MATCH 2 100 0.195143
+event MATCH 3 104 0.047538
+event SWITCH 1 105 0.096809
+event SWITCH 0 105 1.431582
+event SWITCH 1 100 0.163606
+event MISS 3 - nan
+event SWITCH 0 104 0.011133
+event SWITCH 1 102 0.795051
+event MISS 2 - nan
+event MISS 3 - nan
+event MATCH 0 104 1.905708
+event SWITCH 3 105 2.181336
+event MISS 2 - nan
+event MATCH 1 102 0.639298
+event SWITCH 3 103 1.728822
+event FP - 101 nan
+event MATCH 1 102 1.595398
+event MATCH 2 100 2.444851
+event MATCH 3 103 1.165628
+event FP - 101 nan
+event MATCH 1 102 2.628635
+event SWITCH 2 101 0.412976
+event FP - 100 nan
+event FP - 104 nan
+event MATCH 3 103 2.704423
+event SWITCH 1 100 0.596917
+event MISS 2 - nan
+event MATCH 1 100 2.458411
+event MATCH 2 101 1.802867
+event SWITCH 0 103 0.706186
+event SWITCH 3 105 0.859581
+event SWITCH 1 104 0.883345
+event SWITCH 2 100 2.397349
+event SWITCH 3 103 0.138276
+event FP - 102 nan
+event MISS 0 - nan
+event MISS 1 - nan
+event MISS 2 - nan
+event MISS 3 - nan
+event MATCH 2 100 1.768933
+event SWITCH 0 101 0.047599
+event SWITCH 3 105 0.98777
+event MISS 1 - nan
+event MATCH 0 101 0.665134
+event MATCH 1 104 1.238084
+event MATCH 2 100 1.645168
+event MATCH 3 105 0.099296
+event FP - 102 nan
+event SWITCH 0 103 0.005356
+event SWITCH 1 102 1.479857
+event MISS 2 - nan
+event MATCH 0 103 2.64401
+event MATCH 2 100 0.828888
+event MATCH 3 105 1.115565
+event MISS 1 - nan
+event FP - 101 nan
+event MATCH 2 100 0.490222
+event SWITCH 0 101 0.67894
+event FP - 102 nan
+event FP - 104 nan
+event MATCH 2 100 2.741483
+event MATCH 3 105 2.528212
+event MISS 0 - nan
+event MATCH 2 100 1.689465
+event SWITCH 0 104 2.616101
+event SWITCH 3 102 0.253913
+event SWITCH 1 104 0.759158
+event FP - 102 nan
+event FP - 103 nan
+event FP - 105 nan
+event MATCH 3 102 2.052331
+event SWITCH 0 101 0.968995
+event SWITCH 1 103 0.141954
+event SWITCH 2 105 0.058104
+event MATCH 0 101 0.71327
+event MATCH 1 103 2.407818
+event MATCH 3 102 2.784327
+event SWITCH 2 100 2.074539
+event MATCH 1 103 0.844325
+event SWITCH 2 101 0.975269
+event SWITCH 3 104 2.858183
+event MATCH 1 103 2.324309
+event SWITCH 0 100 0.205321
+event SWITCH 2 105 0.11508
+event MISS 3 - nan
+event MATCH 3 104 1.189888
+event SWITCH 0 101 1.938046
+event SWITCH 1 102 0.941908
+event SWITCH 2 100 0.864293
+event SWITCH 2 105 0.201128
+event SWITCH 3 101 1.341782
+event MISS 1 - nan
+event SWITCH 0 104 2.227178
+event SWITCH 3 103 0.058455
+event MISS 2 - nan
+event SWITCH 0 105 1.451846
+event SWITCH 3 101 1.086367
+event MISS 1 - nan
+event SWITCH 1 100 0.880293
+event FP - 102 nan
+metrics num_frames=32 num_switches=44 num_misses=17 num_false_positives=18 num_unique_objects=4 mostly_tracked=3 num_fragmentations=12 num_matches=38 num_objects=99 motp=1.1762370365853656 mota=0.202020202020202
+case random_13
+frame
+o 0
+h 100 101 103
+d 2.528685 2.640202 1.066377
+frame
+o 0
+h 103 104
+d 2.061552 0.170849
+frame
+o 0
+h 100 101 102 103 104
+d 0.276788 1.314218 2.61462 0.377753 2.024422
+frame
+o 0
+h 104
+d 0.102274
+frame
+o 0
+h 101 102 103 104
+d 1.143978 1.080105 1.117405 0.420322
+frame
+o 0
+h 101 102
+d 1.302792 0.498458
+frame
+o 0
+h 100 102 104
+d 0.226836 2.484325 nan
+frame
+o 0
+h 100 102 104
+d 0.802974 1.283384 1.566071
+frame
+o 0
+h 100 101 103 104
+d 1.936971 1.208142 1.048482 nan
+frame
+o 0
+h 100 101 103
+d 0.110345 0.381753 nan
+frame
+o 
+h 100 101 103
+frame
+o 0
+h 101 102
+d 2.173291 nan
+frame
+o 0
+h 100
+d 0.531586
+frame
+o 0
+h 100 102
+d 2.219365 0.695454
+frame
+o 0
+h 100 102 104
+d 2.671061 2.595128 1.810662
+frame
+o 0
+h 100 101 102
+d 1.040451 2.290426 0.664859
+frame
+o 0
+h 100 102
+d 2.041364 1.910515
+frame
+o 0
+h 101 104
+d 0.586156 2.94389
+frame
+o 
+h 103
+frame
+o 
+h 101 103 104
+frame
+o 0
+h 101 103 104
+d 1.255358 2.342937 2.920363
+frame
+o 0
+h 101 103
+d 1.344514 1.6635
+frame
+o 0
+h 101 102
+d 1.487134 0.891031
+frame
+o 
+h 100 103
+frame
+o 0
+h 100 101 103
+d nan 1.024827 0.899045
+frame
+o 0
+h 100 101 103
+d 1.022146 0.685026 1.365444
+frame
+o 0
+h 100
+d 2.193083
+frame
+o 0
+h 101 103 104
+d 2.8185 0.507398 nan
+frame
+o 0
+h 101 102 103
+d nan nan 2.996902
+frame
+o 
+h 100 101
+frame
+o 0
+h 100
+d 2.510674
+frame
+o 0
+h 100 101 102
+d 2.74213 1.003421 1.631769
+frame
+o 
+h 101 102
+frame
+o 
+h 100 101 104
+frame
+o 0
+h 100 101 102
+d 1.228786 2.298217 0.210078
+frame
+o 0
+h 101 103 104
+d 2.916336 2.160954 1.194099
+frame
+o 
+h 101 102
+frame
+o 0
+h 101 102 103
+d 2.507432 0.335989 1.258512
+frame
+o 0
+h 102 104
+d 0.295947 1.435701
+frame
+o 0
+h 103
+d 2.065826
+frame
+o 0
+h 100 104
+d 2.614559 2.701543
+frame
+o 
+h 100 101 102
+frame
+o 0
+h 102 103
+d 0.047172 0.37897
+frame
+o 0
+h 101 103
+d 0.19467 2.58089
+frame
+o 0
+h 101 102 103 104
+d 0.705012 1.457474 2.909919 2.581834
+frame
+o 0
+h 101 104
+d 1.574989 0.243519
+frame
+o 
+h 102 104
+frame
+o 0
+h 103
+d nan
+frame
+o 0
+h 100 101 104
+d 2.807406 1.95916 0.878285
+frame
+o 
+h 100 101 103 104
+frame
+o 0
+h 100 101 102 103
+d 0.479129 1.230168 nan 1.227547
+frame
+o 0
+h 100 101 102 103 104
+d 2.022737 0.064426 0.886377 1.791786 2.491783
+frame
+o 0
+h 104
+d 1.568108
+frame
+o 0
+h 101 103 104
+d 2.470306 nan 1.034957
+frame
+o 0
+h 100 102 104
+d 0.988853 nan 2.898963
+frame
+o 
+h 100 102 103
+frame
+o 0
+h 100 102 104
+d nan 0.512831 nan
+frame
+o 0
+h 100 101 102
+d 0.732151 2.09362 0.71666
+frame
+o 0
+h 100 101 103
+d 1.86323 0.958112 0.138011
+frame
+o 0
+h 
+d 
+frame
+o 0
+h 100 102 104
+d nan 0.50208 0.184646
+frame
+o 
+h 100 103 104
+frame
+o 0
+h 100
+d 0.60547
+frame
+o 0
+h 102
+d 0.599818
+frame
+o 0
+h 102 103 104
+d nan 0.92145 0.739312
+frame
+o 
+h 100 104
+event MATCH 0 103 1.066377
+event FP - 100 nan
+event FP - 101 nan
+event MATCH 0 103 2.061552
+event FP - 104 nan
+event MATCH 0 103 0.377753
+event FP - 100 nan
+event FP - 101 nan
+event FP - 102 nan
+event FP - 104 nan
+event SWITCH 0 104 0.102274
+event MATCH 0 104 0.420322
+event FP - 101 nan
+event FP - 102 nan
+event FP - 103 nan
+event SWITCH 0 102 0.498458
+event FP - 101 nan
+event MATCH 0 102 2.484325
+event FP - 100 nan
+event FP - 104 nan
+event MATCH 0 102 1.283384
+event FP - 100 nan
+event FP - 104 nan
+event SWITCH 0 103 1.048482
+event FP - 100 nan
+event FP - 101 nan
+event FP - 104 nan
+event SWITCH 0 100 0.110345
+event FP - 101 nan
+event FP - 103 nan
+event FP - 100 nan
+event FP - 101 nan
+event FP - 103 nan
+event SWITCH 0 101 2.173291
+event FP - 102 nan
+event SWITCH 0 100 0.531586
+event MATCH 0 100 2.219365
+event FP - 102 nan
+event MATCH 0 100 2.671061
+event FP - 102 nan
+event FP - 104 nan
+event MATCH 0 100 1.040451
+event FP - 101 nan
+event FP - 102 nan
+event MATCH 0 100 2.041364
+event FP - 102 nan
+event SWITCH 0 101 0.586156
+event FP - 104 nan
+event FP - 103 nan
+event FP - 101 nan
+event FP - 103 nan
+event FP - 104 nan
+event MATCH 0 101 1.255358
+event FP - 103 nan
+event FP - 104 nan
+event MATCH 0 101 1.344514
+event FP - 103 nan
+event MATCH 0 101 1.487134
+event FP - 102 nan
+event FP - 100 nan
+event FP - 103 nan
+event MATCH 0 101 1.024827
+event FP - 100 nan
+event FP - 103 nan
+event MATCH 0 101 0.685026
+event FP - 100 nan
+event FP - 103 nan
+event SWITCH 0 100 2.193083
+event SWITCH 0 103 0.507398
+event FP - 101 nan
+event FP - 104 nan
+event MATCH 0 103 2.996902
+event FP - 101 nan
+event FP - 102 nan
+event FP - 100 nan
+event FP - 101 nan
+event SWITCH 0 100 2.510674
+event MATCH 0 100 2.74213
+event FP - 101 nan
+event FP - 102 nan
+event FP - 101 nan
+event FP - 102 nan
+event FP - 100 nan
+event FP - 101 nan
+event FP - 104 nan
+event MATCH 0 100 1.228786
+event FP - 101 nan
+event FP - 102 nan
+event SWITCH 0 104 1.194099
+event FP - 101 nan
+event FP - 103 nan
+event FP - 101 nan
+event FP - 102 nan
+event SWITCH 0 102 0.335989
+event FP - 101 nan
+event FP - 103 nan
+event MATCH 0 102 0.295947
+event FP - 104 nan
+event SWITCH 0 103 2.065826
+event SWITCH 0 100 2.614559
+event FP - 104 nan
+event FP - 100 nan
+event FP - 101 nan
+event FP - 102 nan
+event SWITCH 0 102 0.047172
+event FP - 103 nan
+event SWITCH 0 101 0.19467
+event FP - 103 nan
+event MATCH 0 101 0.705012
+event FP - 102 nan
+event FP - 103 nan
+event FP - 104 nan
+event MATCH 0 101 1.574989
+event FP - 104 nan
+event FP - 102 nan
+event FP - 104 nan
+event MISS 0 - nan
+event FP - 103 nan
+event MATCH 0 101 1.95916
+event FP - 100 nan
+event FP - 104 nan
+event FP - 100 nan
+event FP - 101 nan
+event FP - 103 nan
+event FP - 104 nan
+event MATCH 0 101 1.230168
+event FP - 100 nan
+event FP - 102 nan
+event FP - 103 nan
+event MATCH 0 101 0.064426
+event FP - 100 nan
+event FP - 102 nan
+event FP - 103 nan
+event FP - 104 nan
+event SWITCH 0 104 1.568108
+event MATCH 0 104 1.034957
+event FP - 101 nan
+event FP - 103 nan
+event MATCH 0 104 2.898963
+event FP - 100 nan
+event FP - 102 nan
+event FP - 100 nan
+event FP - 102 nan
+event FP - 103 nan
+event SWITCH 0 102 0.512831
+event FP - 100 nan
+event FP - 104 nan
+event MATCH 0 102 0.71666
+event FP - 100 nan
+event FP - 101 nan
+event SWITCH 0 103 0.138011
+event FP - 100 nan
+event FP - 101 nan
+event MISS 0 - nan
+event SWITCH 0 104 0.184646
+event FP - 100 nan
+event FP - 102 nan
+event FP - 100 nan
+event FP - 103 nan
+event FP - 104 nan
+event SWITCH 0 100 0.60547
+event SWITCH 0 102 0.599818
+event SWITCH 0 104 0.739312
+event FP - 102 nan
+event FP - 103 nan
+event FP - 100 nan
+event FP - 104 nan
+metrics num_frames=66 num_switches=23 num_misses=2 num_false_positives=115 num_unique_objects=1 mostly_tracked=1 num_fragmentations=2 num_matches=27 num_objects=52 motp=1.19946342 mota=-1.6923076923076925
+case random_14
+frame
+o 2 3
+h 100
+d 1.979754
+d 2.526066
+frame
+o 0 1 2
+h 100
+d 2.708229
+d 0.509688
+d 0.306339
+frame
+o 0 2 3
+h 
+d 
+d 
+d 
+frame
+o 0 1 2
+h 
+d 
+d 
+d 
+frame
+o 0 1 2 3
+h 100
+d 2.804513
+d 0.640131
+d 2.002756
+d 0.805812
+frame
+o 0 1 2 3
+h 
+d 
+d 
+d 
+d 
+frame
+o 1 3
+h 
+d 
+d 
+frame
+o 1 2
+h 
+d 
+d 
+frame
+o 1 2 3
+h 
+d 
+d 
+d 
+frame
+o 1 2 3
+h 
+d 
+d 
+d 
+frame
+o 0 2 3
+h 
+d 
+d 
+d 
+frame
+o 2 3
+h 
+d 
+d 
+frame
+o 0 2
+h 100
+d nan
+d nan
+frame
+o 0 1
+h 100
+d 1.527505
+d 1.107451
+frame
+o 1 2 3
+h 100
+d 1.257385
+d 1.574926
+d 2.480413
+frame
+o 1 2 3
+h 100
+d 0.997253
+d 1.616434
+d nan
+frame
+o 0 1 2 3
+h 
+d 
+d 
+d 
+d 
+frame
+o 0 1 2 3
+h 100
+d 0.641601
+d 2.467108
+d 0.418338
+d nan
+frame
+o 0 1 2
+h 
+d 
+d 
+d 
+frame
+o 0 1 2 3
+h 
+d 
+d 
+d 
+d 
+frame
+o 0 1
+h 100
+d 0.197985
+d 2.98183
+frame
+o 1 2 3
+h 
+d 
+d 
+d 
+frame
+o 0 1 2 3
+h 
+d 
+d 
+d 
+d 
+frame
+o 1
+h 
+d 
+frame
+o 0 1 2 3
+h 
+d 
+d 
+d 
+d 
+frame
+o 0 1 2 3
+h 100
+d 1.838007
+d 2.095174
+d 1.571122
+d 0.814871
+frame
+o 0
+h 
+d 
+frame
+o 1 3
+h 
+d 
+d 
+frame
+o 1
+h 100
+d 0.013355
+frame
+o 0 1 2 3
+h 100
+d 0.91927
+d 1.413997
+d 2.808696
+d 1.782067
+frame
+o 2 3
+h 
+d 
+d 
+frame
+o 0 1 2 3
+h 100
+d 0.038648
+d 1.101531
+d 1.741743
+d 2.332162
+frame
+o 0 2
+h 
+d 
+d 
+frame
+o 0 1 2 3
+h 
+d 
+d 
+d 
+d 
+frame
+o 0 2 3
+h 
+d 
+d 
+d 
+frame
+o 0 1 2 3
+h 100
+d nan
+d nan
+d 0.042387
+d nan
+frame
+o 0 1 2 3
+h 
+d 
+d 
+d 
+d 
+frame
+o 0 1 2 3
+h 
+d 
+d 
+d 
+d 
+frame
+o 1 2 3
+h 
+d 
+d 
+d 
+frame
+o 0 2 3
+h 100
+d 1.642115
+d 2.369255
+d 0.359429
+frame
+o 0 1 2 3
+h 100
+d 0.945722
+d 1.776405
+d nan
+d 0.869163
+frame
+o 0 1 2 3
+h 100
+d 2.880291
+d 0.848175
+d 0.353578
+d 1.222042
+frame
+o 0 1 2 3
+h 
+d 
+d 
+d 
+d 
+frame
+o 0 1 2 3
+h 
+d 
+d 
+d 
+d 
+frame
+o 0 1 2 3
+h 
+d 
+d 
+d 
+d 
+frame
+o 0
+h 100
+d 0.252055
+frame
+o 0 2 3
+h 100
+d 1.869813
+d nan
+d 0.56998
+frame
+o 0 1 3
+h 
+d 
+d 
+d 
+frame
+o 0 1 2 3
+h 
+d 
+d 
+d 
+d 
+frame
+o 0 1 2 3
+h 
+d 
+d 
+d 
+d 
+frame
+o 0 1 2 3
+h 100
+d nan
+d 0.344152
+d 0.740706
+d 1.605954
+frame
+o 1 2 3
+h 100
+d 2.750259
+d 0.764998
+d 0.047421
+frame
+o 0 1 2 3
+h 100
+d 1.056764
+d nan
+d nan
+d 0.385513
+frame
+o 0 1 3
+h 100
+d 1.132973
+d 2.987973
+d 1.604677
+frame
+o 1 2
+h 
+d 
+d 
+frame
+o 0 1 2 3
+h 100
+d 1.466745
+d 2.010311
+d 2.417503
+d 2.001695
+frame
+o 0 1 3
+h 
+d 
+d 
+d 
+frame
+o 2 3
+h 100
+d 0.665183
+d 2.643192
+event MATCH 2 100 1.979754
+event MISS 3 - nan
+event MATCH 2 100 0.306339
+event MISS 0 - nan
+event MISS 1 - nan
+event MISS 0 - nan
+event MISS 2 - nan
+event MISS 3 - nan
+event MISS 0 - nan
+event MISS 1 - nan
+event MISS 2 - nan
+event MATCH 2 100 2.002756
+event MISS 0 - nan
+event MISS 1 - nan
+event MISS 3 - nan
+event MISS 0 - nan
+event MISS 1 - nan
+event MISS 2 - nan
+event MISS 3 - nan
+event MISS 1 - nan
+event MISS 3 - nan
+event MISS 1 - nan
+event MISS 2 - nan
+event MISS 1 - nan
+event MISS 2 - nan
+event MISS 3 - nan
+event MISS 1 - nan
+event MISS 2 - nan
+event MISS 3 - nan
+event MISS 0 - nan
+event MISS 2 - nan
+event MISS 3 - nan
+event MISS 2 - nan
+event MISS 3 - nan
+event MISS 0 - nan
+event MISS 2 - nan
+event FP - 100 nan
+event MATCH 1 100 1.107451
+event MISS 0 - nan
+event MATCH 1 100 1.257385
+event MISS 2 - nan
+event MISS 3 - nan
+event MATCH 1 100 0.997253
+event MISS 2 - nan
+event MISS 3 - nan
+event MISS 0 - nan
+event MISS 1 - nan
+event MISS 2 - nan
+event MISS 3 - nan
+event MATCH 1 100 2.467108
+event MISS 0 - nan
+event MISS 2 - nan
+event MISS 3 - nan
+event MISS 0 - nan
+event MISS 1 - nan
+event MISS 2 - nan
+event MISS 0 - nan
+event MISS 1 - nan
+event MISS 2 - nan
+event MISS 3 - nan
+event MATCH 1 100 2.98183
+event MISS 0 - nan
+event MISS 1 - nan
+event MISS 2 - nan
+event MISS 3 - nan
+event MISS 0 - nan
+event MISS 1 - nan
+event MISS 2 - nan
+event MISS 3 - nan
+event MISS 1 - nan
+event MISS 0 - nan
+event MISS 1 - nan
+event MISS 2 - nan
+event MISS 3 - nan
+event MATCH 1 100 2.095174
+event MISS 0 - nan
+event MISS 2 - nan
+event MISS 3 - nan
+event MISS 0 - nan
+event MISS 1 - nan
+event MISS 3 - nan
+event MATCH 1 100 0.013355
+event MATCH 1 100 1.413997
+event MISS 0 - nan
+event MISS 2 - nan
+event MISS 3 - nan
+event MISS 2 - nan
+event MISS 3 - nan
+event MATCH 1 100 1.101531
+event MISS 0 - nan
+event MISS 2 - nan
+event MISS 3 - nan
+event MISS 0 - nan
+event MISS 2 - nan
+event MISS 0 - nan
+event MISS 1 - nan
+event MISS 2 - nan
+event MISS 3 - nan
+event MISS 0 - nan
+event MISS 2 - nan
+event MISS 3 - nan
+event MATCH 2 100 0.042387
+event MISS 0 - nan
+event MISS 1 - nan
+event MISS 3 - nan
+event MISS 0 - nan
+event MISS 1 - nan
+event MISS 2 - nan
+event MISS 3 - nan
+event MISS 0 - nan
+event MISS 1 - nan
+event MISS 2 - nan
+event MISS 3 - nan
+event MISS 1 - nan
+event MISS 2 - nan
+event MISS 3 - nan
+event MATCH 2 100 2.369255
+event MISS 0 - nan
+event MISS 3 - nan
+event MATCH 1 100 1.776405
+event MISS 0 - nan
+event MISS 2 - nan
+event MISS 3 - nan
+event MATCH 1 100 0.848175
+event MISS 0 - nan
+event MISS 2 - nan
+event MISS 3 - nan
+event MISS 0 - nan
+event MISS 1 - nan
+event MISS 2 - nan
+event MISS 3 - nan
+event MISS 0 - nan
+event MISS 1 - nan
+event MISS 2 - nan
+event MISS 3 - nan
+event MISS 0 - nan
+event MISS 1 - nan
+event MISS 2 - nan
+event MISS 3 - nan
+event MATCH 0 100 0.252055
+event MATCH 0 100 1.869813
+event MISS 2 - nan
+event MISS 3 - nan
+event MISS 0 - nan
+event MISS 1 - nan
+event MISS 3 - nan
+event MISS 0 - nan
+event MISS 1 - nan
+event MISS 2 - nan
+event MISS 3 - nan
+event MISS 0 - nan
+event MISS 1 - nan
+event MISS 2 - nan
+event MISS 3 - nan
+event MATCH 1 100 0.344152
+event MISS 0 - nan
+event MISS 2 - nan
+event MISS 3 - nan
+event MATCH 1 100 2.750259
+event MISS 2 - nan
+event MISS 3 - nan
+event MATCH 0 100 1.056764
+event MISS 1 - nan
+event MISS 2 - nan
+event MISS 3 - nan
+event MATCH 0 100 1.132973
+event MISS 1 - nan
+event MISS 3 - nan
+event MISS 1 - nan
+event MISS 2 - nan
+event MATCH 0 100 1.466745
+event MISS 1 - nan
+event MISS 2 - nan
+event MISS 3 - nan
+event MISS 0 - nan
+event MISS 1 - nan
+event MISS 3 - nan
+event MATCH 2 100 0.665183
+event MISS 3 - nan
+metrics num_frames=58 num_switches=0 num_misses=154 num_false_positives=1 num_unique_objects=4 mostly_tracked=0 num_fragmentations=11 num_matches=24 num_objects=178 motp=1.345754125 mota=0.1292134831460674
+case random_15
+frame
+o 1
+h 
+d 
+frame
+o 0 1
+h 100 101 103
+d 2.265557 1.854707 nan
+d 1.427545 0.446847 2.757637
+frame
+o 
+h 104
+frame
+o 0 1
+h 100 101 102
+d 0.482557 2.750795 0.07061
+d 1.891596 0.563592 1.609934
+frame
+o 0 1
+h 101 103 104
+d 0.383043 1.021612 2.673727
+d 0.016693 0.706386 0.494346
+frame
+o 0 1
+h 100 101
+d nan 2.677386
+d 2.272904 0.615882
+frame
+o 1
+h 100 102
+d 1.545309 0.224037
+frame
+o 0 1
+h 100 101 102
+d 2.278182 1.988359 0.760357
+d 1.755281 2.05305 1.706024
+frame
+o 0
+h 102 103
+d 1.898803 nan
+frame
+o 0 1
+h 102 103 104
+d 1.330295 1.533724 2.200675
+d nan 1.620907 nan
+frame
+o 0
+h 101 102 104
+d 2.157648 2.982836 nan
+frame
+o 1
+h 100 101 102 103 104
+d 2.12508 0.921617 1.162928 2.836633 1.61458
+frame
+o 0 1
+h 100 104
+d 0.704188 0.273163
+d 0.491638 1.233056
+frame
+o 
+h 102 103
+frame
+o 0
+h 101 103
+d 2.097549 nan
+frame
+o 0 1
+h 103
+d 2.789591
+d 0.091072
+frame
+o 0 1
+h 100 101 102 104
+d 2.395338 nan 1.293468 1.451944
+d 2.585316 1.16304 nan 2.997052
+frame
+o 1
+h 100 101 102 103 104
+d 2.163011 2.016028 0.025727 1.009849 1.164634
+frame
+o 0 1
+h 100 104
+d 2.736527 2.090461
+d 2.94252 0.324523
+frame
+o 0
+h 100 101 102 103 104
+d 1.798466 1.669654 2.359606 1.079575 2.040894
+frame
+o 1
+h 101 104
+d 1.524179 1.824105
+frame
+o 0 1
+h 100 104
+d 0.43746 1.261599
+d 0.674795 1.445334
+frame
+o 1
+h 100 103
+d 2.712756 1.280479
+frame
+o 1
+h 100 101 102 103
+d nan 1.576548 1.926234 1.712578
+frame
+o 0 1
+h 103 104
+d 2.2807 2.500443
+d 2.692479 1.894141
+frame
+o 1
+h 102 104
+d 2.620654 2.842713
+frame
+o 
+h 102 103
+frame
+o 1
+h 
+d 
+frame
+o 0 1
+h 102 103
+d nan 0.546224
+d 1.06704 0.676887
+frame
+o 0 1
+h 101 102 104
+d 1.698251 0.437938 0.367906
+d 2.533554 2.582044 nan
+frame
+o 0 1
+h 100 102 104
+d 0.856913 2.775885 0.297488
+d 1.464075 0.016797 2.525515
+frame
+o 1
+h 100 103 104
+d 2.025099 1.062785 1.529054
+frame
+o 0 1
+h 100 101 103 104
+d 2.776687 0.315087 1.399912 nan
+d 2.74852 nan 0.937549 0.8227
+frame
+o 0 1
+h 100 104
+d nan 2.024139
+d 0.413076 nan
+frame
+o 1
+h 100 102
+d 0.282111 2.821137
+frame
+o 
+h 100
+frame
+o 0
+h 101 102 103 104
+d 1.151241 2.409145 nan nan
+frame
+o 0 1
+h 103 104
+d 2.862342 2.090681
+d 0.977899 0.028693
+frame
+o 0
+h 100 103
+d 2.888039 1.834777
+frame
+o 
+h 100 101 104
+frame
+o 0
+h 101 103
+d 0.078381 0.526223
+frame
+o 1
+h 100 102
+d 0.48109 0.756188
+event MISS 1 - nan
+event MATCH 0 100 2.265557
+event MATCH 1 101 0.446847
+event FP - 103 nan
+event FP - 104 nan
+event MATCH 0 100 0.482557
+event MATCH 1 101 0.563592
+event FP - 102 nan
+event MATCH 1 101 0.016693
+event SWITCH 0 103 1.021612
+event FP - 104 nan
+event MATCH 1 101 0.615882
+event MISS 0 - nan
+event FP - 100 nan
+event SWITCH 1 102 0.224037
+event FP - 100 nan
+event MATCH 1 102 1.706024
+event SWITCH 0 101 1.988359
+event FP - 100 nan
+event SWITCH 0 102 1.898803
+event FP - 103 nan
+event MATCH 0 102 1.330295
+event SWITCH 1 103 1.620907
+event FP - 104 nan
+event MATCH 0 102 2.982836
+event FP - 101 nan
+event FP - 104 nan
+event MATCH 1 103 2.836633
+event FP - 100 nan
+event FP - 101 nan
+event FP - 102 nan
+event FP - 104 nan
+event SWITCH 0 104 0.273163
+event SWITCH 1 100 0.491638
+event FP - 102 nan
+event FP - 103 nan
+event SWITCH 0 101 2.097549
+event FP - 103 nan
+event SWITCH 1 103 0.091072
+event MISS 0 - nan
+event SWITCH 0 102 1.293468
+event SWITCH 1 101 1.16304
+event FP - 100 nan
+event FP - 104 nan
+event MATCH 1 101 2.016028
+event FP - 100 nan
+event FP - 102 nan
+event FP - 103 nan
+event FP - 104 nan
+event SWITCH 0 100 2.736527
+event SWITCH 1 104 0.324523
+event MATCH 0 100 1.798466
+event FP - 101 nan
+event FP - 102 nan
+event FP - 103 nan
+event FP - 104 nan
+event MATCH 1 104 1.824105
+event FP - 101 nan
+event MATCH 0 100 0.43746
+event MATCH 1 104 1.445334
+event SWITCH 1 103 1.280479
+event FP - 100 nan
+event MATCH 1 103 1.712578
+event FP - 100 nan
+event FP - 101 nan
+event FP - 102 nan
+event MATCH 1 103 2.692479
+event SWITCH 0 104 2.500443
+event SWITCH 1 102 2.620654
+event FP - 104 nan
+event FP - 102 nan
+event FP - 103 nan
+event MISS 1 - nan
+event MATCH 1 102 1.06704
+event SWITCH 0 103 0.546224
+event MATCH 1 102 2.582044
+event SWITCH 0 104 0.367906
+event FP - 101 nan
+event MATCH 0 104 0.297488
+event MATCH 1 102 0.016797
+event FP - 100 nan
+event SWITCH 1 103 1.062785
+event FP - 100 nan
+event FP - 104 nan
+event MATCH 1 103 0.937549
+event SWITCH 0 101 0.315087
+event FP - 100 nan
+event FP - 104 nan
+event SWITCH 0 104 2.024139
+event SWITCH 1 100 0.413076
+event MATCH 1 100 0.282111
+event FP - 102 nan
+event FP - 100 nan
+event SWITCH 0 101 1.151241
+event FP - 102 nan
+event FP - 103 nan
+event FP - 104 nan
+event SWITCH 0 103 2.862342
+event SWITCH 1 104 0.028693
+event MATCH 0 103 1.834777
+event FP - 100 nan
+event FP - 100 nan
+event FP - 101 nan
+event FP - 104 nan
+event MATCH 0 103 0.526223
+event FP - 101 nan
+event SWITCH 1 100 0.48109
+event FP - 102 nan
+metrics num_frames=42 num_switches=26 num_misses=4 num_false_positives=53 num_unique_objects=2 mostly_tracked=2 num_fragmentations=3 num_matches=25 num_objects=55 motp=1.2469853333333334 mota=-0.509090909090909
+case random_16
+frame
+o 0 1
+h 100 102 103 104
+d 0.915782 2.126769 2.060016 0.280715
+d nan 0.125872 2.59058 nan
+frame
+o 0 1
+h 101 103
+d 1.675796 1.31271
+d 2.977693 1.91867
+frame
+o 0
+h 100 101
+d 2.347063 2.104307
+frame
+o 0
+h 100 102
+d nan 1.738621
+frame
+o 0
+h 101 103 104
+d 0.481324 0.629639 1.224256
+frame
+o 0 1
+h 100 103
+d 0.624401 1.183649
+d 1.550432 2.305496
+frame
+o 0 1
+h 101
+d 1.379903
+d 0.391649
+frame
+o 1
+h 100 102 103 104
+d 1.907555 1.485245 2.511839 1.846905
+frame
+o 1
+h 101 103
+d 1.776694 1.414885
+frame
+o 0
+h 103 104
+d nan 2.564145
+frame
+o 0
+h 100 101 102 103 104
+d 0.541973 1.79298 2.952671 2.814219 1.688517
+frame
+o 1
+h 100 101 102
+d 0.056228 1.664151 1.295831
+frame
+o 0 1
+h 102 104
+d 1.314691 1.695711
+d 2.853868 0.544326
+frame
+o 0 1
+h 100 101
+d 1.36244 2.954738
+d 2.855678 0.441771
+frame
+o 0 1
+h 100 103
+d 1.572129 1.379761
+d 1.382107 0.338941
+frame
+o 1
+h 100 102
+d 1.459094 0.657762
+frame
+o 0 1
+h 101 103
+d 2.073899 2.384846
+d 0.998673 0.31613
+frame
+o 1
+h 101 103 104
+d 1.413964 1.39942 2.046408
+frame
+o 0 1
+h 
+d 
+d 
+frame
+o 0
+h 102 103
+d nan 1.046508
+frame
+o 0 1
+h 101 103
+d 1.507635 0.430412
+d 2.907706 2.435768
+frame
+o 0
+h 101
+d 0.105267
+frame
+o 
+h 102 103 104
+frame
+o 0
+h 101 104
+d 1.586131 nan
+frame
+o 0 1
+h 101 103
+d nan 1.695932
+d 2.007523 1.314505
+frame
+o 0 1
+h 100 101
+d 2.837034 0.791967
+d 2.906632 2.103843
+frame
+o 0 1
+h 102
+d 1.916756
+d 2.757948
+frame
+o 0 1
+h 100 101 102
+d 0.608992 nan 0.885684
+d 2.836386 1.664456 1.208111
+frame
+o 1
+h 100 102 104
+d 0.457526 1.116481 0.82171
+frame
+o 0
+h 100 102
+d nan 1.314578
+frame
+o 0
+h 100 101 102
+d 1.481302 2.51883 nan
+frame
+o 
+h 100 101 103 104
+frame
+o 1
+h 101 103
+d 2.758067 2.572488
+frame
+o 0 1
+h 100 103
+d 0.605289 2.512012
+d 0.089727 1.386723
+frame
+o 1
+h 101 104
+d 2.713556 2.913481
+frame
+o 0 1
+h 101 103
+d 2.181764 nan
+d nan 1.950878
+frame
+o 0 1
+h 100 101 103
+d 1.667568 2.076104 1.464326
+d nan nan 2.551543
+frame
+o 1
+h 102 103
+d nan 0.769481
+frame
+o 0 1
+h 100
+d 0.813192
+d 0.349611
+frame
+o 0 1
+h 100 101 104
+d 2.12469 1.388498 2.129978
+d 1.68322 0.585893 2.429282
+frame
+o 0 1
+h 101 103
+d 2.461345 1.553703
+d 0.515784 nan
+frame
+o 0 1
+h 101 103
+d 0.888332 2.265969
+d 1.722626 2.907409
+frame
+o 0 1
+h 104
+d 1.677106
+d 2.499717
+frame
+o 0
+h 103
+d 1.269471
+frame
+o 0 1
+h 101 102
+d 2.403627 1.654301
+d 2.239098 0.615777
+frame
+o 0 1
+h 101 102 103 104
+d nan 2.891464 nan 2.045666
+d 0.136949 0.447051 2.263668 2.867394
+frame
+o 0 1
+h 100 103 104
+d 0.863777 1.054163 1.384793
+d 1.506126 2.772804 2.529011
+frame
+o 0
+h 101 102 103 104
+d 0.929552 1.193934 nan nan
+frame
+o 0 1
+h 100 102
+d 0.144976 1.532973
+d 2.945716 2.670969
+frame
+o 0 1
+h 100 101
+d nan 0.513262
+d 0.955069 2.872351
+frame
+o 0 1
+h 100 101 102 104
+d 1.570827 nan 0.154353 2.965672
+d 0.135069 1.891775 0.660311 1.769239
+frame
+o 0 1
+h 102
+d nan
+d 0.372754
+event MATCH 0 104 0.280715
+event MATCH 1 102 0.125872
+event FP - 100 nan
+event FP - 103 nan
+event SWITCH 0 101 1.675796
+event SWITCH 1 103 1.91867
+event MATCH 0 101 2.104307
+event FP - 100 nan
+event SWITCH 0 102 1.738621
+event FP - 100 nan
+event SWITCH 0 101 0.481324
+event FP - 103 nan
+event FP - 104 nan
+event MATCH 1 103 2.305496
+event SWITCH 0 100 0.624401
+event SWITCH 1 101 0.391649
+event MISS 0 - nan
+event SWITCH 1 102 1.485245
+event FP - 100 nan
+event FP - 103 nan
+event FP - 104 nan
+event SWITCH 1 103 1.414885
+event FP - 101 nan
+event SWITCH 0 104 2.564145
+event FP - 103 nan
+event MATCH 0 104 1.688517
+event FP - 100 nan
+event FP - 101 nan
+event FP - 102 nan
+event FP - 103 nan
+event SWITCH 1 100 0.056228
+event FP - 101 nan
+event FP - 102 nan
+event MATCH 0 104 1.695711
+event SWITCH 1 102 2.853868
+event SWITCH 0 100 1.36244
+event SWITCH 1 101 0.441771
+event MATCH 0 100 1.572129
+event SWITCH 1 103 0.338941
+event SWITCH 1 102 0.657762
+event FP - 100 nan
+event SWITCH 0 101 2.073899
+event SWITCH 1 103 0.31613
+event MATCH 1 103 1.39942
+event FP - 101 nan
+event FP - 104 nan
+event MISS 0 - nan
+event MISS 1 - nan
+event SWITCH 0 103 1.046508
+event FP - 102 nan
+event MATCH 0 103 0.430412
+event SWITCH 1 101 2.907706
+event SWITCH 0 101 0.105267
+event FP - 102 nan
+event FP - 103 nan
+event FP - 104 nan
+event MATCH 0 101 1.586131
+event FP - 104 nan
+event MATCH 1 101 2.007523
+event SWITCH 0 103 1.695932
+event MATCH 1 101 2.103843
+event SWITCH 0 100 2.837034
+event SWITCH 0 102 1.916756
+event MISS 1 - nan
+event MATCH 0 102 0.885684
+event MATCH 1 101 1.664456
+event FP - 100 nan
+event SWITCH 1 100 0.457526
+event FP - 102 nan
+event FP - 104 nan
+event MATCH 0 102 1.314578
+event FP - 100 nan
+event SWITCH 0 100 1.481302
+event FP - 101 nan
+event FP - 102 nan
+event FP - 100 nan
+event FP - 101 nan
+event FP - 103 nan
+event FP - 104 nan
+event SWITCH 1 103 2.572488
+event FP - 101 nan
+event MATCH 0 100 0.605289
+event MATCH 1 103 1.386723
+event SWITCH 1 101 2.713556
+event FP - 104 nan
+event SWITCH 0 101 2.181764
+event SWITCH 1 103 1.950878
+event MATCH 0 101 2.076104
+event MATCH 1 103 2.551543
+event FP - 100 nan
+event MATCH 1 103 0.769481
+event FP - 102 nan
+event SWITCH 1 100 0.349611
+event MISS 0 - nan
+event MATCH 0 101 1.388498
+event MATCH 1 100 1.68322
+event FP - 104 nan
+event MATCH 0 101 2.461345
+event MISS 1 - nan
+event FP - 103 nan
+event MATCH 0 101 0.888332
+event SWITCH 1 103 2.907409
+event SWITCH 0 104 1.677106
+event MISS 1 - nan
+event SWITCH 0 103 1.269471
+event SWITCH 0 101 2.403627
+event SWITCH 1 102 0.615777
+event MATCH 1 102 0.447051
+event SWITCH 0 104 2.045666
+event FP - 101 nan
+event FP - 103 nan
+event MATCH 0 104 1.384793
+event SWITCH 1 100 1.506126
+event FP - 103 nan
+event SWITCH 0 101 0.929552
+event FP - 102 nan
+event FP - 103 nan
+event FP - 104 nan
+event MATCH 1 100 2.945716
+event SWITCH 0 102 1.532973
+event MATCH 1 100 0.955069
+event SWITCH 0 101 0.513262
+event MATCH 1 100 0.135069
+event SWITCH 0 102 0.154353
+event FP - 101 nan
+event FP - 104 nan
+event SWITCH 1 102 0.372754
+event MISS 0 - nan
+metrics num_frames=52 num_switches=42 num_misses=8 num_false_positives=49 num_unique_objects=2 mostly_tracked=2 num_fragmentations=7 num_matches=29 num_objects=79 motp=1.3997634647887325 mota=-0.25316455696202533
+case random_17
+frame
+o 0
+h 
+d 
+frame
+o 0
+h 
+d 
+frame
+o 0
+h 100
+d 2.48266
+frame
+o 0
+h 
+d 
+frame
+o 0
+h 
+d 
+frame
+o 0
+h 
+d 
+frame
+o 
+h 
+frame
+o 0
+h 
+d 
+frame
+o 
+h 
+frame
+o 0
+h 100
+d 2.014089
+frame
+o 0
+h 100
+d 0.568624
+frame
+o 0
+h 
+d 
+frame
+o 0
+h 100
+d 0.122661
+frame
+o 0
+h 
+d 
+frame
+o 0
+h 100
+d 0.625585
+frame
+o 0
+h 
+d 
+frame
+o 0
+h 100
+d 0.244272
+frame
+o 0
+h 
+d 
+frame
+o 
+h 100
+frame
+o 0
+h 100
+d 1.8787
+frame
+o 0
+h 
+d 
+frame
+o 
+h 
+frame
+o 0
+h 
+d 
+frame
+o 0
+h 
+d 
+frame
+o 
+h 100
+frame
+o 0
+h 100
+d 2.780094
+frame
+o 0
+h 
+d 
+frame
+o 0
+h 
+d 
+frame
+o 0
+h 
+d 
+frame
+o 
+h 
+frame
+o 0
+h 
+d 
+frame
+o 0
+h 
+d 
+frame
+o 0
+h 100
+d 2.924449
+frame
+o 0
+h 
+d 
+frame
+o 0
+h 
+d 
+frame
+o 0
+h 
+d 
+frame
+o 0
+h 
+d 
+frame
+o 0
+h 100
+d 0.607425
+frame
+o 0
+h 100
+d nan
+frame
+o 0
+h 100
+d 0.988973
+frame
+o 0
+h 
+d 
+frame
+o 
+h 100
+frame
+o 0
+h 100
+d 2.80028
+frame
+o 0
+h 100
+d 0.962284
+frame
+o 0
+h 
+d 
+frame
+o 0
+h 100
+d 2.825708
+frame
+o 0
+h 100
+d nan
+frame
+o 
+h 
+frame
+o 0
+h 
+d 
+frame
+o 
+h 
+frame
+o 0
+h 100
+d 0.585341
+frame
+o 
+h 
+frame
+o 0
+h 
+d 
+frame
+o 0
+h 
+d 
+frame
+o 
+h 100
+frame
+o 0
+h 
+d 
+frame
+o 
+h 100
+frame
+o 0
+h 100
+d 2.879106
+frame
+o 0
+h 100
+d 1.619317
+frame
+o 0
+h 
+d 
+event MISS 0 - nan
+event MISS 0 - nan
+event MATCH 0 100 2.48266
+event MISS 0 - nan
+event MISS 0 - nan
+event MISS 0 - nan
+event MISS 0 - nan
+event MATCH 0 100 2.014089
+event MATCH 0 100 0.568624
+event MISS 0 - nan
+event MATCH 0 100 0.122661
+event MISS 0 - nan
+event MATCH 0 100 0.625585
+event MISS 0 - nan
+event MATCH 0 100 0.244272
+event MISS 0 - nan
+event FP - 100 nan
+event MATCH 0 100 1.8787
+event MISS 0 - nan
+event MISS 0 - nan
+event MISS 0 - nan
+event FP - 100 nan
+event MATCH 0 100 2.780094
+event MISS 0 - nan
+event MISS 0 - nan
+event MISS 0 - nan
+event MISS 0 - nan
+event MISS 0 - nan
+event MATCH 0 100 2.924449
+event MISS 0 - nan
+event MISS 0 - nan
+event MISS 0 - nan
+event MISS 0 - nan
+event MATCH 0 100 0.607425
+event MISS 0 - nan
+event FP - 100 nan
+event MATCH 0 100 0.988973
+event MISS 0 - nan
+event FP - 100 nan
+event MATCH 0 100 2.80028
+event MATCH 0 100 0.962284
+event MISS 0 - nan
+event MATCH 0 100 2.825708
+event MISS 0 - nan
+event FP - 100 nan
+event MISS 0 - nan
+event MATCH 0 100 0.585341
+event MISS 0 - nan
+event MISS 0 - nan
+event FP - 100 nan
+event MISS 0 - nan
+event FP - 100 nan
+event MATCH 0 100 2.879106
+event MATCH 0 100 1.619317
+event MISS 0 - nan
+metrics num_frames=60 num_switches=0 num_misses=31 num_false_positives=7 num_unique_objects=1 mostly_tracked=0 num_fragmentations=13 num_matches=17 num_objects=48 motp=1.5829157647058822 mota=0.20833333333333337
+case random_18
+frame
+o 0 1 2 3
+h 100 101 102 103
+d 0.964271 2.216273 2.459488 1.860934
+d 1.485536 1.749926 2.755239 1.054756
+d 0.484017 1.730698 2.257233 nan
+d nan 1.514321 0.94286 2.94168
+frame
+o 1 2 3
+h 103
+d 1.007898
+d 2.871756
+d 1.329484
+frame
+o 0 1 2 3
+h 100 101 102 103
+d 2.089101 2.975006 nan 2.651838
+d 2.3784 1.699329 nan nan
+d 0.007212 nan nan 1.885307
+d 1.230533 0.631585 nan 0.323869
+frame
+o 0 1 2 3
+h 101 102
+d 0.738911 0.719899
+d 2.773366 nan
+d 1.604206 nan
+d 1.967367 0.726026
+frame
+o 0 2 3
+h 101 102
+d 1.339893 2.99819
+d 2.313373 2.118339
+d 0.761469 2.045246
+frame
+o 2 3
+h 100 102 103
+d 0.256091 1.018 1.972566
+d 2.452354 1.084374 1.773372
+frame
+o 0 1 2 3
+h 
+d 
+d 
+d 
+d 
+frame
+o 0 1 2
+h 100 103
+d 2.072022 1.606797
+d 1.403927 1.692696
+d nan 0.153824
+frame
+o 
+h 101
+frame
+o 0 2 3
+h 100 101
+d nan 2.774943
+d 2.076888 2.09698
+d 2.768548 0.96814
+frame
+o 2 3
+h 100 102 103
+d 0.917107 0.198866 nan
+d 0.415637 0.07771 0.551684
+frame
+o 2 3
+h 100
+d 1.38905
+d 0.325511
+frame
+o 2 3
+h 100
+d 1.374314
+d 2.071413
+frame
+o 0 1 2 3
+h 101
+d 0.602547
+d 1.347485
+d 0.145334
+d 0.550841
+frame
+o 0 1 2
+h 100 102 103
+d 2.600383 2.038974 1.557859
+d 0.214537 1.135616 0.623253
+d 2.829233 0.812201 0.158534
+frame
+o 1 2 3
+h 100 101 102
+d 0.17568 1.397262 0.9631
+d 2.037393 0.829247 1.911384
+d 2.472829 2.259369 0.690406
+frame
+o 0 1 2 3
+h 100 101
+d nan 0.27099
+d 1.723906 0.117265
+d 1.52365 2.004461
+d 1.303687 0.527354
+frame
+o 0 1 2
+h 101 102 103
+d 1.31558 2.504981 1.281604
+d 2.238432 nan 1.363867
+d 2.730629 2.053862 0.583838
+frame
+o 1 2 3
+h 100 103
+d 2.38219 0.705578
+d nan 2.665114
+d 1.1596 0.830189
+frame
+o 1 2 3
+h 100 101 102 103
+d 2.987357 2.21708 1.03391 1.037163
+d 2.185586 nan 0.280149 2.925218
+d 2.569365 0.793996 1.116931 nan
+frame
+o 0 1 2 3
+h 101 103
+d 1.96746 2.994075
+d 0.712293 2.619308
+d 1.012701 0.198818
+d 2.310671 0.446312
+frame
+o 0 1 2 3
+h 101
+d 1.842434
+d 1.592854
+d 1.26291
+d 1.592933
+frame
+o 1 2 3
+h 101 102
+d 1.282606 1.510048
+d 0.727232 2.766058
+d 0.661506 1.515212
+frame
+o 1 3
+h 102
+d 0.717771
+d nan
+frame
+o 0 1 2 3
+h 100
+d 0.77071
+d 0.654467
+d nan
+d 1.353826
+frame
+o 0 2 3
+h 101 102 103
+d 1.961349 nan 0.347481
+d 2.936311 2.838997 0.475586
+d 2.329027 nan 0.967368
+frame
+o 1 2 3
+h 
+d 
+d 
+d 
+frame
+o 0 1 2 3
+h 101 102 103
+d nan 0.86099 2.734655
+d 1.548025 1.333352 nan
+d 2.116076 2.557384 2.486882
+d nan 1.764896 1.83962
+frame
+o 0 1 3
+h 101
+d nan
+d 1.153018
+d 0.556724
+frame
+o 0 1
+h 103
+d 0.250511
+d 0.916793
+frame
+o 0 2
+h 100 101 102 103
+d 0.785949 nan 0.736617 1.82598
+d 0.181731 0.326384 1.585695 0.241756
+frame
+o 0 1 3
+h 100 102
+d 0.518328 2.91473
+d 1.209721 1.084347
+d 2.691247 nan
+frame
+o 2
+h 101 102 103
+d 1.145413 0.029283 0.870102
+frame
+o 0 1 3
+h 102 103
+d 1.687009 1.534357
+d 1.816514 2.420118
+d 0.044959 nan
+frame
+o 1 3
+h 100 101 102 103
+d 2.277846 0.396476 2.613934 1.077552
+d nan nan 0.339971 1.932409
+frame
+o 0 1 2
+h 102 103
+d 1.16235 nan
+d 2.472018 2.939195
+d 2.648133 nan
+frame
+o 0 1 2
+h 100 101 102
+d 0.602156 nan nan
+d 2.786976 2.399796 1.445496
+d 2.430642 nan 1.744194
+frame
+o 0 2
+h 100 101 102
+d 1.428883 2.671462 1.07967
+d 0.064854 1.060854 nan
+frame
+o 1 2 3
+h 100
+d 2.891428
+d 1.424603
+d 2.787238
+frame
+o 2
+h 101
+d 2.216042
+frame
+o 3
+h 100 101 102 103
+d 2.772879 0.112454 0.429038 0.093502
+frame
+o 0 1 2 3
+h 100 103
+d 2.989341 2.657577
+d 0.027186 2.162977
+d nan 2.73683
+d 2.433272 2.425406
+frame
+o 0 1 2 3
+h 100 101 102 103
+d 2.352285 2.534431 1.108292 0.540359
+d 1.574249 2.090751 0.705105 nan
+d 2.692728 1.983742 nan 1.763861
+d 0.657185 nan 2.545629 2.467826
+frame
+o 1 3
+h 100 101
+d 0.299548 0.950363
+d 1.923371 2.73106
+frame
+o 0 2 3
+h 100 101 102
+d 2.499853 nan 0.109982
+d 0.189061 2.020035 2.940024
+d 0.714782 nan 1.543911
+frame
+o 0 1
+h 100 102
+d 0.032832 0.830419
+d 1.834633 2.216387
+frame
+o 2 3
+h 100 101 102 103
+d 0.868402 0.934525 1.74855 nan
+d 0.511899 0.839998 nan 1.313355
+frame
+o 1 2 3
+h 100 102
+d 2.292554 2.676131
+d 1.240025 0.514044
+d 2.908854 2.170559
+frame
+o 0 1 2 3
+h 100 102
+d 2.927133 nan
+d 1.982034 2.929806
+d nan 1.013009
+d 1.770433 2.581383
+frame
+o 0 1 2 3
+h 101 102 103
+d 1.011172 1.953233 2.552783
+d 1.303609 2.709675 2.893941
+d nan 0.584982 0.131897
+d 1.897688 1.17353 0.470046
+frame
+o 0 1 2 3
+h 100 101 102 103
+d 1.745578 0.316512 2.595223 2.136807
+d 2.886256 nan 2.158243 1.06413
+d nan nan 0.936174 0.365581
+d 1.431835 0.764284 1.103828 0.656953
+event MATCH 0 100 0.964271
+event MATCH 1 103 1.054756
+event MATCH 2 101 1.730698
+event MATCH 3 102 0.94286
+event MATCH 1 103 1.007898
+event MISS 2 - nan
+event MISS 3 - nan
+event MATCH 0 100 2.089101
+event SWITCH 1 101 1.699329
+event SWITCH 3 103 0.323869
+event MISS 2 - nan
+event FP - 102 nan
+event MATCH 1 101 2.773366
+event SWITCH 0 102 0.719899
+event MISS 2 - nan
+event MISS 3 - nan
+event MATCH 0 102 2.99819
+event MATCH 2 101 2.313373
+event MISS 3 - nan
+event MATCH 3 103 1.773372
+event SWITCH 2 100 0.256091
+event FP - 102 nan
+event MISS 0 - nan
+event MISS 1 - nan
+event MISS 2 - nan
+event MISS 3 - nan
+event SWITCH 1 100 1.403927
+event SWITCH 2 103 0.153824
+event MISS 0 - nan
+event FP - 101 nan
+event SWITCH 2 100 2.076888
+event SWITCH 3 101 0.96814
+event MISS 0 - nan
+event MATCH 2 100 0.917107
+event SWITCH 3 102 0.07771
+event FP - 103 nan
+event MATCH 2 100 1.38905
+event MISS 3 - nan
+event MATCH 2 100 1.374314
+event MISS 3 - nan
+event SWITCH 2 101 0.145334
+event MISS 0 - nan
+event MISS 1 - nan
+event MISS 3 - nan
+event MATCH 0 102 2.038974
+event MATCH 1 100 0.214537
+event SWITCH 2 103 0.158534
+event MATCH 1 100 0.17568
+event MATCH 3 102 0.690406
+event SWITCH 2 101 0.829247
+event MATCH 1 100 1.723906
+event MATCH 2 101 2.004461
+event MISS 0 - nan
+event MISS 3 - nan
+event MATCH 0 102 2.504981
+event MATCH 2 101 2.730629
+event SWITCH 1 103 1.363867
+event MATCH 1 103 0.705578
+event SWITCH 3 100 1.1596
+event MISS 2 - nan
+event MATCH 1 103 1.037163
+event MATCH 3 100 2.569365
+event SWITCH 2 102 0.280149
+event FP - 101 nan
+event MATCH 1 103 2.619308
+event SWITCH 2 101 1.012701
+event MISS 0 - nan
+event MISS 3 - nan
+event MATCH 2 101 1.26291
+event MISS 0 - nan
+event MISS 1 - nan
+event MISS 3 - nan
+event MATCH 2 101 0.727232
+event SWITCH 1 102 1.510048
+event MISS 3 - nan
+event MATCH 1 102 0.717771
+event MISS 3 - nan
+event MATCH 3 100 1.353826
+event MISS 0 - nan
+event MISS 1 - nan
+event MISS 2 - nan
+event MATCH 2 101 2.936311
+event SWITCH 0 103 0.347481
+event MISS 3 - nan
+event FP - 102 nan
+event MISS 1 - nan
+event MISS 2 - nan
+event MISS 3 - nan
+event MATCH 0 103 2.734655
+event MATCH 1 102 1.333352
+event MATCH 2 101 2.116076
+event MISS 3 - nan
+event SWITCH 3 101 0.556724
+event MISS 0 - nan
+event MISS 1 - nan
+event MATCH 0 103 0.250511
+event MISS 1 - nan
+event MATCH 0 103 1.82598
+event MATCH 2 101 0.326384
+event FP - 100 nan
+event FP - 102 nan
+event MATCH 1 102 1.084347
+event SWITCH 0 100 0.518328
+event MISS 3 - nan
+event MATCH 2 101 1.145413
+event FP - 102 nan
+event FP - 103 nan
+event MATCH 1 102 1.816514
+event SWITCH 0 103 1.534357
+event MISS 3 - nan
+event MATCH 1 102 2.613934
+event SWITCH 3 103 1.932409
+event FP - 100 nan
+event FP - 101 nan
+event MATCH 1 102 2.472018
+event MISS 0 - nan
+event MISS 2 - nan
+event FP - 103 nan
+event MATCH 1 102 1.445496
+event SWITCH 0 100 0.602156
+event MISS 2 - nan
+event FP - 101 nan
+event MATCH 0 100 1.428883
+event MATCH 2 101 1.060854
+event FP - 102 nan
+event SWITCH 2 100 1.424603
+event MISS 1 - nan
+event MISS 3 - nan
+event SWITCH 2 101 2.216042
+event MATCH 3 103 0.093502
+event FP - 100 nan
+event FP - 101 nan
+event FP - 102 nan
+event MATCH 0 100 2.989341
+event MATCH 3 103 2.425406
+event MISS 1 - nan
+event MISS 2 - nan
+event MATCH 0 100 2.352285
+event MATCH 1 102 0.705105
+event MATCH 2 101 1.983742
+event MATCH 3 103 2.467826
+event SWITCH 1 101 0.950363
+event SWITCH 3 100 1.923371
+event MATCH 0 100 2.499853
+event MATCH 2 101 2.020035
+event SWITCH 3 102 1.543911
+event MATCH 0 100 0.032832
+event SWITCH 1 102 2.216387
+event MATCH 2 101 0.934525
+event SWITCH 3 100 0.511899
+event FP - 102 nan
+event FP - 103 nan
+event MATCH 1 102 2.676131
+event MATCH 3 100 2.908854
+event MISS 2 - nan
+event MATCH 0 100 2.927133
+event MATCH 1 102 2.929806
+event MISS 2 - nan
+event MISS 3 - nan
+event MATCH 1 102 2.709675
+event SWITCH 0 101 1.011172
+event SWITCH 2 103 0.131897
+event MISS 3 - nan
+event MATCH 0 101 0.316512
+event MATCH 1 102 2.158243
+event MATCH 2 103 0.365581
+event MATCH 3 100 1.431835
+metrics num_frames=51 num_switches=32 num_misses=51 num_false_positives=20 num_unique_objects=4 mostly_tracked=0 num_fragmentations=29 num_matches=64 num_objects=147 motp=1.4321280208333336 mota=0.29931972789115646
+case random_19
+frame
+o 0
+h 102
+d 0.57581
+frame
+o 0
+h 100 101
+d nan 2.185819
+frame
+o 0
+h 102
+d 0.179804
+frame
+o 0
+h 100 102
+d 1.923836 2.281676
+frame
+o 0
+h 100 101 102 103
+d nan 1.681239 1.456531 nan
+frame
+o 0
+h 
+d 
+frame
+o 
+h 101 103
+frame
+o 
+h 100 102
+frame
+o 0
+h 
+d 
+frame
+o 0
+h 101
+d 2.00469
+frame
+o 0
+h 102
+d nan
+frame
+o 0
+h 101 102
+d 1.143762 nan
+frame
+o 
+h 103
+frame
+o 0
+h 100 101 102
+d 1.417985 1.883701 1.221524
+frame
+o 0
+h 102
+d 2.638224
+frame
+o 0
+h 102 103
+d 0.166347 2.070911
+frame
+o 0
+h 101
+d nan
+frame
+o 
+h 100 101
+frame
+o 0
+h 101
+d 0.056098
+frame
+o 0
+h 100 101
+d 0.432437 2.955038
+frame
+o 0
+h 101
+d 0.15137
+frame
+o 0
+h 100 101 102
+d 1.78161 1.526936 2.730051
+frame
+o 
+h 100 102
+frame
+o 0
+h 101 102 103
+d 0.930783 2.924354 1.081553
+frame
+o 0
+h 100 101
+d 2.958426 1.219633
+frame
+o 0
+h 
+d 
+frame
+o 0
+h 101 103
+d 2.094089 nan
+frame
+o 0
+h 100
+d 0.327701
+frame
+o 
+h 101
+frame
+o 0
+h 101 102 103
+d 0.285258 0.525891 nan
+frame
+o 0
+h 100 101 102
+d nan 1.972485 1.135382
+frame
+o 0
+h 100 102 103
+d 0.278797 1.11143 nan
+frame
+o 
+h 100
+frame
+o 
+h 100 101 102 103
+frame
+o 0
+h 
+d 
+frame
+o 0
+h 101 102 103
+d 1.156462 nan nan
+frame
+o 0
+h 101
+d 2.770298
+frame
+o 0
+h 100 101 102
+d 1.890023 1.619884 2.162798
+frame
+o 0
+h 100 101 102
+d 0.045424 2.202018 nan
+frame
+o 0
+h 101
+d 1.514092
+frame
+o 0
+h 101 102
+d 2.891969 1.749613
+frame
+o 0
+h 
+d 
+frame
+o 
+h 100 101 103
+frame
+o 0
+h 100 101 102
+d 1.751345 nan 0.365875
+frame
+o 0
+h 100 101 102
+d 2.724002 0.430767 2.614784
+frame
+o 0
+h 102 103
+d nan 2.083794
+frame
+o 0
+h 101 103
+d 0.295006 1.20453
+frame
+o 0
+h 100 101 102
+d 0.238878 0.097637 nan
+frame
+o 0
+h 103
+d 2.418974
+frame
+o 
+h 103
+frame
+o 0
+h 101 102 103
+d 0.7342 2.25385 2.566511
+frame
+o 0
+h 100 101 102 103
+d 1.018124 2.691966 2.298403 2.752796
+frame
+o 0
+h 101 102
+d nan 2.795105
+frame
+o 0
+h 
+d 
+frame
+o 0
+h 
+d 
+frame
+o 0
+h 100 101 102 103
+d 0.945575 0.938638 0.577743 1.109407
+frame
+o 0
+h 100 101 102 103
+d 1.029417 nan 1.434485 1.080326
+frame
+o 0
+h 101 103
+d 0.557818 0.715496
+frame
+o 0
+h 100 102
+d 1.449931 2.341729
+frame
+o 
+h 101
+frame
+o 0
+h 100
+d 2.923427
+frame
+o 0
+h 100 101 102 103
+d 2.610508 1.652561 1.134111 0.732074
+frame
+o 0
+h 100 102 103
+d 0.516573 2.127117 2.78709
+frame
+o 0
+h 100 101 103
+d 1.369043 0.260644 2.938005
+frame
+o 0
+h 100 103
+d 0.258731 nan
+frame
+o 0
+h 101 102 103
+d 0.276324 0.505937 1.028113
+frame
+o 0
+h 100 102
+d 2.950859 nan
+frame
+o 0
+h 101 102
+d 2.59346 1.973182
+frame
+o 0
+h 103
+d 2.23115
+frame
+o 0
+h 103
+d 1.700946
+frame
+o 0
+h 100 102 103
+d 2.053992 nan 1.948924
+frame
+o 
+h 102 103
+frame
+o 0
+h 100 101 103
+d 1.417114 0.988277 0.98294
+frame
+o 
+h 100 101 103
+frame
+o 0
+h 100 101
+d 1.708507 1.376163
+frame
+o 0
+h 101 102 103
+d 1.717024 2.183691 0.250103
+frame
+o 0
+h 100 101
+d nan 0.358566
+event MATCH 0 102 0.57581
+event SWITCH 0 101 2.185819
+event FP - 100 nan
+event SWITCH 0 102 0.179804
+event MATCH 0 102 2.281676
+event FP - 100 nan
+event MATCH 0 102 1.456531
+event FP - 100 nan
+event FP - 101 nan
+event FP - 103 nan
+event MISS 0 - nan
+event FP - 101 nan
+event FP - 103 nan
+event FP - 100 nan
+event FP - 102 nan
+event MISS 0 - nan
+event SWITCH 0 101 2.00469
+event MISS 0 - nan
+event FP - 102 nan
+event MATCH 0 101 1.143762
+event FP - 102 nan
+event FP - 103 nan
+event MATCH 0 101 1.883701
+event FP - 100 nan
+event FP - 102 nan
+event SWITCH 0 102 2.638224
+event MATCH 0 102 0.166347
+event FP - 103 nan
+event MISS 0 - nan
+event FP - 101 nan
+event FP - 100 nan
+event FP - 101 nan
+event SWITCH 0 101 0.056098
+event MATCH 0 101 2.955038
+event FP - 100 nan
+event MATCH 0 101 0.15137
+event MATCH 0 101 1.526936
+event FP - 100 nan
+event FP - 102 nan
+event FP - 100 nan
+event FP - 102 nan
+event MATCH 0 101 0.930783
+event FP - 102 nan
+event FP - 103 nan
+event MATCH 0 101 1.219633
+event FP - 100 nan
+event MISS 0 - nan
+event MATCH 0 101 2.094089
+event FP - 103 nan
+event SWITCH 0 100 0.327701
+event FP - 101 nan
+event SWITCH 0 101 0.285258
+event FP - 102 nan
+event FP - 103 nan
+event MATCH 0 101 1.972485
+event FP - 100 nan
+event FP - 102 nan
+event SWITCH 0 100 0.278797
+event FP - 102 nan
+event FP - 103 nan
+event FP - 100 nan
+event FP - 100 nan
+event FP - 101 nan
+event FP - 102 nan
+event FP - 103 nan
+event MISS 0 - nan
+event SWITCH 0 101 1.156462
+event FP - 102 nan
+event FP - 103 nan
+event MATCH 0 101 2.770298
+event MATCH 0 101 1.619884
+event FP - 100 nan
+event FP - 102 nan
+event MATCH 0 101 2.202018
+event FP - 100 nan
+event FP - 102 nan
+event MATCH 0 101 1.514092
+event MATCH 0 101 2.891969
+event FP - 102 nan
+event MISS 0 - nan
+event FP - 100 nan
+event FP - 101 nan
+event FP - 103 nan
+event SWITCH 0 102 0.365875
+event FP - 100 nan
+event FP - 101 nan
+event MATCH 0 102 2.614784
+event FP - 100 nan
+event FP - 101 nan
+event SWITCH 0 103 2.083794
+event FP - 102 nan
+event MATCH 0 103 1.20453
+event FP - 101 nan
+event SWITCH 0 101 0.097637
+event FP - 100 nan
+event FP - 102 nan
+event SWITCH 0 103 2.418974
+event FP - 103 nan
+event MATCH 0 103 2.566511
+event FP - 101 nan
+event FP - 102 nan
+event MATCH 0 103 2.752796
+event FP - 100 nan
+event FP - 101 nan
+event FP - 102 nan
+event SWITCH 0 102 2.795105
+event FP - 101 nan
+event MISS 0 - nan
+event MISS 0 - nan
+event MATCH 0 102 0.577743
+event FP - 100 nan
+event FP - 101 nan
+event FP - 103 nan
+event MATCH 0 102 1.434485
+event FP - 100 nan
+event FP - 101 nan
+event FP - 103 nan
+event SWITCH 0 101 0.557818
+event FP - 103 nan
+event SWITCH 0 100 1.449931
+event FP - 102 nan
+event FP - 101 nan
+event MATCH 0 100 2.923427
+event MATCH 0 100 2.610508
+event FP - 101 nan
+event FP - 102 nan
+event FP - 103 nan
+event MATCH 0 100 0.516573
+event FP - 102 nan
+event FP - 103 nan
+event MATCH 0 100 1.369043
+event FP - 101 nan
+event FP - 103 nan
+event MATCH 0 100 0.258731
+event FP - 103 nan
+event SWITCH 0 101 0.276324
+event FP - 102 nan
+event FP - 103 nan
+event SWITCH 0 100 2.950859
+event FP - 102 nan
+event SWITCH 0 102 1.973182
+event FP - 101 nan
+event SWITCH 0 103 2.23115
+event MATCH 0 103 1.700946
+event MATCH 0 103 1.948924
+event FP - 100 nan
+event FP - 102 nan
+event FP - 102 nan
+event FP - 103 nan
+event MATCH 0 103 0.98294
+event FP - 100 nan
+event FP - 101 nan
+event FP - 100 nan
+event FP - 101 nan
+event FP - 103 nan
+event SWITCH 0 101 1.376163
+event FP - 100 nan
+event MATCH 0 101 1.717024
+event FP - 102 nan
+event FP - 103 nan
+event MATCH 0 101 0.358566
+event FP - 100 nan
+metrics num_frames=77 num_switches=21 num_misses=9 num_false_positives=98 num_unique_objects=1 mostly_tracked=1 num_fragmentations=7 num_matches=34 num_objects=64 motp=1.5015203272727273 mota=-1.0
+case random_20
+frame
+o 0 1
+h 100 101 103
+d 2.559776 2.714174 nan
+d 1.076943 0.08909 0.208792
+frame
+o 0 1
+h 100 103
+d 0.100966 2.143839
+d 2.82475 1.929315
+frame
+o 0 1
+h 101 102
+d 2.619422 nan
+d 0.554625 2.809342
+frame
+o 0
+h 104
+d 0.538082
+frame
+o 0 1
+h 104
+d 0.134242
+d 1.038747
+frame
+o 1
+h 
+d 
+frame
+o 0
+h 103 104
+d 0.948408 nan
+frame
+o 
+h 100
+frame
+o 0
+h 100
+d 2.332968
+frame
+o 0
+h 101 103
+d 0.232647 0.057604
+frame
+o 0 1
+h 100 101 102 103 104
+d 0.103668 nan 2.148972 2.265795 nan
+d 2.459113 2.181816 1.484977 0.104405 0.794474
+frame
+o 1
+h 101 104
+d 1.460539 1.301545
+frame
+o 0 1
+h 101 103
+d 1.574352 0.241434
+d 2.960788 2.850721
+frame
+o 0
+h 100 102 103 104
+d nan nan 1.088289 0.593615
+frame
+o 1
+h 100 101 102 103
+d nan 0.159408 0.359145 2.604916
+frame
+o 0 1
+h 100 102 104
+d 2.3164 0.962227 0.443883
+d 1.72717 1.78799 2.573867
+frame
+o 0 1
+h 101
+d 1.062878
+d nan
+frame
+o 0 1
+h 100 101 102
+d 2.255914 2.163473 1.23963
+d nan nan 0.446043
+frame
+o 1
+h 100
+d 1.518922
+frame
+o 0 1
+h 
+d 
+d 
+frame
+o 0 1
+h 101 102 103
+d 2.828889 2.439924 2.426436
+d 2.834657 0.023215 nan
+frame
+o 1
+h 100 102 104
+d 0.717504 nan 0.300646
+frame
+o 0 1
+h 
+d 
+d 
+frame
+o 0
+h 103 104
+d nan 1.499443
+frame
+o 0
+h 104
+d 0.154619
+frame
+o 0 1
+h 100 104
+d 0.420212 2.246321
+d 2.952536 0.936534
+frame
+o 1
+h 100 102 103 104
+d 2.721845 2.874995 2.23952 2.683865
+frame
+o 0 1
+h 100 101 102 104
+d 1.690801 2.107338 1.436752 0.752146
+d 0.268587 2.787282 nan nan
+frame
+o 0 1
+h 100 101 103 104
+d nan 0.249062 1.432239 1.983375
+d 0.506178 2.920802 1.173167 2.447749
+frame
+o 0 1
+h 
+d 
+d 
+frame
+o 0 1
+h 101
+d 0.318503
+d 1.488574
+frame
+o 0 1
+h 100 101 102
+d 1.678217 0.178693 nan
+d 1.712692 2.259903 2.130654
+frame
+o 0 1
+h 
+d 
+d 
+frame
+o 0 1
+h 103 104
+d 2.339809 2.322104
+d 2.632552 1.207142
+frame
+o 0 1
+h 
+d 
+d 
+frame
+o 0
+h 101 102
+d 0.387825 2.582971
+frame
+o 0 1
+h 102 104
+d 1.556852 1.09978
+d 2.589997 0.916217
+frame
+o 0 1
+h 102 104
+d 2.826283 1.027856
+d 0.558272 1.13043
+frame
+o 0 1
+h 102
+d 1.954291
+d 1.005664
+frame
+o 1
+h 100 102 104
+d 1.666092 0.888931 0.698961
+event MATCH 0 100 2.559776
+event MATCH 1 101 0.08909
+event FP - 103 nan
+event MATCH 0 100 0.100966
+event SWITCH 1 103 1.929315
+event SWITCH 0 101 2.619422
+event SWITCH 1 102 2.809342
+event SWITCH 0 104 0.538082
+event MATCH 0 104 0.134242
+event MISS 1 - nan
+event MISS 1 - nan
+event SWITCH 0 103 0.948408
+event FP - 104 nan
+event FP - 100 nan
+event SWITCH 0 100 2.332968
+event SWITCH 0 103 0.057604
+event FP - 101 nan
+event MATCH 0 103 2.265795
+event MATCH 1 102 1.484977
+event FP - 100 nan
+event FP - 101 nan
+event FP - 104 nan
+event SWITCH 1 104 1.301545
+event FP - 101 nan
+event MATCH 0 103 0.241434
+event SWITCH 1 101 2.960788
+event MATCH 0 103 1.088289
+event FP - 100 nan
+event FP - 102 nan
+event FP - 104 nan
+event MATCH 1 101 0.159408
+event FP - 100 nan
+event FP - 102 nan
+event FP - 103 nan
+event SWITCH 0 104 0.443883
+event SWITCH 1 100 1.72717
+event FP - 102 nan
+event SWITCH 0 101 1.062878
+event MISS 1 - nan
+event MATCH 0 101 2.163473
+event SWITCH 1 102 0.446043
+event FP - 100 nan
+event SWITCH 1 100 1.518922
+event MISS 0 - nan
+event MISS 1 - nan
+event MATCH 0 101 2.828889
+event SWITCH 1 102 0.023215
+event FP - 103 nan
+event SWITCH 1 104 0.300646
+event FP - 100 nan
+event FP - 102 nan
+event MISS 0 - nan
+event MISS 1 - nan
+event SWITCH 0 104 1.499443
+event FP - 103 nan
+event MATCH 0 104 0.154619
+event MATCH 0 104 2.246321
+event SWITCH 1 100 2.952536
+event MATCH 1 100 2.721845
+event FP - 102 nan
+event FP - 103 nan
+event FP - 104 nan
+event MATCH 0 104 0.752146
+event MATCH 1 100 0.268587
+event FP - 101 nan
+event FP - 102 nan
+event MATCH 0 104 1.983375
+event MATCH 1 100 0.506178
+event FP - 101 nan
+event FP - 103 nan
+event MISS 0 - nan
+event MISS 1 - nan
+event SWITCH 0 101 0.318503
+event MISS 1 - nan
+event MATCH 0 101 0.178693
+event MATCH 1 100 1.712692
+event FP - 102 nan
+event MISS 0 - nan
+event MISS 1 - nan
+event SWITCH 0 103 2.339809
+event SWITCH 1 104 1.207142
+event MISS 0 - nan
+event MISS 1 - nan
+event SWITCH 0 101 0.387825
+event FP - 102 nan
+event MATCH 1 104 0.916217
+event SWITCH 0 102 1.556852
+event MATCH 0 102 2.826283
+event MATCH 1 104 1.13043
+event MATCH 0 102 1.954291
+event MISS 1 - nan
+event MATCH 1 104 0.698961
+event FP - 100 nan
+event FP - 102 nan
+metrics num_frames=40 num_switches=23 num_misses=15 num_false_positives=31 num_unique_objects=2 mostly_tracked=1 num_fragmentations=13 num_matches=25 num_objects=63 motp=1.301027458333333 mota=-0.09523809523809534
+case random_21
+frame
+o 0 1 2
+h 101 103 104
+d 2.770621 nan 1.51458
+d 2.788584 1.146259 1.55809
+d 2.513976 1.982365 nan
+frame
+o 1 2
+h 100 101 102
+d 1.122102 0.899903 2.738226
+d nan 0.639274 0.624547
+frame
+o 1
+h 100 101 102 103 104
+d 1.759362 2.560214 nan 2.496683 1.692075
+frame
+o 0 1 2
+h 100 101 102 103
+d 2.192599 2.765338 1.861387 2.825901
+d 0.714715 2.430764 2.350237 1.814796
+d 2.728587 0.737091 1.536277 2.093826
+frame
+o 0 1 2
+h 101 102 104
+d 1.836192 0.020412 0.408685
+d 1.814643 1.279041 2.871304
+d 1.414073 nan 0.155206
+frame
+o 1
+h 100
+d nan
+frame
+o 0 1 2
+h 104
+d 0.611147
+d nan
+d 2.41814
+frame
+o 0 1
+h 101 103 104
+d 1.040466 1.490959 nan
+d 1.747601 0.728768 nan
+frame
+o 0 1 2
+h 100 101 102 103
+d 0.948242 2.089265 0.186711 1.362626
+d 1.740436 nan 0.248556 0.105278
+d 0.518372 0.580154 2.741431 1.39252
+frame
+o 0 1 2
+h 100 101 102 103
+d 0.668491 0.53471 nan nan
+d 0.314679 2.903126 0.529764 1.792156
+d 0.879552 1.848459 1.800735 2.420474
+frame
+o 1
+h 100 102 103 104
+d 1.847366 0.018138 2.207763 2.531129
+frame
+o 0 1 2
+h 101 102 103 104
+d 1.573818 2.916269 2.170107 0.636705
+d nan nan 0.170614 1.15009
+d 1.018883 1.227534 0.076844 2.228111
+frame
+o 1
+h 101 102 104
+d 2.603594 2.773481 0.047087
+frame
+o 0 1 2
+h 102 103 104
+d 1.495981 1.508218 2.452037
+d 1.520646 0.301027 nan
+d 1.304152 2.235783 0.274594
+frame
+o 1
+h 100 103
+d nan 0.651813
+frame
+o 0 1 2
+h 103
+d 2.746378
+d nan
+d 0.040276
+frame
+o 1 2
+h 100 102 103
+d 2.542103 0.282855 nan
+d 2.537141 2.660736 nan
+frame
+o 1 2
+h 100 101 102 104
+d nan 0.571514 nan 0.433397
+d 0.871637 0.029277 2.86294 2.291455
+frame
+o 0 1
+h 100 103 104
+d nan 0.501536 0.674767
+d 1.198012 2.398002 2.061375
+frame
+o 0 1 2
+h 100 101 104
+d 2.895394 0.42504 1.617316
+d 1.817029 0.043088 1.805093
+d 0.656133 0.801465 0.239099
+frame
+o 0 2
+h 100 101 102 103 104
+d 0.635338 2.154611 0.909012 1.849819 1.1661
+d 1.52443 1.040971 0.727401 1.930631 0.433367
+frame
+o 
+h 102 103 104
+frame
+o 0 1 2
+h 100 102 103 104
+d 1.972997 0.676061 0.029727 1.438193
+d nan 1.327584 nan nan
+d 2.69114 nan 0.85327 2.767125
+frame
+o 0 1 2
+h 102 104
+d 2.903235 0.657446
+d nan 2.744416
+d 1.585918 1.111186
+frame
+o 1
+h 
+d 
+frame
+o 0 1 2
+h 100 102 103
+d 2.75597 2.606 1.546988
+d 1.929777 0.111609 2.334253
+d 1.156577 2.532623 2.001696
+frame
+o 0 1
+h 101 103
+d 1.601653 1.148994
+d 1.73819 1.816467
+frame
+o 0 2
+h 100 101 103
+d nan 1.668168 2.659376
+d 0.901154 nan 1.689867
+frame
+o 0 1 2
+h 101 102
+d 0.184407 0.172133
+d 1.737348 nan
+d 1.439369 1.463157
+frame
+o 0 2
+h 103
+d 1.965476
+d 0.432288
+frame
+o 0 2
+h 102 104
+d 1.688495 0.404463
+d 0.136773 nan
+frame
+o 0 1 2
+h 100 101 102 104
+d 1.463646 1.812443 1.911152 1.26102
+d 1.104381 1.321653 0.450994 1.33384
+d 1.771123 nan 2.541735 1.014694
+frame
+o 0 1 2
+h 100 101 102 103
+d 2.805119 0.372688 2.096033 1.299766
+d 2.450747 1.481704 1.617059 nan
+d nan nan 0.491709 2.085345
+frame
+o 0 1
+h 102
+d 2.710096
+d nan
+frame
+o 2
+h 100 102
+d 2.127733 nan
+frame
+o 0 1 2
+h 101 102 104
+d 2.741703 1.759867 2.945096
+d 1.349204 nan 1.977684
+d 1.044207 1.777696 0.729635
+frame
+o 0 1 2
+h 101 102 104
+d 1.696694 0.365212 nan
+d nan 1.430537 1.575756
+d 2.42985 0.542568 1.171756
+frame
+o 0 1
+h 101 102
+d 2.71105 0.203683
+d 0.972117 nan
+frame
+o 0 1 2
+h 
+d 
+d 
+d 
+frame
+o 0 1 2
+h 102
+d nan
+d 1.489956
+d 2.697304
+frame
+o 0 1 2
+h 100 104
+d 1.806405 2.844568
+d 0.694213 0.453469
+d 2.778144 2.074185
+frame
+o 0 2
+h 100 101 102 103
+d 0.883106 0.240055 2.409475 2.127329
+d 0.476995 2.187176 1.831014 1.693812
+frame
+o 2
+h 100 102 103 104
+d 0.037479 1.385059 nan 2.622822
+frame
+o 0 1 2
+h 102 103 104
+d 1.30701 2.345542 0.410372
+d 2.727527 nan 0.925098
+d 0.493412 2.579962 nan
+frame
+o 1 2
+h 102
+d 2.9284
+d 1.569371
+frame
+o 1 2
+h 101 102 103 104
+d 2.513551 0.470523 0.919912 1.097901
+d 2.77582 nan 2.244486 1.163584
+frame
+o 1
+h 100
+d 0.144399
+frame
+o 0 1 2
+h 104
+d 0.147059
+d 2.445483
+d 2.073869
+frame
+o 0 1
+h 100 102
+d 0.511128 1.980833
+d 2.170555 nan
+frame
+o 0 1 2
+h 100 103
+d 2.746579 nan
+d nan 2.251127
+d nan 2.13664
+frame
+o 0 1 2
+h 100 104
+d 0.179655 1.080781
+d 0.209555 0.560715
+d nan 1.325796
+frame
+o 0 1 2
+h 100 101
+d 0.663112 1.250303
+d 2.275145 1.867212
+d 2.819961 1.888929
+frame
+o 2
+h 100 104
+d 1.294174 2.733998
+frame
+o 0 1 2
+h 100 101 104
+d 0.74626 1.077059 nan
+d 2.983207 2.884179 nan
+d 2.32729 0.534727 0.856132
+frame
+o 0 2
+h 103 104
+d 2.641593 2.380565
+d 0.924994 0.73248
+frame
+o 0 1
+h 100 101 102
+d 2.881483 2.060234 1.333704
+d 2.691877 0.902387 2.099192
+frame
+o 0 1 2
+h 100
+d 2.591067
+d nan
+d nan
+frame
+o 1 2
+h 100 101 102 104
+d 2.494538 0.717598 2.56925 0.134506
+d 1.832151 2.223601 1.81368 0.451473
+frame
+o 1 2
+h 100 103 104
+d 2.342632 2.263302 1.789347
+d 1.598566 1.780283 2.102421
+frame
+o 0 1
+h 100 101
+d nan 0.142196
+d nan 2.756038
+frame
+o 0 2
+h 100 103
+d 0.308222 0.619895
+d 0.388354 1.206249
+frame
+o 0 1 2
+h 100 101 102 103 104
+d 2.446731 2.417102 1.180664 1.889971 1.005563
+d 2.852664 1.877288 2.989088 2.32785 nan
+d 1.511401 0.536765 1.72425 nan nan
+frame
+o 0
+h 101 103 104
+d 1.014091 1.299122 1.404728
+frame
+o 0 1 2
+h 
+d 
+d 
+d 
+event MATCH 0 104 1.51458
+event MATCH 1 103 1.146259
+event MATCH 2 101 2.513976
+event MATCH 2 101 0.639274
+event SWITCH 1 100 1.122102
+event FP - 102 nan
+event MATCH 1 100 1.759362
+event FP - 101 nan
+event FP - 102 nan
+event FP - 103 nan
+event FP - 104 nan
+event MATCH 1 100 0.714715
+event MATCH 2 101 0.737091
+event SWITCH 0 102 1.861387
+event FP - 103 nan
+event MATCH 0 102 0.020412
+event MATCH 2 101 1.414073
+event SWITCH 1 104 2.871304
+event MISS 1 - nan
+event FP - 100 nan
+event SWITCH 0 104 0.611147
+event MISS 1 - nan
+event MISS 2 - nan
+event SWITCH 0 101 1.040466
+event SWITCH 1 103 0.728768
+event FP - 104 nan
+event MATCH 0 101 2.089265
+event MATCH 1 103 0.105278
+event SWITCH 2 100 0.518372
+event FP - 102 nan
+event MATCH 0 101 0.53471
+event MATCH 1 103 1.792156
+event MATCH 2 100 0.879552
+event FP - 102 nan
+event MATCH 1 103 2.207763
+event FP - 100 nan
+event FP - 102 nan
+event FP - 104 nan
+event MATCH 0 101 1.573818
+event MATCH 1 103 0.170614
+event SWITCH 2 102 1.227534
+event FP - 104 nan
+event SWITCH 1 104 0.047087
+event FP - 101 nan
+event FP - 102 nan
+event MATCH 2 102 1.304152
+event SWITCH 0 104 2.452037
+event SWITCH 1 103 0.301027
+event MATCH 1 103 0.651813
+event FP - 100 nan
+event SWITCH 2 103 0.040276
+event MISS 0 - nan
+event MISS 1 - nan
+event SWITCH 1 102 0.282855
+event SWITCH 2 100 2.537141
+event FP - 103 nan
+event MATCH 2 100 0.871637
+event SWITCH 1 104 0.433397
+event FP - 101 nan
+event FP - 102 nan
+event MATCH 0 104 0.674767
+event SWITCH 1 100 1.198012
+event FP - 103 nan
+event MATCH 0 104 1.617316
+event MATCH 1 100 1.817029
+event SWITCH 2 101 0.801465
+event MATCH 0 104 1.1661
+event MATCH 2 101 1.040971
+event FP - 100 nan
+event FP - 102 nan
+event FP - 103 nan
+event FP - 102 nan
+event FP - 103 nan
+event FP - 104 nan
+event MATCH 0 104 1.438193
+event SWITCH 1 102 1.327584
+event SWITCH 2 103 0.85327
+event FP - 100 nan
+event MATCH 0 104 0.657446
+event SWITCH 2 102 1.585918
+event MISS 1 - nan
+event MISS 1 - nan
+event MATCH 1 102 0.111609
+event SWITCH 0 103 1.546988
+event SWITCH 2 100 1.156577
+event MATCH 0 103 1.148994
+event SWITCH 1 101 1.73819
+event MATCH 0 103 2.659376
+event MATCH 2 100 0.901154
+event FP - 101 nan
+event MATCH 1 101 1.737348
+event SWITCH 0 102 0.172133
+event MISS 2 - nan
+event SWITCH 2 103 0.432288
+event MISS 0 - nan
+event MATCH 0 102 1.688495
+event MISS 2 - nan
+event FP - 104 nan
+event MATCH 0 102 1.911152
+event MATCH 1 101 1.321653
+event SWITCH 2 104 1.014694
+event FP - 100 nan
+event MATCH 0 102 2.096033
+event MATCH 1 101 1.481704
+event SWITCH 2 103 2.085345
+event FP - 100 nan
+event MATCH 0 102 2.710096
+event MISS 1 - nan
+event SWITCH 2 100 2.127733
+event FP - 102 nan
+event MATCH 0 102 1.759867
+event MATCH 1 101 1.349204
+event SWITCH 2 104 0.729635
+event MATCH 0 102 0.365212
+event MATCH 2 104 1.171756
+event MISS 1 - nan
+event FP - 101 nan
+event MATCH 0 102 0.203683
+event MATCH 1 101 0.972117
+event MISS 0 - nan
+event MISS 1 - nan
+event MISS 2 - nan
+event SWITCH 1 102 1.489956
+event MISS 0 - nan
+event MISS 2 - nan
+event MATCH 2 104 2.074185
+event SWITCH 1 100 0.694213
+event MISS 0 - nan
+event MATCH 0 102 2.409475
+event SWITCH 2 100 0.476995
+event FP - 101 nan
+event FP - 103 nan
+event MATCH 2 100 0.037479
+event FP - 102 nan
+event FP - 103 nan
+event FP - 104 nan
+event MATCH 0 102 1.30701
+event SWITCH 1 104 0.925098
+event SWITCH 2 103 2.579962
+event SWITCH 2 102 1.569371
+event MISS 1 - nan
+event MATCH 1 104 1.097901
+event SWITCH 2 103 2.244486
+event FP - 101 nan
+event FP - 102 nan
+event SWITCH 1 100 0.144399
+event SWITCH 0 104 0.147059
+event MISS 1 - nan
+event MISS 2 - nan
+event MATCH 1 100 2.170555
+event SWITCH 0 102 1.980833
+event MATCH 2 103 2.13664
+event SWITCH 0 100 2.746579
+event MISS 1 - nan
+event MATCH 0 100 0.179655
+event SWITCH 1 104 0.560715
+event MISS 2 - nan
+event MATCH 0 100 0.663112
+event SWITCH 1 101 1.867212
+event MISS 2 - nan
+event SWITCH 2 100 1.294174
+event FP - 104 nan
+event MATCH 0 100 0.74626
+event MATCH 1 101 2.884179
+event SWITCH 2 104 0.856132
+event MATCH 2 104 0.73248
+event SWITCH 0 103 2.641593
+event MATCH 1 101 0.902387
+event SWITCH 0 102 1.333704
+event FP - 100 nan
+event SWITCH 0 100 2.591067
+event MISS 1 - nan
+event MISS 2 - nan
+event MATCH 1 101 0.717598
+event MATCH 2 104 0.451473
+event FP - 100 nan
+event FP - 102 nan
+event MATCH 2 104 2.102421
+event SWITCH 1 103 2.263302
+event FP - 100 nan
+event SWITCH 0 101 0.142196
+event MISS 1 - nan
+event FP - 100 nan
+event SWITCH 0 103 0.619895
+event SWITCH 2 100 0.388354
+event MATCH 0 103 1.889971
+event MATCH 2 100 1.511401
+event SWITCH 1 101 1.877288
+event FP - 102 nan
+event FP - 104 nan
+event MATCH 0 103 1.299122
+event FP - 101 nan
+event FP - 104 nan
+event MISS 0 - nan
+event MISS 1 - nan
+event MISS 2 - nan
+metrics num_frames=64 num_switches=52 num_misses=30 num_false_positives=51 num_unique_objects=3 mostly_tracked=1 num_fragmentations=21 num_matches=63 num_objects=145 motp=1.2542121217391304 mota=0.08275862068965523
+case random_22
+frame
+o 0
+h 100 101 102
+d nan nan 0.445744
+frame
+o 
+h 100 101
+frame
+o 0
+h 101 102
+d 1.877189 2.80377
+frame
+o 
+h 100 101
+frame
+o 0
+h 100 102
+d 2.760535 0.013005
+frame
+o 0
+h 100 101
+d 1.027932 2.202745
+frame
+o 
+h 100 101
+frame
+o 0
+h 101
+d 1.962297
+frame
+o 
+h 101
+frame
+o 0
+h 101
+d nan
+frame
+o 
+h 102
+frame
+o 0
+h 100
+d 2.365618
+frame
+o 0
+h 100
+d 2.080672
+frame
+o 
+h 102
+frame
+o 
+h 101
+frame
+o 0
+h 100 101 102
+d nan 2.921962 2.963504
+frame
+o 0
+h 100 101 102
+d 2.062089 2.67316 0.846365
+frame
+o 
+h 101
+frame
+o 0
+h 
+d 
+frame
+o 0
+h 101
+d nan
+frame
+o 
+h 
+frame
+o 0
+h 101
+d 1.218295
+frame
+o 
+h 100 101
+frame
+o 0
+h 100 102
+d nan 0.483329
+frame
+o 0
+h 100 101
+d 0.573865 1.921167
+frame
+o 
+h 100 102
+frame
+o 
+h 100 102
+frame
+o 
+h 102
+frame
+o 
+h 100 101
+frame
+o 0
+h 102
+d nan
+frame
+o 0
+h 
+d 
+frame
+o 0
+h 100
+d 1.470735
+frame
+o 0
+h 102
+d 2.313621
+frame
+o 
+h 100 101 102
+frame
+o 0
+h 101
+d 2.388917
+frame
+o 0
+h 101 102
+d 0.859267 nan
+frame
+o 
+h 102
+frame
+o 
+h 
+frame
+o 0
+h 100 101 102
+d nan 1.168074 0.322042
+frame
+o 
+h 101 102
+frame
+o 0
+h 100 101 102
+d nan 2.347014 0.915722
+frame
+o 
+h 101 102
+frame
+o 0
+h 101
+d 1.75834
+frame
+o 0
+h 102
+d 2.033579
+frame
+o 0
+h 
+d 
+frame
+o 
+h 100 101
+frame
+o 0
+h 101
+d nan
+frame
+o 0
+h 100
+d 1.02824
+frame
+o 0
+h 100 101 102
+d 1.098194 2.763544 0.498318
+frame
+o 0
+h 100 102
+d 0.949327 1.182032
+frame
+o 0
+h 100 102
+d 0.155032 2.201653
+frame
+o 0
+h 
+d 
+frame
+o 0
+h 100 102
+d nan nan
+frame
+o 0
+h 101 102
+d 2.869781 0.902601
+frame
+o 0
+h 100 101
+d 1.180285 0.318016
+frame
+o 0
+h 101
+d 1.497806
+frame
+o 
+h 101 102
+frame
+o 0
+h 100 102
+d 1.864291 2.050036
+frame
+o 0
+h 100 101
+d 0.42983 1.032141
+frame
+o 
+h 100
+frame
+o 0
+h 
+d 
+frame
+o 0
+h 100 101 102
+d 2.852005 1.289403 nan
+frame
+o 0
+h 100 101 102
+d 1.187576 0.125796 2.165815
+frame
+o 0
+h 100 101
+d 0.711868 nan
+frame
+o 
+h 101 102
+frame
+o 0
+h 102
+d 1.255833
+frame
+o 0
+h 100 101 102
+d 1.313001 2.534179 2.296738
+frame
+o 0
+h 100 101
+d 1.921856 1.464378
+frame
+o 0
+h 101 102
+d nan 1.695428
+frame
+o 0
+h 100
+d nan
+frame
+o 
+h 100
+frame
+o 0
+h 102
+d 1.394105
+frame
+o 0
+h 100 101
+d 2.912112 1.442184
+frame
+o 0
+h 100
+d 0.34585
+frame
+o 0
+h 
+d 
+frame
+o 0
+h 100 101
+d 1.57831 0.513767
+frame
+o 0
+h 
+d 
+event MATCH 0 102 0.445744
+event FP - 100 nan
+event FP - 101 nan
+event FP - 100 nan
+event FP - 101 nan
+event MATCH 0 102 2.80377
+event FP - 101 nan
+event FP - 100 nan
+event FP - 101 nan
+event MATCH 0 102 0.013005
+event FP - 100 nan
+event SWITCH 0 100 1.027932
+event FP - 101 nan
+event FP - 100 nan
+event FP - 101 nan
+event SWITCH 0 101 1.962297
+event FP - 101 nan
+event MISS 0 - nan
+event FP - 101 nan
+event FP - 102 nan
+event SWITCH 0 100 2.365618
+event MATCH 0 100 2.080672
+event FP - 102 nan
+event FP - 101 nan
+event SWITCH 0 101 2.921962
+event FP - 100 nan
+event FP - 102 nan
+event MATCH 0 101 2.67316
+event FP - 100 nan
+event FP - 102 nan
+event FP - 101 nan
+event MISS 0 - nan
+event MISS 0 - nan
+event FP - 101 nan
+event MATCH 0 101 1.218295
+event FP - 100 nan
+event FP - 101 nan
+event SWITCH 0 102 0.483329
+event FP - 100 nan
+event SWITCH 0 100 0.573865
+event FP - 101 nan
+event FP - 100 nan
+event FP - 102 nan
+event FP - 100 nan
+event FP - 102 nan
+event FP - 102 nan
+event FP - 100 nan
+event FP - 101 nan
+event MISS 0 - nan
+event FP - 102 nan
+event MISS 0 - nan
+event MATCH 0 100 1.470735
+event SWITCH 0 102 2.313621
+event FP - 100 nan
+event FP - 101 nan
+event FP - 102 nan
+event SWITCH 0 101 2.388917
+event MATCH 0 101 0.859267
+event FP - 102 nan
+event FP - 102 nan
+event MATCH 0 101 1.168074
+event FP - 100 nan
+event FP - 102 nan
+event FP - 101 nan
+event FP - 102 nan
+event MATCH 0 101 2.347014
+event FP - 100 nan
+event FP - 102 nan
+event FP - 101 nan
+event FP - 102 nan
+event MATCH 0 101 1.75834
+event SWITCH 0 102 2.033579
+event MISS 0 - nan
+event FP - 100 nan
+event FP - 101 nan
+event MISS 0 - nan
+event FP - 101 nan
+event SWITCH 0 100 1.02824
+event MATCH 0 100 1.098194
+event FP - 101 nan
+event FP - 102 nan
+event MATCH 0 100 0.949327
+event FP - 102 nan
+event MATCH 0 100 0.155032
+event FP - 102 nan
+event MISS 0 - nan
+event MISS 0 - nan
+event FP - 100 nan
+event FP - 102 nan
+event SWITCH 0 102 0.902601
+event FP - 101 nan
+event SWITCH 0 101 0.318016
+event FP - 100 nan
+event MATCH 0 101 1.497806
+event FP - 101 nan
+event FP - 102 nan
+event SWITCH 0 100 1.864291
+event FP - 102 nan
+event MATCH 0 100 0.42983
+event FP - 101 nan
+event FP - 100 nan
+event MISS 0 - nan
+event MATCH 0 100 2.852005
+event FP - 101 nan
+event FP - 102 nan
+event MATCH 0 100 1.187576
+event FP - 101 nan
+event FP - 102 nan
+event MATCH 0 100 0.711868
+event FP - 101 nan
+event FP - 101 nan
+event FP - 102 nan
+event SWITCH 0 102 1.255833
+event MATCH 0 102 2.296738
+event FP - 100 nan
+event FP - 101 nan
+event SWITCH 0 101 1.464378
+event FP - 100 nan
+event SWITCH 0 102 1.695428
+event FP - 101 nan
+event MISS 0 - nan
+event FP - 100 nan
+event FP - 100 nan
+event MATCH 0 102 1.394105
+event SWITCH 0 101 1.442184
+event FP - 100 nan
+event SWITCH 0 100 0.34585
+event MISS 0 - nan
+event MATCH 0 100 1.57831
+event FP - 101 nan
+event MISS 0 - nan
+metrics num_frames=77 num_switches=18 num_misses=13 num_false_positives=78 num_unique_objects=1 mostly_tracked=0 num_fragmentations=8 num_matches=22 num_objects=53 motp=1.4344202000000001 mota=-1.0566037735849059
+case random_23
+frame
+o 0 1
+h 
+d 
+d 
+frame
+o 0 1
+h 100
+d 2.781285
+d 1.214623
+frame
+o 1
+h 101
+d 1.815015
+frame
+o 0
+h 
+d 
+frame
+o 0 1
+h 101
+d 2.688303
+d 2.310231
+frame
+o 0 1
+h 101
+d 0.202377
+d 1.950474
+frame
+o 1
+h 
+d 
+frame
+o 0 1
+h 
+d 
+d 
+frame
+o 0 1
+h 100 101
+d 0.8321 2.321578
+d nan 2.701663
+frame
+o 0
+h 100
+d 1.213076
+frame
+o 0 1
+h 101
+d 2.154619
+d 2.649673
+frame
+o 1
+h 100 101
+d 0.936221 nan
+frame
+o 0 1
+h 101
+d 0.539019
+d nan
+frame
+o 0 1
+h 
+d 
+d 
+frame
+o 0 1
+h 100 101
+d nan 1.758065
+d 2.827264 nan
+frame
+o 0 1
+h 100 101
+d 2.032118 1.98417
+d nan nan
+frame
+o 1
+h 100
+d nan
+frame
+o 1
+h 100 101
+d 2.47315 0.740973
+frame
+o 0
+h 100 101
+d 1.604208 2.020152
+frame
+o 0 1
+h 
+d 
+d 
+frame
+o 0 1
+h 100
+d 1.345374
+d 2.870566
+frame
+o 0 1
+h 101
+d 2.831308
+d nan
+frame
+o 0
+h 
+d 
+frame
+o 0
+h 100 101
+d 1.220845 nan
+frame
+o 0 1
+h 101
+d 0.453226
+d 0.688783
+frame
+o 1
+h 
+d 
+frame
+o 1
+h 100
+d 1.583172
+frame
+o 1
+h 
+d 
+frame
+o 0 1
+h 101
+d 2.504207
+d 0.790716
+frame
+o 0
+h 101
+d 1.896762
+frame
+o 0 1
+h 100
+d 0.737746
+d 0.69284
+frame
+o 0 1
+h 100
+d nan
+d 2.845218
+frame
+o 0
+h 100
+d nan
+frame
+o 
+h 101
+frame
+o 
+h 
+frame
+o 0
+h 100
+d 0.639837
+frame
+o 0
+h 100 101
+d 0.333357 nan
+frame
+o 0 1
+h 100 101
+d 1.914355 0.919667
+d 2.092335 0.379903
+frame
+o 0 1
+h 100 101
+d 0.159355 1.843376
+d 1.683304 2.659029
+frame
+o 0 1
+h 101
+d 1.079811
+d 1.812065
+frame
+o 0 1
+h 100 101
+d 0.413082 2.193896
+d 2.285005 0.488928
+frame
+o 0 1
+h 101
+d 1.202265
+d 1.803297
+event MISS 0 - nan
+event MISS 1 - nan
+event MATCH 1 100 1.214623
+event MISS 0 - nan
+event SWITCH 1 101 1.815015
+event MISS 0 - nan
+event MATCH 1 101 2.310231
+event MISS 0 - nan
+event MATCH 1 101 1.950474
+event MISS 0 - nan
+event MISS 1 - nan
+event MISS 0 - nan
+event MISS 1 - nan
+event MATCH 1 101 2.701663
+event MATCH 0 100 0.8321
+event MATCH 0 100 1.213076
+event MATCH 1 101 2.649673
+event MISS 0 - nan
+event SWITCH 1 100 0.936221
+event FP - 101 nan
+event SWITCH 0 101 0.539019
+event MISS 1 - nan
+event MISS 0 - nan
+event MISS 1 - nan
+event MATCH 0 101 1.758065
+event MATCH 1 100 2.827264
+event MATCH 0 101 1.98417
+event MISS 1 - nan
+event FP - 100 nan
+event MISS 1 - nan
+event FP - 100 nan
+event MATCH 1 100 2.47315
+event FP - 101 nan
+event MATCH 0 101 2.020152
+event FP - 100 nan
+event MISS 0 - nan
+event MISS 1 - nan
+event MATCH 1 100 2.870566
+event MISS 0 - nan
+event MATCH 0 101 2.831308
+event MISS 1 - nan
+event MISS 0 - nan
+event SWITCH 0 100 1.220845
+event FP - 101 nan
+event SWITCH 0 101 0.453226
+event MISS 1 - nan
+event MISS 1 - nan
+event MATCH 1 100 1.583172
+event MISS 1 - nan
+event MATCH 0 101 2.504207
+event MISS 1 - nan
+event MATCH 0 101 1.896762
+event MATCH 1 100 0.69284
+event MISS 0 - nan
+event MATCH 1 100 2.845218
+event MISS 0 - nan
+event MISS 0 - nan
+event FP - 100 nan
+event FP - 101 nan
+event SWITCH 0 100 0.639837
+event MATCH 0 100 0.333357
+event FP - 101 nan
+event MATCH 0 100 1.914355
+event SWITCH 1 101 0.379903
+event MATCH 0 100 0.159355
+event MATCH 1 101 2.659029
+event MATCH 1 101 1.812065
+event MISS 0 - nan
+event MATCH 0 100 0.413082
+event MATCH 1 101 0.488928
+event MATCH 1 101 1.803297
+event MISS 0 - nan
+metrics num_frames=42 num_switches=7 num_misses=29 num_false_positives=9 num_unique_objects=2 mostly_tracked=0 num_fragmentations=12 num_matches=27 num_objects=63 motp=1.6095955294117648 mota=0.2857142857142857
+case random_24
+frame
+o 0 1 2
+h 100 101
+d 0.706523 2.581972
+d 0.173975 1.776924
+d 0.061013 1.624403
+frame
+o 0 1 2
+h 
+d 
+d 
+d 
+frame
+o 0 2
+h 100 102
+d 2.02943 0.715535
+d nan 0.605519
+frame
+o 0 1 2
+h 102
+d 1.726503
+d 2.545926
+d nan
+frame
+o 0 1 2
+h 100
+d 2.887922
+d 1.038062
+d nan
+frame
+o 1 2
+h 100 102
+d 1.500058 1.009336
+d 2.630669 1.574539
+frame
+o 0 1 2
+h 102
+d 0.740671
+d nan
+d 2.191759
+frame
+o 0 1
+h 100
+d 0.322957
+d 2.733524
+frame
+o 0 1 2
+h 102 103
+d 0.534358 1.4157
+d 0.315259 1.877989
+d 2.479909 nan
+frame
+o 0 1 2
+h 101 102 103
+d 2.485091 1.647191 1.510548
+d 0.339136 2.523993 0.740769
+d 0.969935 0.111688 1.679164
+frame
+o 1
+h 100 102
+d 0.735626 0.213673
+frame
+o 0 2
+h 103
+d 1.789606
+d 2.556577
+frame
+o 0 1 2
+h 103
+d nan
+d nan
+d 1.186907
+frame
+o 0 1 2
+h 100 102
+d nan 0.457809
+d 2.435828 1.935688
+d 2.887018 nan
+frame
+o 0 1 2
+h 101 102 103
+d 0.986787 1.200062 nan
+d nan 0.785004 2.340961
+d 0.780092 nan nan
+frame
+o 0 1
+h 100 103
+d 2.632552 nan
+d 2.418754 2.088193
+frame
+o 0 1
+h 101 103
+d 2.344917 0.205411
+d 0.037708 nan
+frame
+o 0 1 2
+h 101 103
+d nan 0.085456
+d 2.674361 nan
+d 1.70894 2.401554
+frame
+o 
+h 102
+frame
+o 0 1 2
+h 100 101
+d 0.765493 2.21209
+d 1.101416 0.163865
+d 2.728202 1.472649
+frame
+o 1 2
+h 101
+d nan
+d 1.779338
+frame
+o 0 1 2
+h 101
+d 1.972201
+d 0.277446
+d 1.497094
+frame
+o 0 2
+h 102 103
+d 1.623531 1.966001
+d 0.264175 2.681558
+frame
+o 0 1 2
+h 100 101 102
+d nan 2.046301 0.723329
+d 2.576821 1.711051 2.219965
+d 2.254245 2.335991 0.763299
+frame
+o 0
+h 100 102 103
+d 0.28962 1.495801 2.553484
+frame
+o 0 1 2
+h 100 103
+d 0.993439 0.099785
+d 1.348042 1.332743
+d nan nan
+frame
+o 0 1
+h 101 102
+d nan 1.100662
+d 1.405444 2.514636
+frame
+o 1 2
+h 100 101 102 103
+d 1.049379 1.766649 nan nan
+d 0.572573 0.739548 0.717303 1.919945
+frame
+o 0
+h 100 101 102
+d 1.356468 nan 2.238109
+frame
+o 0 1 2
+h 100 101 102
+d nan 1.579557 nan
+d 2.254808 0.914152 0.616336
+d 2.847908 0.763886 2.069327
+frame
+o 0 2
+h 100 101 102
+d nan 0.345669 2.131798
+d 0.952375 2.659788 nan
+frame
+o 2
+h 102
+d 0.768892
+frame
+o 1 2
+h 102 103
+d 1.326486 1.437409
+d 1.704276 2.304102
+frame
+o 0 1 2
+h 100 101 102 103
+d 0.736312 0.202604 0.696287 0.500882
+d 1.555056 1.25378 nan 2.000546
+d 2.376121 2.024172 1.28622 1.585092
+frame
+o 0 1 2
+h 100 102 103
+d nan 2.07035 0.15601
+d 2.340164 0.499725 0.605792
+d nan nan nan
+frame
+o 0 2
+h 101 103
+d 2.803165 2.191217
+d 1.103573 1.290637
+frame
+o 1
+h 102 103
+d 2.834888 1.734709
+frame
+o 1 2
+h 100 103
+d 1.563154 1.291736
+d 2.688628 1.912532
+frame
+o 0 2
+h 101 102 103
+d 0.666518 0.468144 2.460564
+d 2.142494 0.373818 1.031632
+frame
+o 0 2
+h 100 103
+d 0.680805 nan
+d 1.422489 1.449749
+frame
+o 0 2
+h 101 103
+d 2.329519 0.960028
+d 2.152259 nan
+frame
+o 0 1 2
+h 102
+d 2.739604
+d nan
+d 2.539876
+frame
+o 2
+h 100
+d 2.812944
+frame
+o 0 1 2
+h 100 101 102
+d 0.0193 2.275088 2.331882
+d 1.648968 0.259953 1.539708
+d 2.354184 1.142168 0.677054
+frame
+o 0 1
+h 103
+d 0.851845
+d 0.682597
+frame
+o 0 1 2
+h 101 102 103
+d 2.695769 2.760182 0.758649
+d 0.650998 2.91158 nan
+d 1.27275 2.958244 nan
+frame
+o 1 2
+h 100 102 103
+d nan 2.400747 0.424047
+d 2.102019 0.148488 0.071084
+frame
+o 1 2
+h 100 101
+d nan 0.936365
+d 0.478759 0.070665
+frame
+o 0 1 2
+h 101 102 103
+d 0.31415 1.461117 1.105064
+d 2.62075 1.163205 1.135952
+d nan 1.273056 0.52621
+event MATCH 1 100 0.173975
+event MATCH 2 101 1.624403
+event MISS 0 - nan
+event MISS 0 - nan
+event MISS 1 - nan
+event MISS 2 - nan
+event MATCH 0 100 2.02943
+event SWITCH 2 102 0.605519
+event SWITCH 0 102 1.726503
+event MISS 1 - nan
+event MISS 2 - nan
+event MATCH 1 100 1.038062
+event MISS 0 - nan
+event MISS 2 - nan
+event MATCH 1 100 1.500058
+event MATCH 2 102 1.574539
+event MATCH 0 102 0.740671
+event MISS 1 - nan
+event MISS 2 - nan
+event MATCH 1 100 2.733524
+event MISS 0 - nan
+event MATCH 0 102 0.534358
+event SWITCH 1 103 1.877989
+event MISS 2 - nan
+event MATCH 0 102 1.647191
+event MATCH 1 103 0.740769
+event SWITCH 2 101 0.969935
+event SWITCH 1 102 0.213673
+event FP - 100 nan
+event SWITCH 0 103 1.789606
+event MISS 2 - nan
+event SWITCH 2 103 1.186907
+event MISS 0 - nan
+event MISS 1 - nan
+event MATCH 1 102 1.935688
+event SWITCH 2 100 2.887018
+event MISS 0 - nan
+event MATCH 1 102 0.785004
+event SWITCH 2 101 0.780092
+event MISS 0 - nan
+event FP - 103 nan
+event SWITCH 0 100 2.632552
+event SWITCH 1 103 2.088193
+event SWITCH 0 103 0.205411
+event SWITCH 1 101 0.037708
+event MATCH 0 103 0.085456
+event MATCH 1 101 2.674361
+event MISS 2 - nan
+event FP - 102 nan
+event MATCH 1 101 0.163865
+event SWITCH 0 100 0.765493
+event MISS 2 - nan
+event MATCH 2 101 1.779338
+event MISS 1 - nan
+event MATCH 1 101 0.277446
+event MISS 0 - nan
+event MISS 2 - nan
+event SWITCH 0 103 1.966001
+event SWITCH 2 102 0.264175
+event MATCH 1 101 1.711051
+event MATCH 2 102 0.763299
+event MISS 0 - nan
+event FP - 100 nan
+event MATCH 0 103 2.553484
+event FP - 100 nan
+event FP - 102 nan
+event MATCH 0 103 0.099785
+event SWITCH 1 100 1.348042
+event MISS 2 - nan
+event SWITCH 0 102 1.100662
+event SWITCH 1 101 1.405444
+event MATCH 1 101 1.766649
+event MATCH 2 102 0.717303
+event FP - 100 nan
+event FP - 103 nan
+event MATCH 0 102 2.238109
+event FP - 100 nan
+event FP - 101 nan
+event MATCH 1 101 0.914152
+event MATCH 2 102 2.069327
+event MISS 0 - nan
+event FP - 100 nan
+event MATCH 0 102 2.131798
+event SWITCH 2 100 0.952375
+event FP - 101 nan
+event SWITCH 2 102 0.768892
+event MATCH 2 102 1.704276
+event SWITCH 1 103 1.437409
+event MATCH 0 102 0.696287
+event MATCH 1 103 2.000546
+event SWITCH 2 101 2.024172
+event FP - 100 nan
+event MATCH 0 102 2.07035
+event MATCH 1 103 0.605792
+event MISS 2 - nan
+event FP - 100 nan
+event MATCH 2 101 1.103573
+event SWITCH 0 103 2.191217
+event MATCH 1 103 1.734709
+event FP - 102 nan
+event MATCH 1 103 1.291736
+event SWITCH 2 100 2.688628
+event MATCH 0 103 2.460564
+event SWITCH 2 102 0.373818
+event FP - 101 nan
+event SWITCH 0 100 0.680805
+event SWITCH 2 103 1.449749
+event SWITCH 0 103 0.960028
+event SWITCH 2 101 2.152259
+event SWITCH 2 102 2.539876
+event MISS 0 - nan
+event MISS 1 - nan
+event SWITCH 2 100 2.812944
+event MATCH 2 100 2.354184
+event SWITCH 0 102 2.331882
+event SWITCH 1 101 0.259953
+event SWITCH 1 103 0.682597
+event MISS 0 - nan
+event MATCH 0 102 2.760182
+event SWITCH 1 101 0.650998
+event MISS 2 - nan
+event FP - 103 nan
+event MATCH 2 100 2.102019
+event SWITCH 1 103 0.424047
+event FP - 102 nan
+event MATCH 2 100 0.478759
+event SWITCH 1 101 0.936365
+event MATCH 0 102 1.461117
+event MATCH 1 101 2.62075
+event SWITCH 2 103 0.52621
+metrics num_frames=49 num_switches=39 num_misses=30 num_false_positives=18 num_unique_objects=3 mostly_tracked=1 num_fragmentations=22 num_matches=43 num_objects=112 motp=1.379793731707317 mota=0.2232142857142857
+case random_25
+frame
+o 0 1 2 3
+h 
+d 
+d 
+d 
+d 
+frame
+o 0 1 2 3
+h 
+d 
+d 
+d 
+d 
+frame
+o 1 2 3
+h 
+d 
+d 
+d 
+frame
+o 0 1 3
+h 
+d 
+d 
+d 
+frame
+o 0 1 2 3
+h 
+d 
+d 
+d 
+d 
+frame
+o 0 1 2 3
+h 100
+d 2.213599
+d 1.465744
+d nan
+d 0.045066
+frame
+o 0 1
+h 
+d 
+d 
+frame
+o 0 1 2 3
+h 100
+d 2.849552
+d 1.809427
+d 1.845348
+d nan
+frame
+o 1 2 3
+h 100
+d 0.774331
+d 2.582132
+d 1.685782
+frame
+o 0 2 3
+h 
+d 
+d 
+d 
+frame
+o 0 1 2 3
+h 
+d 
+d 
+d 
+d 
+frame
+o 0 1 2
+h 
+d 
+d 
+d 
+frame
+o 1 3
+h 100
+d 0.89011
+d 1.301582
+frame
+o 2 3
+h 
+d 
+d 
+frame
+o 2
+h 100
+d 1.647107
+frame
+o 0 1 2 3
+h 
+d 
+d 
+d 
+d 
+frame
+o 0 1 2
+h 100
+d 1.19566
+d 1.172392
+d 1.153515
+frame
+o 0 1 3
+h 
+d 
+d 
+d 
+frame
+o 0 2
+h 
+d 
+d 
+frame
+o 0
+h 
+d 
+frame
+o 0 1 3
+h 100
+d 2.365172
+d 0.06189
+d nan
+frame
+o 1 3
+h 
+d 
+d 
+frame
+o 0 1 2 3
+h 
+d 
+d 
+d 
+d 
+frame
+o 3
+h 
+d 
+frame
+o 0 3
+h 100
+d 1.80655
+d 0.105137
+frame
+o 0 1 2 3
+h 
+d 
+d 
+d 
+d 
+frame
+o 0 1 2
+h 
+d 
+d 
+d 
+frame
+o 0 1 3
+h 100
+d 0.279187
+d 1.508661
+d 2.552653
+frame
+o 3
+h 100
+d 1.9515
+frame
+o 0 2 3
+h 100
+d 2.406481
+d 0.216619
+d 2.895658
+frame
+o 0 2 3
+h 
+d 
+d 
+d 
+frame
+o 0 1 2 3
+h 100
+d 2.274489
+d 0.89828
+d nan
+d 0.242898
+frame
+o 0 1 2 3
+h 
+d 
+d 
+d 
+d 
+frame
+o 0 1 2 3
+h 
+d 
+d 
+d 
+d 
+frame
+o 0 1 2 3
+h 
+d 
+d 
+d 
+d 
+frame
+o 0 1 2 3
+h 
+d 
+d 
+d 
+d 
+frame
+o 0 3
+h 100
+d 1.033093
+d 1.6144
+frame
+o 1 3
+h 
+d 
+d 
+frame
+o 1
+h 
+d 
+frame
+o 0 1 2 3
+h 
+d 
+d 
+d 
+d 
+frame
+o 0 1 2 3
+h 
+d 
+d 
+d 
+d 
+frame
+o 1 2 3
+h 
+d 
+d 
+d 
+frame
+o 0 1 2 3
+h 
+d 
+d 
+d 
+d 
+frame
+o 0 2 3
+h 
+d 
+d 
+d 
+frame
+o 0 1 2 3
+h 100
+d 0.10815
+d 1.119592
+d 1.194974
+d nan
+frame
+o 1 2 3
+h 
+d 
+d 
+d 
+frame
+o 0 2 3
+h 
+d 
+d 
+d 
+frame
+o 2 3
+h 100
+d 1.937621
+d 1.967918
+frame
+o 0 2 3
+h 
+d 
+d 
+d 
+frame
+o 0
+h 
+d 
+frame
+o 0 1
+h 
+d 
+d 
+frame
+o 0 1 2 3
+h 100
+d 0.060927
+d 2.86541
+d 0.735336
+d 1.110353
+frame
+o 0 1 2 3
+h 
+d 
+d 
+d 
+d 
+frame
+o 0 2 3
+h 100
+d 0.620852
+d 2.725923
+d nan
+frame
+o 0 2
+h 100
+d 2.130685
+d 1.429278
+frame
+o 0 1 2 3
+h 100
+d 0.992741
+d 2.471288
+d nan
+d 1.109981
+frame
+o 0 2 3
+h 100
+d 1.200082
+d 1.238168
+d 1.496701
+event MISS 0 - nan
+event MISS 1 - nan
+event MISS 2 - nan
+event MISS 3 - nan
+event MISS 0 - nan
+event MISS 1 - nan
+event MISS 2 - nan
+event MISS 3 - nan
+event MISS 1 - nan
+event MISS 2 - nan
+event MISS 3 - nan
+event MISS 0 - nan
+event MISS 1 - nan
+event MISS 3 - nan
+event MISS 0 - nan
+event MISS 1 - nan
+event MISS 2 - nan
+event MISS 3 - nan
+event MATCH 3 100 0.045066
+event MISS 0 - nan
+event MISS 1 - nan
+event MISS 2 - nan
+event MISS 0 - nan
+event MISS 1 - nan
+event MATCH 1 100 1.809427
+event MISS 0 - nan
+event MISS 2 - nan
+event MISS 3 - nan
+event MATCH 1 100 0.774331
+event MISS 2 - nan
+event MISS 3 - nan
+event MISS 0 - nan
+event MISS 2 - nan
+event MISS 3 - nan
+event MISS 0 - nan
+event MISS 1 - nan
+event MISS 2 - nan
+event MISS 3 - nan
+event MISS 0 - nan
+event MISS 1 - nan
+event MISS 2 - nan
+event MATCH 1 100 0.89011
+event MISS 3 - nan
+event MISS 2 - nan
+event MISS 3 - nan
+event MATCH 2 100 1.647107
+event MISS 0 - nan
+event MISS 1 - nan
+event MISS 2 - nan
+event MISS 3 - nan
+event MATCH 1 100 1.172392
+event MISS 0 - nan
+event MISS 2 - nan
+event MISS 0 - nan
+event MISS 1 - nan
+event MISS 3 - nan
+event MISS 0 - nan
+event MISS 2 - nan
+event MISS 0 - nan
+event MATCH 1 100 0.06189
+event MISS 0 - nan
+event MISS 3 - nan
+event MISS 1 - nan
+event MISS 3 - nan
+event MISS 0 - nan
+event MISS 1 - nan
+event MISS 2 - nan
+event MISS 3 - nan
+event MISS 3 - nan
+event MATCH 3 100 0.105137
+event MISS 0 - nan
+event MISS 0 - nan
+event MISS 1 - nan
+event MISS 2 - nan
+event MISS 3 - nan
+event MISS 0 - nan
+event MISS 1 - nan
+event MISS 2 - nan
+event MATCH 1 100 1.508661
+event MISS 0 - nan
+event MISS 3 - nan
+event MATCH 3 100 1.9515
+event MATCH 2 100 0.216619
+event MISS 0 - nan
+event MISS 3 - nan
+event MISS 0 - nan
+event MISS 2 - nan
+event MISS 3 - nan
+event MATCH 1 100 0.89828
+event MISS 0 - nan
+event MISS 2 - nan
+event MISS 3 - nan
+event MISS 0 - nan
+event MISS 1 - nan
+event MISS 2 - nan
+event MISS 3 - nan
+event MISS 0 - nan
+event MISS 1 - nan
+event MISS 2 - nan
+event MISS 3 - nan
+event MISS 0 - nan
+event MISS 1 - nan
+event MISS 2 - nan
+event MISS 3 - nan
+event MISS 0 - nan
+event MISS 1 - nan
+event MISS 2 - nan
+event MISS 3 - nan
+event MATCH 3 100 1.6144
+event MISS 0 - nan
+event MISS 1 - nan
+event MISS 3 - nan
+event MISS 1 - nan
+event MISS 0 - nan
+event MISS 1 - nan
+event MISS 2 - nan
+event MISS 3 - nan
+event MISS 0 - nan
+event MISS 1 - nan
+event MISS 2 - nan
+event MISS 3 - nan
+event MISS 1 - nan
+event MISS 2 - nan
+event MISS 3 - nan
+event MISS 0 - nan
+event MISS 1 - nan
+event MISS 2 - nan
+event MISS 3 - nan
+event MISS 0 - nan
+event MISS 2 - nan
+event MISS 3 - nan
+event MATCH 1 100 1.119592
+event MISS 0 - nan
+event MISS 2 - nan
+event MISS 3 - nan
+event MISS 1 - nan
+event MISS 2 - nan
+event MISS 3 - nan
+event MISS 0 - nan
+event MISS 2 - nan
+event MISS 3 - nan
+event MATCH 2 100 1.937621
+event MISS 3 - nan
+event MISS 0 - nan
+event MISS 2 - nan
+event MISS 3 - nan
+event MISS 0 - nan
+event MISS 0 - nan
+event MISS 1 - nan
+event MATCH 1 100 2.86541
+event MISS 0 - nan
+event MISS 2 - nan
+event MISS 3 - nan
+event MISS 0 - nan
+event MISS 1 - nan
+event MISS 2 - nan
+event MISS 3 - nan
+event MATCH 2 100 2.725923
+event MISS 0 - nan
+event MISS 3 - nan
+event MATCH 2 100 1.429278
+event MISS 0 - nan
+event MATCH 1 100 2.471288
+event MISS 0 - nan
+event MISS 2 - nan
+event MISS 3 - nan
+event MATCH 2 100 1.238168
+event MISS 0 - nan
+event MISS 3 - nan
+metrics num_frames=57 num_switches=0 num_misses=149 num_false_positives=0 num_unique_objects=4 mostly_tracked=0 num_fragmentations=14 num_matches=20 num_objects=169 motp=1.32411 mota=0.11834319526627224
+case random_26
+frame
+o 0
+h 100
+d nan
+frame
+o 
+h 100
+frame
+o 0
+h 100
+d 0.78888
+frame
+o 0
+h 
+d 
+frame
+o 0
+h 100
+d nan
+frame
+o 0
+h 
+d 
+frame
+o 0
+h 100 101
+d 1.277097 2.524759
+frame
+o 0
+h 101
+d 0.518011
+frame
+o 
+h 100
+frame
+o 0
+h 100
+d nan
+frame
+o 0
+h 
+d 
+frame
+o 0
+h 100 101
+d 0.034468 nan
+frame
+o 
+h 
+event MISS 0 - nan
+event FP - 100 nan
+event FP - 100 nan
+event MATCH 0 100 0.78888
+event MISS 0 - nan
+event MISS 0 - nan
+event FP - 100 nan
+event MISS 0 - nan
+event MATCH 0 100 1.277097
+event FP - 101 nan
+event SWITCH 0 101 0.518011
+event FP - 100 nan
+event MISS 0 - nan
+event FP - 100 nan
+event MISS 0 - nan
+event SWITCH 0 100 0.034468
+event FP - 101 nan
+metrics num_frames=13 num_switches=2 num_misses=6 num_false_positives=7 num_unique_objects=1 mostly_tracked=0 num_fragmentations=2 num_matches=2 num_objects=10 motp=0.6546139999999999 mota=-0.5
+case random_27
+frame
+o 0 1
+h 100 101 102
+d 1.18067 0.546338 0.885997
+d nan 0.19161 1.666329
+frame
+o 1
+h 100 102
+d nan 0.279518
+frame
+o 0 1
+h 
+d 
+d 
+frame
+o 0
+h 100
+d 1.120336
+frame
+o 0
+h 100
+d 0.87267
+frame
+o 0
+h 100
+d 2.673422
+frame
+o 1
+h 
+d 
+frame
+o 0
+h 101 102
+d 0.69231 1.330786
+frame
+o 0
+h 100 101 102
+d 0.425473 2.363016 0.572564
+frame
+o 0 1
+h 
+d 
+d 
+frame
+o 0 1
+h 
+d 
+d 
+frame
+o 0 1
+h 100 101
+d 0.115538 2.958244
+d 0.849083 1.889321
+frame
+o 0 1
+h 
+d 
+d 
+frame
+o 0
+h 101 102
+d nan 1.852207
+frame
+o 0
+h 101 102
+d 1.777957 2.635178
+frame
+o 0
+h 100 101 102
+d nan 0.081655 2.028686
+frame
+o 0 1
+h 100 102
+d 2.329375 2.110862
+d nan nan
+frame
+o 
+h 100 101 102
+frame
+o 0 1
+h 100 102
+d 0.226899 2.521381
+d 2.263376 nan
+frame
+o 0 1
+h 100 101 102
+d nan 2.21534 1.957269
+d 2.084502 1.870652 0.868079
+frame
+o 1
+h 100
+d 0.286005
+frame
+o 0 1
+h 
+d 
+d 
+frame
+o 0 1
+h 101
+d 1.786591
+d 1.93294
+frame
+o 0 1
+h 101
+d 2.926444
+d 0.093947
+frame
+o 0
+h 100
+d 1.873813
+frame
+o 0
+h 101
+d 0.407344
+frame
+o 0
+h 101
+d 1.016555
+frame
+o 0 1
+h 100 102
+d 0.176167 1.87637
+d 2.187704 1.192246
+frame
+o 0
+h 100 102
+d 0.332644 1.109115
+frame
+o 0 1
+h 
+d 
+d 
+frame
+o 0 1
+h 101
+d 2.141242
+d 0.900658
+frame
+o 0 1
+h 100 101
+d nan 1.847846
+d 2.984767 1.739923
+frame
+o 0 1
+h 102
+d 0.939897
+d nan
+frame
+o 0 1
+h 101
+d 0.081712
+d 2.366534
+frame
+o 0 1
+h 100 102
+d 2.017967 0.561686
+d 2.485566 1.135317
+frame
+o 
+h 100 102
+frame
+o 1
+h 101
+d 1.119515
+frame
+o 0 1
+h 100
+d 1.359862
+d 0.751321
+frame
+o 0 1
+h 100 102
+d 0.974958 2.325968
+d nan 0.30166
+event MATCH 0 102 0.885997
+event MATCH 1 101 0.19161
+event FP - 100 nan
+event SWITCH 1 102 0.279518
+event FP - 100 nan
+event MISS 0 - nan
+event MISS 1 - nan
+event SWITCH 0 100 1.120336
+event MATCH 0 100 0.87267
+event MATCH 0 100 2.673422
+event MISS 1 - nan
+event SWITCH 0 101 0.69231
+event FP - 102 nan
+event MATCH 0 101 2.363016
+event FP - 100 nan
+event FP - 102 nan
+event MISS 0 - nan
+event MISS 1 - nan
+event MISS 0 - nan
+event MISS 1 - nan
+event MATCH 0 101 2.958244
+event SWITCH 1 100 0.849083
+event MISS 0 - nan
+event MISS 1 - nan
+event SWITCH 0 102 1.852207
+event FP - 101 nan
+event MATCH 0 102 2.635178
+event FP - 101 nan
+event MATCH 0 102 2.028686
+event FP - 100 nan
+event FP - 101 nan
+event MATCH 0 102 2.110862
+event MISS 1 - nan
+event FP - 100 nan
+event FP - 100 nan
+event FP - 101 nan
+event FP - 102 nan
+event MATCH 0 102 2.521381
+event MATCH 1 100 2.263376
+event MATCH 0 102 1.957269
+event MATCH 1 100 2.084502
+event FP - 101 nan
+event MATCH 1 100 0.286005
+event MISS 0 - nan
+event MISS 1 - nan
+event SWITCH 0 101 1.786591
+event MISS 1 - nan
+event MATCH 0 101 2.926444
+event MISS 1 - nan
+event SWITCH 0 100 1.873813
+event SWITCH 0 101 0.407344
+event MATCH 0 101 1.016555
+event MATCH 1 100 2.187704
+event SWITCH 0 102 1.87637
+event MATCH 0 102 1.109115
+event FP - 100 nan
+event MISS 0 - nan
+event MISS 1 - nan
+event SWITCH 1 101 0.900658
+event MISS 0 - nan
+event MATCH 1 101 1.739923
+event MISS 0 - nan
+event FP - 100 nan
+event MATCH 0 102 0.939897
+event MISS 1 - nan
+event MATCH 1 101 2.366534
+event MISS 0 - nan
+event MATCH 0 102 0.561686
+event SWITCH 1 100 2.485566
+event FP - 100 nan
+event FP - 102 nan
+event SWITCH 1 101 1.119515
+event SWITCH 1 100 0.751321
+event MISS 0 - nan
+event MATCH 0 102 2.325968
+event MISS 1 - nan
+event FP - 100 nan
+metrics num_frames=39 num_switches=13 num_misses=22 num_false_positives=19 num_unique_objects=2 mostly_tracked=0 num_fragmentations=12 num_matches=23 num_objects=58 motp=1.583352111111111 mota=0.06896551724137934
+case random_28
+frame
+o 0 1 3
+h 100 101 102
+d 2.010327 1.610423 nan
+d 2.541101 0.068289 1.473945
+d 2.387726 nan 1.308789
+frame
+o 2
+h 100 101 102
+d 2.275056 2.813624 2.932252
+frame
+o 0 1 2 3
+h 100
+d 2.474204
+d 0.891458
+d 2.85676
+d 0.69777
+frame
+o 2 3
+h 102
+d 1.263869
+d 2.687275
+frame
+o 1 3
+h 100 101 102
+d 0.636241 2.836096 0.775115
+d 0.346828 nan 2.486482
+frame
+o 0 3
+h 100 101
+d 2.554716 0.509366
+d 1.216719 nan
+frame
+o 0 1 2 3
+h 100 101 102
+d 1.244662 1.094454 2.244397
+d 1.407876 nan nan
+d 0.289886 1.456377 2.991106
+d 1.084928 1.224052 nan
+frame
+o 0 1 2
+h 100 101
+d 0.718863 1.043551
+d 1.208524 2.486978
+d 0.150608 1.022968
+frame
+o 0 1 2 3
+h 
+d 
+d 
+d 
+d 
+frame
+o 0 2 3
+h 100
+d 0.280115
+d nan
+d 0.755646
+frame
+o 0 1 2 3
+h 100 102
+d 0.601035 2.343776
+d 1.424328 2.433675
+d 0.469522 1.965009
+d 2.354091 2.409173
+frame
+o 0 1 2 3
+h 100 102
+d 0.768993 2.702642
+d 0.660214 2.238628
+d 1.8807 2.263708
+d 1.385719 1.823312
+frame
+o 1 2 3
+h 101
+d nan
+d 2.043598
+d 1.99593
+frame
+o 1 3
+h 102
+d 1.485235
+d 1.086192
+frame
+o 1 2 3
+h 100 102
+d 2.059517 0.143241
+d 1.699086 1.110572
+d 2.346104 2.536463
+frame
+o 0 1 2 3
+h 100 101 102
+d 1.187572 2.557785 2.20812
+d 0.466426 2.287162 nan
+d 0.811222 1.355856 1.863864
+d 2.669064 1.133632 0.073015
+frame
+o 1 2
+h 100 101 102
+d 1.230161 2.714436 0.740779
+d nan 1.143677 0.472125
+frame
+o 0 3
+h 101
+d 0.776989
+d 0.583372
+frame
+o 0 1 2 3
+h 100 102
+d 0.780967 0.126894
+d nan 2.368945
+d 1.258875 0.698698
+d nan 1.595955
+frame
+o 1 2 3
+h 101
+d 1.42192
+d 0.354009
+d 0.910673
+frame
+o 2 3
+h 100 102
+d 2.989248 2.338269
+d 2.73647 2.763996
+frame
+o 0 2 3
+h 100 102
+d 1.564586 0.841949
+d 0.610824 0.11182
+d 2.680029 0.172718
+frame
+o 0 1 2 3
+h 
+d 
+d 
+d 
+d 
+frame
+o 0 3
+h 100 101 102
+d 2.494003 1.571116 nan
+d 2.595248 2.033658 1.991986
+frame
+o 0 1 2 3
+h 100 102
+d 2.708344 1.534288
+d 1.568134 2.213091
+d 0.453799 1.492267
+d 1.637944 0.128532
+frame
+o 0 1 3
+h 101 102
+d 0.851294 nan
+d 0.926028 1.769578
+d 0.882295 2.263624
+frame
+o 0 1 2 3
+h 102
+d 0.894948
+d 1.992197
+d 1.790267
+d 2.244934
+frame
+o 0 1 2 3
+h 100 101
+d 0.993836 2.134106
+d 0.764027 nan
+d 0.264105 2.340021
+d nan nan
+frame
+o 0 1 2
+h 100 102
+d 1.712952 nan
+d 1.460648 2.778322
+d 2.726558 1.960851
+frame
+o 0 2
+h 100 101
+d 1.137212 1.135171
+d 2.792627 nan
+frame
+o 0 2 3
+h 102
+d 0.660875
+d 1.049646
+d 1.217552
+frame
+o 0 1 3
+h 102
+d 2.572257
+d 1.537233
+d 1.887944
+frame
+o 1 2 3
+h 100 101 102
+d 1.429182 2.081211 1.218791
+d nan 2.072737 0.042755
+d nan 1.662583 0.149089
+frame
+o 0 1 2 3
+h 100 102
+d 1.06491 2.275295
+d 0.421 1.651453
+d 1.133455 1.843807
+d nan 1.698115
+frame
+o 0 1 2 3
+h 100 102
+d 1.579599 1.287715
+d 1.6139 0.969263
+d 1.904688 2.163607
+d 2.745595 nan
+frame
+o 0 1 2 3
+h 100 101
+d 2.357513 1.148315
+d 2.868514 1.559998
+d 0.090928 1.248334
+d 0.397632 1.706734
+frame
+o 1 2
+h 100 101
+d 1.775497 2.921808
+d 2.318944 nan
+frame
+o 0 1 2
+h 
+d 
+d 
+d 
+frame
+o 0 1 3
+h 
+d 
+d 
+d 
+frame
+o 0 2 3
+h 100 101
+d 2.257542 0.684099
+d nan nan
+d 2.473857 1.77133
+frame
+o 0 1 2 3
+h 100 101
+d 1.057639 2.373226
+d 0.471339 0.747062
+d 1.138597 1.884833
+d 2.727433 1.480483
+frame
+o 0 1 2
+h 100
+d 1.358706
+d 0.180167
+d 2.078331
+frame
+o 0 2
+h 100 101
+d 1.479603 0.268308
+d 2.912924 2.08419
+frame
+o 0 1 2 3
+h 101 102
+d 2.021265 2.45366
+d 0.650216 2.505674
+d 2.240447 2.453794
+d 2.325303 1.173727
+frame
+o 0 2 3
+h 100 101 102
+d 2.713851 1.154158 1.145386
+d 2.786106 nan 2.325737
+d 2.552398 1.335633 1.870514
+frame
+o 0 1 2 3
+h 101
+d 1.080349
+d 2.636177
+d 2.82384
+d 2.807885
+event MATCH 0 100 2.010327
+event MATCH 1 101 0.068289
+event MATCH 3 102 1.308789
+event MATCH 2 100 2.275056
+event FP - 101 nan
+event FP - 102 nan
+event MATCH 0 100 2.474204
+event MISS 1 - nan
+event MISS 2 - nan
+event MISS 3 - nan
+event MATCH 3 102 2.687275
+event MISS 2 - nan
+event MATCH 1 101 2.836096
+event MATCH 3 102 2.486482
+event FP - 100 nan
+event MATCH 0 100 2.554716
+event MISS 3 - nan
+event FP - 101 nan
+event MATCH 0 100 1.244662
+event SWITCH 2 102 2.991106
+event SWITCH 3 101 1.224052
+event MISS 1 - nan
+event MATCH 0 100 0.718863
+event MATCH 1 101 2.486978
+event MISS 2 - nan
+event MISS 0 - nan
+event MISS 1 - nan
+event MISS 2 - nan
+event MISS 3 - nan
+event MATCH 0 100 0.280115
+event MISS 2 - nan
+event MISS 3 - nan
+event MATCH 0 100 0.601035
+event MATCH 2 102 1.965009
+event MISS 1 - nan
+event MISS 3 - nan
+event MATCH 0 100 0.768993
+event MATCH 2 102 2.263708
+event MISS 1 - nan
+event MISS 3 - nan
+event MATCH 3 101 1.99593
+event MISS 1 - nan
+event MISS 2 - nan
+event SWITCH 3 102 1.086192
+event MISS 1 - nan
+event MATCH 2 102 1.110572
+event SWITCH 1 100 2.059517
+event MISS 3 - nan
+event MATCH 0 100 1.187572
+event MATCH 2 102 1.863864
+event SWITCH 3 101 1.133632
+event MISS 1 - nan
+event MATCH 1 100 1.230161
+event MATCH 2 102 0.472125
+event FP - 101 nan
+event MATCH 3 101 0.583372
+event MISS 0 - nan
+event MATCH 0 100 0.780967
+event MATCH 2 102 0.698698
+event MISS 1 - nan
+event MISS 3 - nan
+event MATCH 3 101 0.910673
+event MISS 1 - nan
+event MISS 2 - nan
+event MATCH 2 102 2.338269
+event SWITCH 3 100 2.73647
+event MATCH 0 100 1.564586
+event MATCH 2 102 0.11182
+event MISS 3 - nan
+event MISS 0 - nan
+event MISS 1 - nan
+event MISS 2 - nan
+event MISS 3 - nan
+event MATCH 0 100 2.494003
+event SWITCH 3 102 1.991986
+event FP - 101 nan
+event MATCH 0 100 2.708344
+event MATCH 2 102 1.492267
+event MISS 1 - nan
+event MISS 3 - nan
+event MATCH 3 102 2.263624
+event SWITCH 0 101 0.851294
+event MISS 1 - nan
+event MATCH 2 102 1.790267
+event MISS 0 - nan
+event MISS 1 - nan
+event MISS 3 - nan
+event MATCH 0 101 2.134106
+event MATCH 1 100 0.764027
+event MISS 2 - nan
+event MISS 3 - nan
+event MATCH 1 100 1.460648
+event MATCH 2 102 1.960851
+event MISS 0 - nan
+event MATCH 0 101 1.135171
+event SWITCH 2 100 2.792627
+event MATCH 3 102 1.217552
+event MISS 0 - nan
+event MISS 2 - nan
+event MATCH 3 102 1.887944
+event MISS 0 - nan
+event MISS 1 - nan
+event MATCH 1 100 1.429182
+event MATCH 3 102 0.149089
+event SWITCH 2 101 2.072737
+event MATCH 1 100 0.421
+event MATCH 3 102 1.698115
+event MISS 0 - nan
+event MISS 2 - nan
+event MATCH 1 100 1.6139
+event SWITCH 0 102 1.287715
+event MISS 2 - nan
+event MISS 3 - nan
+event MATCH 1 100 2.868514
+event MATCH 2 101 1.248334
+event MISS 0 - nan
+event MISS 3 - nan
+event MATCH 1 100 1.775497
+event MISS 2 - nan
+event FP - 101 nan
+event MISS 0 - nan
+event MISS 1 - nan
+event MISS 2 - nan
+event MISS 0 - nan
+event MISS 1 - nan
+event MISS 3 - nan
+event SWITCH 0 101 0.684099
+event SWITCH 3 100 2.473857
+event MISS 2 - nan
+event MATCH 0 101 2.373226
+event MATCH 1 100 0.471339
+event MISS 2 - nan
+event MISS 3 - nan
+event MATCH 1 100 0.180167
+event MISS 0 - nan
+event MISS 2 - nan
+event MATCH 0 101 0.268308
+event SWITCH 2 100 2.912924
+event MATCH 0 101 2.021265
+event SWITCH 3 102 1.173727
+event MISS 1 - nan
+event MISS 2 - nan
+event MATCH 0 101 1.154158
+event MATCH 2 100 2.786106
+event MATCH 3 102 1.870514
+event MATCH 0 101 1.080349
+event MISS 1 - nan
+event MISS 2 - nan
+event MISS 3 - nan
+metrics num_frames=46 num_switches=15 num_misses=68 num_false_positives=7 num_unique_objects=4 mostly_tracked=0 num_fragmentations=35 num_matches=59 num_objects=142 motp=1.568500108108108 mota=0.3661971830985915
+case random_29
+frame
+o 1
+h 100 103 104
+d nan nan 1.683398
+frame
+o 0 1 2
+h 103
+d 0.146797
+d 0.976781
+d 0.343964
+frame
+o 0 2
+h 100 101 102 104
+d nan 0.637459 nan 0.110492
+d 1.307244 1.669371 1.023879 1.910576
+frame
+o 0 1
+h 100 101 102
+d 0.811218 2.003783 nan
+d 2.51741 0.484543 nan
+frame
+o 0 1 2
+h 100 102
+d 1.882195 2.1131
+d 2.290455 0.34177
+d nan 1.429885
+frame
+o 0 1 2
+h 100 102 104
+d 0.547618 2.378813 1.696603
+d 0.0387 0.210297 0.195884
+d 2.001124 0.731086 1.764198
+frame
+o 0 1
+h 
+d 
+d 
+frame
+o 0 1 2
+h 100
+d nan
+d 1.276994
+d 1.285233
+frame
+o 1
+h 101 102 103
+d 1.430463 1.387813 1.271162
+frame
+o 0 1 2
+h 100 102 103
+d 0.123335 2.032798 1.209581
+d 2.102177 2.778356 1.374857
+d 0.083064 1.461529 nan
+frame
+o 0 1 2
+h 103
+d 0.447509
+d 0.527275
+d nan
+frame
+o 0 1 2
+h 100 102 103
+d 2.055656 2.188113 2.18909
+d 0.608976 2.486694 2.631485
+d 2.821714 1.698575 0.275634
+frame
+o 2
+h 100 103
+d nan 0.902424
+frame
+o 1 2
+h 100 103
+d 1.351086 0.492736
+d 1.083869 1.597109
+frame
+o 0 1 2
+h 101 102 104
+d 2.271241 nan 0.739263
+d 0.360102 2.861432 0.803398
+d 1.744785 1.762484 0.442099
+frame
+o 0
+h 100 101
+d nan 1.54015
+frame
+o 1 2
+h 100 102
+d 1.735832 nan
+d 0.11106 0.454133
+frame
+o 0
+h 104
+d nan
+frame
+o 1 2
+h 100 102 103
+d 2.550904 2.872956 0.7392
+d 1.14832 1.73553 1.641421
+frame
+o 0 1
+h 101 103 104
+d 2.352477 2.074895 2.959882
+d 1.314562 0.004769 nan
+frame
+o 0 1 2
+h 100 102 103
+d 2.122461 1.319876 nan
+d 1.223749 1.461412 1.571594
+d nan nan nan
+frame
+o 0 1 2
+h 100 104
+d 0.641326 1.722166
+d nan 0.680548
+d 2.652524 1.439288
+frame
+o 0 1 2
+h 101 102 104
+d 1.144328 1.001979 0.790339
+d 1.394546 0.057572 2.458385
+d 0.379815 1.887554 0.1506
+frame
+o 0 1 2
+h 104
+d 0.633866
+d nan
+d 2.720244
+frame
+o 0 2
+h 101 102 104
+d 0.302637 1.604027 1.113063
+d nan 1.49232 nan
+frame
+o 0 1
+h 100 101
+d 1.701043 nan
+d 1.81709 0.433525
+frame
+o 0 1
+h 100 102
+d nan 2.230424
+d 0.773347 1.76072
+frame
+o 0 1 2
+h 103
+d 2.992319
+d 2.840864
+d 0.402641
+frame
+o 0 1
+h 
+d 
+d 
+frame
+o 0 1 2
+h 101 102 103
+d 2.684528 2.752952 2.830495
+d 0.867257 0.22313 2.036526
+d 1.294593 2.365962 2.505584
+frame
+o 0 1
+h 103
+d nan
+d 1.020347
+frame
+o 0 1
+h 101 102 103
+d 2.19743 0.186086 0.866196
+d 2.864246 nan 1.511813
+frame
+o 0
+h 102 103
+d 2.130886 2.749653
+frame
+o 0 1 2
+h 100 102 103 104
+d nan 1.973041 2.345907 0.616996
+d 0.871475 2.412208 0.117748 1.597738
+d 0.335011 1.500085 2.299116 0.078712
+frame
+o 0
+h 101 103 104
+d 0.279609 2.386719 2.569305
+frame
+o 0 1 2
+h 100 101 102
+d nan 2.403815 1.565702
+d 2.749887 2.461978 0.067799
+d 2.668654 0.495627 1.298966
+frame
+o 1 2
+h 101
+d 2.138288
+d 2.037287
+frame
+o 2
+h 103 104
+d 0.072078 2.91236
+frame
+o 0
+h 101 102
+d 1.001286 1.606295
+frame
+o 1 2
+h 100 101 102 103 104
+d 2.821336 0.639215 2.6293 0.350585 0.986802
+d 1.12396 2.905821 1.945082 1.698297 1.284642
+frame
+o 0 1 2
+h 100 101 102
+d 0.363489 2.811346 1.711901
+d 1.316073 2.411753 0.663287
+d 0.46648 1.037766 1.476949
+frame
+o 0 1 2
+h 100 103
+d 2.560463 nan
+d 1.229972 0.552617
+d nan 1.371027
+frame
+o 0 1 2
+h 100
+d 2.99924
+d 2.944258
+d 0.582068
+frame
+o 0 1 2
+h 100 101
+d 1.87997 nan
+d 2.241789 2.906597
+d 1.537461 0.624596
+frame
+o 0 2
+h 101 102 103
+d 0.154288 nan 1.619926
+d 2.536218 0.959551 1.861834
+frame
+o 0 1 2
+h 100 102 103
+d 0.110514 1.760484 nan
+d 1.79098 0.604646 nan
+d nan 0.938668 1.025207
+frame
+o 0 1 2
+h 100 101 104
+d nan 0.262314 1.11675
+d 1.103293 0.190805 0.543881
+d 2.983035 1.882456 1.323191
+frame
+o 1
+h 100 104
+d 2.762484 0.888016
+frame
+o 0 2
+h 100 101 103
+d nan 1.752438 1.902764
+d 0.496526 1.392496 0.43336
+frame
+o 1 2
+h 100 101 103
+d nan nan 1.60589
+d 2.751898 2.47364 2.461339
+frame
+o 
+h 100
+frame
+o 0 1
+h 100 101 102 104
+d 0.568536 nan 0.78067 0.776004
+d 2.944737 2.4602 1.193467 nan
+frame
+o 1 2
+h 100 102
+d 1.707394 2.952492
+d 1.031337 1.676742
+frame
+o 0 1 2
+h 103
+d 2.544245
+d 0.828164
+d 1.897326
+frame
+o 0 1 2
+h 100 104
+d 2.701662 2.548247
+d 0.437881 2.430913
+d 0.929146 2.309845
+frame
+o 0 2
+h 102 104
+d 2.979338 1.994982
+d 2.518731 0.437395
+frame
+o 0
+h 100
+d 0.906487
+frame
+o 0 1 2
+h 104
+d 1.560529
+d 1.511481
+d 2.957184
+frame
+o 
+h 100 103 104
+frame
+o 1
+h 100 102 104
+d 0.507596 2.328112 1.777205
+event MATCH 1 104 1.683398
+event FP - 100 nan
+event FP - 103 nan
+event MATCH 0 103 0.146797
+event MISS 1 - nan
+event MISS 2 - nan
+event SWITCH 0 104 0.110492
+event MATCH 2 102 1.023879
+event FP - 100 nan
+event FP - 101 nan
+event SWITCH 0 100 0.811218
+event SWITCH 1 101 0.484543
+event FP - 102 nan
+event MATCH 0 100 1.882195
+event MATCH 2 102 1.429885
+event MISS 1 - nan
+event MATCH 0 100 0.547618
+event MATCH 2 102 0.731086
+event SWITCH 1 104 0.195884
+event MISS 0 - nan
+event MISS 1 - nan
+event SWITCH 1 100 1.276994
+event MISS 0 - nan
+event MISS 2 - nan
+event SWITCH 1 103 1.271162
+event FP - 101 nan
+event FP - 102 nan
+event MATCH 0 100 0.123335
+event MATCH 1 103 1.374857
+event MATCH 2 102 1.461529
+event MATCH 1 103 0.527275
+event MISS 0 - nan
+event MISS 2 - nan
+event MATCH 0 100 2.055656
+event MATCH 1 103 2.631485
+event MATCH 2 102 1.698575
+event SWITCH 2 103 0.902424
+event FP - 100 nan
+event MATCH 1 103 0.492736
+event SWITCH 2 100 1.083869
+event SWITCH 0 104 0.739263
+event SWITCH 1 101 0.360102
+event SWITCH 2 102 1.762484
+event SWITCH 0 101 1.54015
+event FP - 100 nan
+event MATCH 2 102 0.454133
+event SWITCH 1 100 1.735832
+event MISS 0 - nan
+event FP - 104 nan
+event MATCH 1 100 2.550904
+event MATCH 2 102 1.73553
+event FP - 103 nan
+event MATCH 0 101 2.352477
+event SWITCH 1 103 0.004769
+event FP - 104 nan
+event MATCH 1 103 1.571594
+event SWITCH 0 102 1.319876
+event MISS 2 - nan
+event FP - 100 nan
+event SWITCH 0 100 0.641326
+event SWITCH 1 104 0.680548
+event MISS 2 - nan
+event MATCH 1 104 2.458385
+event MATCH 2 102 1.887554
+event SWITCH 0 101 1.144328
+event SWITCH 0 104 0.633866
+event MISS 1 - nan
+event MISS 2 - nan
+event MATCH 0 104 1.113063
+event MATCH 2 102 1.49232
+event FP - 101 nan
+event SWITCH 0 100 1.701043
+event SWITCH 1 101 0.433525
+event SWITCH 0 102 2.230424
+event SWITCH 1 100 0.773347
+event SWITCH 2 103 0.402641
+event MISS 0 - nan
+event MISS 1 - nan
+event MISS 0 - nan
+event MISS 1 - nan
+event MATCH 0 102 2.752952
+event MATCH 2 103 2.505584
+event SWITCH 1 101 0.867257
+event SWITCH 1 103 1.020347
+event MISS 0 - nan
+event MATCH 0 102 0.186086
+event MATCH 1 103 1.511813
+event FP - 101 nan
+event MATCH 0 102 2.130886
+event FP - 103 nan
+event MATCH 0 102 1.973041
+event MATCH 1 103 0.117748
+event SWITCH 2 104 0.078712
+event FP - 100 nan
+event SWITCH 0 101 0.279609
+event FP - 103 nan
+event FP - 104 nan
+event MATCH 0 101 2.403815
+event SWITCH 1 102 0.067799
+event SWITCH 2 100 2.668654
+event SWITCH 2 101 2.037287
+event MISS 1 - nan
+event SWITCH 2 103 0.072078
+event FP - 104 nan
+event MATCH 0 101 1.001286
+event FP - 102 nan
+event MATCH 1 102 2.6293
+event MATCH 2 103 1.698297
+event FP - 100 nan
+event FP - 101 nan
+event FP - 104 nan
+event MATCH 0 101 2.811346
+event MATCH 1 102 0.663287
+event SWITCH 2 100 0.46648
+event SWITCH 1 100 1.229972
+event SWITCH 2 103 1.371027
+event MISS 0 - nan
+event MATCH 1 100 2.944258
+event MISS 0 - nan
+event MISS 2 - nan
+event MATCH 1 100 2.241789
+event SWITCH 2 101 0.624596
+event MISS 0 - nan
+event MATCH 0 101 0.154288
+event SWITCH 2 102 0.959551
+event FP - 103 nan
+event MATCH 1 100 1.79098
+event MATCH 2 102 0.938668
+event MISS 0 - nan
+event FP - 103 nan
+event MATCH 0 101 0.262314
+event MATCH 1 100 1.103293
+event SWITCH 2 104 1.323191
+event MATCH 1 100 2.762484
+event FP - 104 nan
+event MATCH 0 101 1.752438
+event SWITCH 2 103 0.43336
+event FP - 100 nan
+event MATCH 2 103 2.461339
+event MISS 1 - nan
+event FP - 100 nan
+event FP - 101 nan
+event FP - 100 nan
+event MATCH 1 100 2.944737
+event SWITCH 0 104 0.776004
+event FP - 101 nan
+event FP - 102 nan
+event MATCH 1 100 1.707394
+event SWITCH 2 102 1.676742
+event SWITCH 1 103 0.828164
+event MISS 0 - nan
+event MISS 2 - nan
+event MATCH 0 104 2.548247
+event SWITCH 1 100 0.437881
+event MISS 2 - nan
+event MATCH 0 104 1.994982
+event MATCH 2 102 2.518731
+event SWITCH 0 100 0.906487
+event SWITCH 1 104 1.511481
+event MISS 0 - nan
+event MISS 2 - nan
+event FP - 100 nan
+event FP - 103 nan
+event FP - 104 nan
+event MATCH 1 104 1.777205
+event FP - 100 nan
+event FP - 102 nan
+metrics num_frames=60 num_switches=45 num_misses=31 num_false_positives=38 num_unique_objects=3 mostly_tracked=1 num_fragmentations=21 num_matches=53 num_objects=129 motp=1.3019555408163266 mota=0.11627906976744184
+overall num_frames=1298 num_switches=486 num_misses=1177 num_false_positives=723 num_unique_objects=82 mostly_tracked=21 num_fragmentations=351 num_matches=843 num_objects=2506 motp=1.3717345763732125 mota=0.04788507581803669

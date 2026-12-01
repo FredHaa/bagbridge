@@ -112,13 +112,15 @@ std::string BagSession::ros2_definition(const TopicPlan& topic) const {
 }
 
 void BagSession::read(std::optional<Time> start, std::optional<Time> end, const Callback& callback,
-                      const ErrorCallback& on_error) const {
+                      const ErrorCallback& on_error, const TopicSelector& select) const {
   ReadOptions opts;
   opts.start = start;
   opts.end = end;
-  opts.connection_filter = [this](const Connection& c) {
+  opts.connection_filter = [this, &select](const Connection& c) {
     const auto it = topic_of_connection_.find(c.id);
-    return it != topic_of_connection_.end() && topics_[it->second].ok();
+    if (it == topic_of_connection_.end()) return false;
+    const auto& topic = topics_[it->second];
+    return topic.ok() && (!select || select(topic));
   };
   std::vector<std::byte> cdr;
   bag_->read(opts, [&](const MessageView& m) {

@@ -76,7 +76,8 @@ public:
   /// Compression of a chunk: "none", "bz2" or "lz4".
   [[nodiscard]] std::string chunk_compression(const ChunkInfo& chunk) const;
 
-  /// Visits messages in timestamp order (ties keep file order). Return false to stop early.
+  /// Visits messages in timestamp order; equal timestamps are ordered like ROS1's Python
+  /// rosbag API (by connection id, then file position). Return false to stop early.
   void read(const ReadOptions& options, const std::function<bool(const MessageView&)>& callback) const;
   void read(const std::function<bool(const MessageView&)>& callback) const { read({}, callback); }
 

@@ -348,27 +348,38 @@ void Ros1Bag::read(const ReadOptions& options, const std::function<bool(const Me
   // K-way merge: chunks may overlap in time, and messages inside a chunk are in arrival
   // order, not timestamp order. A chunk is only decompressed once the merge reaches its start
   // time, so memory stays bounded by the chunks that overlap in time.
+  //
+  // Messages with equal timestamps come out in the order of ROS1's Python rosbag API, which
+  // merges per-connection indexes: by connection id, then by position in the file. Ties are
+  // common in bags recorded from a simulated /clock, and analysis code that pairs messages
+  // across topics depends on this order.
   struct Pending {
     Time time;
-    std::uint64_t seq;
+    std::uint32_t connection_id;
+    std::uint64_t chunk_position;
+    std::uint64_t record;  ///< Index of the record within its chunk.
     const Connection* connection;
     std::span<const std::byte> data;
     std::shared_ptr<const std::vector<std::byte>> keep_alive;
   };
-  const auto later = [](const Pending& a, const Pending& b) { return std::tie(a.time, a.seq) > std::tie(b.time, b.seq); };
+  const auto later = [](const Pending& a, const Pending& b) {
+    return std::tie(a.time, a.connection_id, a.chunk_position, a.record) >
+           std::tie(b.time, b.connection_id, b.chunk_position, b.record);
+  };
   std::priority_queue<Pending, std::vector<Pending>, decltype(later)> heap(later);
-  std::uint64_t seq = 0;
   std::size_t next = 0;
 
   const auto load = [&](const ChunkInfo& ci) {
     auto chunk = load_chunk(file_.bytes(), ci.position);
+    std::uint64_t record = 0;
     for_each_record(chunk.bytes, [&](const Record& rec) {
+      ++record;
       if (rec.header.op() != kMessageData) return;
       const auto it = selected.find(rec.header.as<std::uint32_t>("conn"));
       if (it == selected.end()) return;
       const auto t = rec.header.time("time");
       if (!in_range(t)) return;
-      heap.push({t, seq++, it->second, rec.data, chunk.owned});
+      heap.push({t, it->first, ci.position, record, it->second, rec.data, chunk.owned});
     });
   };
 

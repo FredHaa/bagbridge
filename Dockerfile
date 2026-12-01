@@ -31,7 +31,7 @@ ENV HOME=/tmp/home \
 RUN mkdir -p /tmp/home && chmod 1777 /tmp/home \
     && echo "source /opt/ros/${ROS_DISTRO}/setup.bash" >> /etc/bash.bashrc \
     && echo '[ -f /ws/install/setup.bash ] && source /ws/install/setup.bash' >> /etc/bash.bashrc \
-    && echo 'export PATH=/ws/install/bagbridge/lib/bagbridge:/ws/install/bagbridge_viz/lib/bagbridge_viz:$PATH' >> /etc/bash.bashrc
+    && echo 'export PATH=/ws/install/bagbridge/lib/bagbridge:/ws/install/bagbridge_viz/lib/bagbridge_viz:/ws/install/bagbridge_eval/lib/bagbridge_eval:$PATH' >> /etc/bash.bashrc
 WORKDIR /ws
 
 FROM dev AS desktop

@@ -76,6 +76,23 @@ INSTANTIATE_TEST_SUITE_P(AllCompressions, BagReaderCompression,
                          ::testing::Values(BagWriter::Compression::None, BagWriter::Compression::Bz2,
                                            BagWriter::Compression::Lz4));
 
+TEST(BagReader, BreaksTimestampTiesLikeRosbagPython) {
+  // Equal timestamps: rosbag (Python) yields lower connection ids first, then file order,
+  // whatever chunk the message is in.
+  TempDir dir;
+  BagWriter w;
+  const auto a = w.add_connection({"/a", "std_msgs/UInt32", "uint32 data\n", false});
+  const auto b = w.add_connection({"/b", "std_msgs/UInt32", "uint32 data\n", false});
+  w.write(b, {5, 0}, payload(1));
+  w.write(b, {6, 0}, payload(4));
+  w.flush_chunk();
+  w.write(a, {5, 0}, payload(0));  // later in the file, but connection /a comes first
+  w.write(b, {5, 0}, payload(2));
+  w.write(a, {6, 0}, payload(3));
+  w.save(dir / "t.bag");
+  EXPECT_EQ(read_values(Ros1Bag(dir / "t.bag")), (std::vector<std::uint32_t>{0, 1, 2, 3, 4}));
+}
+
 TEST(BagReader, ReportsChunkCompression) {
   TempDir dir;
   BagWriter w(BagWriter::Compression::Lz4);

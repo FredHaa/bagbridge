@@ -34,7 +34,7 @@ docker_run() {
 in_ws() {
   docker_run "$IMAGE" bash -c "source /opt/ros/$ROS_DISTRO/setup.bash
     [ -f install$SUFFIX/setup.bash ] && source install$SUFFIX/setup.bash
-    export PATH=/ws/install$SUFFIX/bagbridge/lib/bagbridge:/ws/install$SUFFIX/bagbridge_viz/lib/bagbridge_viz:\$PATH
+    export PATH=/ws/install$SUFFIX/bagbridge/lib/bagbridge:/ws/install$SUFFIX/bagbridge_viz/lib/bagbridge_viz:/ws/install$SUFFIX/bagbridge_eval/lib/bagbridge_eval:\$PATH
     $*"
 }
 

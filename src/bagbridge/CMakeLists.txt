@@ -24,6 +24,7 @@ find_package(std_srvs REQUIRED)
 
 # Library: session, conversion, interface generation and the player component.
 add_library(${PROJECT_NAME} SHARED
+  src/any_bag.cpp
   src/bag_session.cpp
   src/converter.cpp
   src/msggen.cpp
