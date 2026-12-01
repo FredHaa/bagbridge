@@ -22,8 +22,8 @@ original() {
     -v "$EXP:/exp:ro" -v "$WS/$OUT:/out" -w /out bagbridge-eval-reference "$@"
 }
 
-# Calibration bag per scenario (the recordings do not say; both sides use the same).
-SCENARIOS=("static calibration_static.bag static/total" "straight calibration_static.bag straight/total"
+# Calibration recording per scenario: only the static scenario used calibration_static.bag.
+SCENARIOS=("static calibration_static.bag static/total" "straight calibration_dynamic_groups.bag straight/total"
            "diagonal calibration_dynamic_groups.bag diagonal/total" "group calibration_dynamic_groups.bag group")
 TRACKERS=(ctdet_dla ctdet_resnet multi_pose_dla)
 

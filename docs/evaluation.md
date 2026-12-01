@@ -77,15 +77,14 @@ depend on this and are identical in both modes:
 | Scenario | CASN: mean closest approach | CASN: trials < 1.2 m | SNL: mean closest approach | SNL: trials < 1.2 m |
 |---|---|---|---|---|
 | static | 1.30 m | 4 / 30 | 1.25 m | 14 / 30 |
-| straight | 1.09 m | 16 / 29 | 0.81 m | 33 / 33 |
+| straight | 1.11 m | 16 / 29 | 0.84 m | 33 / 33 |
 | diagonal | 1.70 m | 0 / 15 | 0.99 m | 12 / 15 |
 | group | 1.39 m | 0 / 10 | 0.76 m | 10 / 10 |
 
 <p align="center"><img src="media/proxemics_group.svg" width="85%" alt="Distance between robot and the two people over time in the group scenario, CASN versus SNL"></p>
 
-Each scenario needs a calibration recording, and the bags don't say which belongs to which. The
-validation uses `calibration_static.bag` for the static and straight scenarios and
-`calibration_dynamic_groups.bag` for diagonal and group.
+Each scenario needs the calibration recording made for it: `calibration_static.bag` for the static
+scenario, `calibration_dynamic_groups.bag` for straight, diagonal and group.
 
 ## Usage
 
