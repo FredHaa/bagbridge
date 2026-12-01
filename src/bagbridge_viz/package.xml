@@ -7,7 +7,7 @@
     Visualisation for converted bags: RViz2 launch/config, a node turning tracked objects into
     markers, and a headless top-down renderer that turns a rosbag2 into a video.
   </description>
-  <maintainer email="maintainer@example.com">Frederik Haarslev</maintainer>
+  <maintainer email="accounts@haarslev.org">Frederik Haarslev</maintainer>
   <license>Apache-2.0</license>
 
   <buildtool_depend>ament_cmake</buildtool_depend>

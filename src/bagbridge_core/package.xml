@@ -7,7 +7,7 @@
     ROS-independent C++20 core: ROS1 bag v2.0 reader, .msg parser (ROS1 and ROS2 dialects)
     and a compiled ROS1-wire to ROS2-CDR message translator.
   </description>
-  <maintainer email="maintainer@example.com">Frederik Haarslev</maintainer>
+  <maintainer email="accounts@haarslev.org">Frederik Haarslev</maintainer>
   <license>Apache-2.0</license>
 
   <buildtool_depend>ament_cmake</buildtool_depend>
