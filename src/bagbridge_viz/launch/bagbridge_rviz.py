@@ -84,7 +84,7 @@ def _display(topic, ros2_type, latched, images_enabled):
     return None
 
 
-def generate(topics, fixed_frame='map', follow_frame='base_link', max_images=2):
+def generate(topics, fixed_frame='map', follow_frame='base_link', max_images=2, panels=True):
     displays = [
         {'Class': 'rviz_default_plugins/Grid', 'Name': 'Grid', 'Enabled': True, 'Cell Size': 1,
          'Plane Cell Count': 40, 'Reference Frame': '<Fixed Frame>'},
@@ -99,10 +99,11 @@ def generate(topics, fixed_frame='map', follow_frame='base_link', max_images=2):
             displays.append(d)
             images += 1 if is_image else 0
     return {
+        # Without panels the 3D view fills the window (for recordings and demos).
         'Panels': [
             {'Class': 'rviz_common/Displays', 'Name': 'Displays'},
             {'Class': 'rviz_common/Time', 'Name': 'Time'},
-        ],
+        ] if panels else [],
         'Visualization Manager': {
             'Class': '',
             'Displays': displays,
@@ -121,9 +122,9 @@ def generate(topics, fixed_frame='map', follow_frame='base_link', max_images=2):
     }
 
 
-def write(bag, path, fixed_frame='map', follow_frame='base_link', max_images=2):
+def write(bag, path, fixed_frame='map', follow_frame='base_link', max_images=2, panels=True):
     """Write an RViz config for `bag` to `path`; returns the bag's (topic, type, latched) list."""
     topics = topics_of(bag)
     with open(path, 'w') as f:
-        yaml.safe_dump(generate(topics, fixed_frame, follow_frame, max_images), f, sort_keys=False)
+        yaml.safe_dump(generate(topics, fixed_frame, follow_frame, max_images, panels), f, sort_keys=False)
     return topics

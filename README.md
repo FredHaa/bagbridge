@@ -4,7 +4,7 @@
 
 <p align="center">
   <img src="docs/media/tracking.gif" width="49%" alt="Top-down render: tracked people with velocity vectors and a people-aware costmap around a mobile robot">
-  <img src="docs/media/rviz.png" width="25%" alt="RViz2 showing the converted bag: map, RealSense point cloud and tracked people">
+  <img src="docs/media/rviz.gif" width="49%" alt="RViz2 showing a ROS1 bag played live into ROS 2: map, RealSense point clouds and tracked people">
 </p>
 
 ROS1 reached end of life in 2025, but years of robot recordings still sit in ROS1 bags. I wrote
@@ -43,7 +43,10 @@ All numbers are from the recordings in my PhD dataset, run in the Docker image o
   Depth stays lossless. The output is in `image_transport`'s formats: its stock `compressed` and
   `compressedDepth` plugins decode it back to `rgb8` and `16UC1`.
 
-<p align="center"><img src="docs/media/dock1.gif" width="60%" alt="Robot driving to a bin it detected, rendered top-down"></p>
+<p align="center">
+  <img src="docs/media/dock1.gif" width="49%" alt="Robot driving to a bin it detected, rendered top-down">
+  <img src="docs/media/rviz_dock1.gif" width="41%" alt="The same recording in RViz2, following the robot">
+</p>
 
 ## Quick start
 
@@ -132,6 +135,8 @@ bag, while paused, and while playing.
 ./dev.sh rviz /data/run.bag rate:=0.5
 # or a converted bag:
 ./dev.sh rviz out/run loop:=true images:=false
+# only the 3D view, no panels (how the GIFs above were recorded)
+./dev.sh rviz /data/run.bag images:=false panels:=false
 ```
 
 The launch file generates the RViz config from the bag's topics (maps and costmaps with the right

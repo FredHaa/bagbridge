@@ -29,7 +29,8 @@ def _setup(context):
 
     config = os.path.join(tempfile.mkdtemp(prefix='bagbridge_rviz_'), 'view.rviz')
     images = LaunchConfiguration('images').perform(context).lower() == 'true'
-    topics = bagbridge_rviz.write(bag, config, fixed, follow, max_images=2 if images else 0)
+    panels = LaunchConfiguration('panels').perform(context).lower() == 'true'
+    topics = bagbridge_rviz.write(bag, config, fixed, follow, max_images=2 if images else 0, panels=panels)
     actions = []
 
     if bagbridge_rviz.is_ros1_bag(bag):
@@ -66,6 +67,8 @@ def generate_launch_description():
         DeclareLaunchArgument('loop', default_value='false'),
         DeclareLaunchArgument('rviz', default_value='true'),
         DeclareLaunchArgument('images', default_value='true', description='Show camera images in RViz'),
+        DeclareLaunchArgument('panels', default_value='true',
+                              description='Show the Displays and Time panels (false: only the 3D view)'),
         DeclareLaunchArgument('fixed_frame', default_value='map'),
         DeclareLaunchArgument('follow_frame', default_value='base_link'),
         OpaqueFunction(function=_setup),
