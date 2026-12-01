@@ -81,6 +81,29 @@ TEST(MsgSpec, RejectsMalformedDefinitions) {
   EXPECT_THROW((void)parse_msg("p/T", "int32[] A=1\n", Dialect::Ros1), FormatError);
 }
 
+// Found by fuzz_msg_parser: definitions that genmsg/rosidl reject used to parse, and msggen then
+// wrote interface packages that do not build.
+TEST(MsgSpec, RejectsWhatRosToolsReject) {
+  EXPECT_THROW((void)parse_msg("p/T", "int32 a|b\n", Dialect::Ros1), FormatError);
+  EXPECT_THROW((void)parse_msg("p/T", "int32 _a\n", Dialect::Ros1), FormatError);
+  EXPECT_THROW((void)parse_msg("p/T", "we!rd w\n", Dialect::Ros1), FormatError);
+  EXPECT_THROW((void)parse_msg("p/T", "p/q/r x\n", Dialect::Ros1), FormatError);
+  EXPECT_THROW((void)parse_msg("p/T", std::string("p/T\0x x\n", 8), Dialect::Ros1), FormatError);
+  EXPECT_THROW((void)parse_msg("p/T", "int32 a\nfloat64 a\n", Dialect::Ros1), FormatError);
+  EXPECT_THROW((void)parse_msg("p/T", "int32 A=1\nint32 A=2\n", Dialect::Ros1), FormatError);
+  EXPECT_THROW((void)parse_msg("p/T", "uint8 A=256\n", Dialect::Ros1), FormatError);
+  EXPECT_THROW((void)parse_msg("p/T", "int8 A=-129\n", Dialect::Ros2), FormatError);
+  EXPECT_THROW((void)parse_msg("p/T", "float64 A=1.5x\n", Dialect::Ros1), FormatError);
+  EXPECT_THROW((void)parse_msg("p/T", "bool A=yes\n", Dialect::Ros1), FormatError);
+  EXPECT_THROW((void)parse_msg("p/1T", "int32 a\n", Dialect::Ros1), FormatError);
+
+  const auto ok = parse_msg("p/T", "uint8 A=255\nint8 B=-128\nint64 C=+7\nfloat32 D=-1.5e-3\nbool E=True\n"
+                                   "string S=anything # goes\n",
+                            Dialect::Ros1);
+  EXPECT_EQ(ok.constants.size(), 6U);
+  EXPECT_EQ(ok.constants[5].value, "anything # goes");
+}
+
 TEST(MsgSpec, TypeRefRoundTripsToText) {
   const auto spec = parse_msg("p/T", "string<=4[<=2] a\nfloat64[3] b\np/U[] c\n", Dialect::Ros2);
   EXPECT_EQ(spec.fields[0].type.str(), "string<=4[<=2]");

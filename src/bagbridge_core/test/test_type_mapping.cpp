@@ -4,6 +4,7 @@
 #include <fstream>
 #include <sstream>
 
+#include "bagbridge/core/error.hpp"
 #include "bagbridge/core/msg_spec.hpp"
 #include "bagbridge/core/type_mapping.hpp"
 
@@ -37,6 +38,13 @@ TEST(TypeMapping, RenamesAndInterfaceNames) {
   EXPECT_EQ(m.ros2_type("sensor_msgs/Image"), "sensor_msgs/Image");
   EXPECT_EQ(to_ros2_interface_name("sensor_msgs/Image"), "sensor_msgs/msg/Image");
   EXPECT_EQ(to_ros2_interface_name("sensor_msgs/msg/Image"), "sensor_msgs/msg/Image");
+}
+
+TEST(TypeMapping, RefusesNamesThatCollideInRos2) {
+  const auto fields = parse_msg("p/T", "int32 fooBar\nint32 foo_bar\n", Dialect::Ros1);
+  EXPECT_THROW((void)derive_ros2_spec(fields, TypeMapping::defaults()), TypeError);
+  const auto constants = parse_msg("p/T", "int32 a=1\nint32 A=2\n", Dialect::Ros1);
+  EXPECT_THROW((void)derive_ros2_spec(constants, TypeMapping::defaults()), TypeError);
 }
 
 TEST(TypeMapping, DerivesRos2Spec) {

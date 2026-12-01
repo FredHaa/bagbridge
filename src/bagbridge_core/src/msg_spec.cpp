@@ -2,7 +2,10 @@
 
 #include <algorithm>
 #include <array>
+#include <cctype>
 #include <charconv>
+#include <cstdlib>
+#include <limits>
 #include <fstream>
 #include <set>
 #include <sstream>
@@ -79,6 +82,59 @@ std::string unquote(std::string_view s) {
   return std::string(s);
 }
 
+/// [A-Za-z][A-Za-z0-9_]*: what genmsg and rosidl accept for package, type, field and constant
+/// names (rosidl is stricter about case, which derive_ros2_spec takes care of).
+bool is_identifier(std::string_view s) {
+  if (s.empty() || std::isalpha(static_cast<unsigned char>(s.front())) == 0) return false;
+  return std::ranges::all_of(s, [](char c) { return std::isalnum(static_cast<unsigned char>(c)) != 0 || c == '_'; });
+}
+
+bool is_type_name(std::string_view s) {
+  const auto slash = s.find('/');
+  if (slash == std::string_view::npos) return is_identifier(s);
+  return is_identifier(s.substr(0, slash)) && is_identifier(s.substr(slash + 1));
+}
+
+template <typename T>
+bool fits(std::string_view v) {
+  if (v.starts_with('+')) v.remove_prefix(1);
+  T x{};
+  const auto* end = v.data() + v.size();
+  const auto [ptr, ec] = std::from_chars(v.data(), end, x);
+  return ec == std::errc{} && ptr == end;
+}
+
+/// Whether a constant's literal is valid for its type, as genmsg/rosidl would check it.
+bool valid_constant(Prim type, std::string_view v) {
+  switch (type) {
+    case Prim::Bool: {
+      std::string lower(v);
+      for (auto& c : lower) c = static_cast<char>(std::tolower(static_cast<unsigned char>(c)));
+      return lower == "true" || lower == "false" || lower == "0" || lower == "1";
+    }
+    case Prim::Int8: return fits<std::int8_t>(v);
+    case Prim::UInt8: return fits<std::uint8_t>(v);
+    case Prim::Int16: return fits<std::int16_t>(v);
+    case Prim::UInt16: return fits<std::uint16_t>(v);
+    case Prim::Int32: return fits<std::int32_t>(v);
+    case Prim::UInt32: return fits<std::uint32_t>(v);
+    case Prim::Int64: return fits<std::int64_t>(v);
+    case Prim::UInt64: return fits<std::uint64_t>(v);
+    case Prim::Float32:
+    case Prim::Float64: {
+      if (v.empty()) return false;
+      const std::string text(v);
+      char* end = nullptr;
+      (void)std::strtod(text.c_str(), &end);
+      return end == text.c_str() + text.size();
+    }
+    case Prim::String: return true;
+    case Prim::Time:
+    case Prim::Duration: return false;
+  }
+  return false;
+}
+
 std::uint32_t parse_u32(std::string_view s, std::string_view context) {
   std::uint32_t v = 0;
   const auto* end = s.data() + s.size();
@@ -133,9 +189,11 @@ TypeRef parse_type(std::string_view token, std::string_view package, Dialect dia
   }
   if (base.find('/') != std::string_view::npos) {
     t.complex = normalize_type_name(base);
+    if (!is_type_name(t.complex)) fail(type, line, "invalid type name '" + std::string(base) + "'");
   } else if (dialect == Dialect::Ros1 && base == "Header") {
     t.complex = "std_msgs/Header";
   } else {
+    if (!is_identifier(base)) fail(type, line, "invalid type name '" + std::string(base) + "'");
     t.complex = std::string(package) + "/" + std::string(base);
   }
   return t;
@@ -229,7 +287,12 @@ std::string normalize_type_name(std::string_view name) {
 MsgSpec parse_msg(std::string_view full_name, std::string_view text, Dialect dialect) {
   MsgSpec spec;
   std::tie(spec.package, spec.name) = split_package(full_name);
+  if (!is_identifier(spec.name) || (!spec.package.empty() && !is_identifier(spec.package))) {
+    throw FormatError("invalid message type name '" + std::string(full_name) + "'");
+  }
   spec.source_text = std::string(text);
+  std::set<std::string, std::less<>> field_names;
+  std::set<std::string, std::less<>> constant_names;
 
   for (const auto raw : split_lines(text)) {
     auto line = trim(raw);
@@ -256,7 +319,11 @@ MsgSpec parse_msg(std::string_view full_name, std::string_view text, Dialect dia
         fail(full_name, raw, "constants must be of a primitive, non-array type");
       }
       auto value = trim(rest.substr(eq + 1));
-      spec.constants.push_back({*type.prim, std::string(trim(rest.substr(0, eq))),
+      const auto name = trim(rest.substr(0, eq));
+      if (!is_identifier(name)) fail(full_name, raw, "invalid constant name");
+      if (!constant_names.emplace(name).second) fail(full_name, raw, "duplicate constant name");
+      if (!valid_constant(*type.prim, value)) fail(full_name, raw, "invalid value for a " + std::string(prim_name(*type.prim)));
+      spec.constants.push_back({*type.prim, std::string(name),
                                 dialect == Dialect::Ros2 && *type.prim == Prim::String ? unquote(value)
                                                                                          : std::string(value)});
       continue;
@@ -266,6 +333,8 @@ MsgSpec parse_msg(std::string_view full_name, std::string_view text, Dialect dia
     f.type = type;
     const auto name_end = rest.find_first_of(" \t");
     f.name = std::string(rest.substr(0, name_end));
+    if (!is_identifier(f.name)) fail(full_name, raw, "invalid field name");
+    if (!field_names.emplace(f.name).second) fail(full_name, raw, "duplicate field name");
     if (name_end != std::string_view::npos) {
       if (dialect == Dialect::Ros1) fail(full_name, raw, "unexpected text after field name");
       f.default_value = std::string(trim(rest.substr(name_end)));

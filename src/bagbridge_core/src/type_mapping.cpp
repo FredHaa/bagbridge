@@ -1,5 +1,7 @@
 #include "bagbridge/core/type_mapping.hpp"
 
+#include "bagbridge/core/error.hpp"
+
 #include <algorithm>
 #include <cctype>
 #include <stdexcept>
@@ -64,6 +66,9 @@ MsgSpec derive_ros2_spec(const MsgSpec& ros1, const TypeMapping& mapping) {
   for (const auto& c : ros1.constants) {
     Constant rc = c;
     for (auto& ch : rc.name) ch = static_cast<char>(std::toupper(static_cast<unsigned char>(ch)));
+    if (std::ranges::any_of(out.constants, [&](const Constant& d) { return d.name == rc.name; })) {
+      throw TypeError("cannot derive a ROS2 definition of " + ros1.full_name() + ": two constants become '" + rc.name + "'");
+    }
     out.constants.push_back(std::move(rc));
   }
   for (const auto& f : ros1.fields) {
@@ -77,6 +82,10 @@ MsgSpec derive_ros2_spec(const MsgSpec& ros1, const TypeMapping& mapping) {
       rf.type.prim.reset();
     } else if (!f.type.is_primitive()) {
       rf.type.complex = mapping.ros2_type(f.type.complex);
+    }
+    // ROS2 field names are case-sensitive snake_case, so "fooBar" and "foo_bar" collide.
+    if (std::ranges::any_of(out.fields, [&](const Field& g) { return g.name == rf.name; })) {
+      throw TypeError("cannot derive a ROS2 definition of " + ros1.full_name() + ": two fields become '" + rf.name + "'");
     }
     out.fields.push_back(std::move(rf));
   }

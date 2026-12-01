@@ -7,6 +7,7 @@
 #   ./dev.sh shell               interactive shell in the workspace (bagbridge, bag_render on PATH)
 #   ./dev.sh run <command...>    run one command in the workspace, e.g. ./dev.sh run bagbridge info /data/x.bag
 #   ./dev.sh rviz <bag> [args]   RViz2 via view.launch.py (needs the desktop image and an X display)
+#   ./dev.sh fuzz [secs] [target...]  build bagbridge_core with libFuzzer and fuzz each target
 #
 # Environment: ROS_DISTRO (default jazzy), DATA (mounted read-only at /data, default ./data).
 set -euo pipefail
@@ -59,6 +60,10 @@ case $cmd in
     IMAGE=bagbridge-desktop:$ROS_DISTRO
     bag=$1; shift
     in_ws "ros2 launch bagbridge_viz view.launch.py bag:=$bag $*" ;;
+  fuzz)
+    in_ws "CC=clang CXX=clang++ colcon build --build-base build-fuzz --install-base install-fuzz \
+             --packages-select bagbridge_core --cmake-args -DBAGBRIDGE_FUZZ=ON -DBUILD_TESTING=OFF \
+             -DCMAKE_BUILD_TYPE=RelWithDebInfo && scripts/fuzz.sh build-fuzz/bagbridge_core $*" ;;
   *)
-    sed -n '2,12p' "$0" | sed 's/^# \{0,1\}//' ;;
+    sed -n '2,13p' "$0" | sed 's/^# \{0,1\}//' ;;
 esac

@@ -47,6 +47,7 @@ jobs:
           apt-get update
           rosdep update --rosdistro jazzy
           rosdep install --from-paths src/bagbridge_core --ignore-src -y --rosdistro jazzy
+      # Also replays the fuzz seed corpus and every input that once crashed a fuzzer.
       - name: Build and test
         env:
           UBSAN_OPTIONS: halt_on_error=1:print_stacktrace=1
@@ -56,6 +57,38 @@ jobs:
             --cmake-args -DCMAKE_BUILD_TYPE=Debug -DBAGBRIDGE_SANITIZE=ON -DBAGBRIDGE_WERROR=ON
           colcon test --packages-select bagbridge_core --event-handlers console_direct+
           colcon test-result --verbose
+
+  fuzz:
+    name: fuzz (libFuzzer, 2 min per target)
+    runs-on: ubuntu-latest
+    container: ros:jazzy-ros-base
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install dependencies
+        run: |
+          apt-get update && apt-get install -y clang libclang-rt-dev llvm
+          rosdep update --rosdistro jazzy
+          rosdep install --from-paths src/bagbridge_core --ignore-src -y --rosdistro jazzy
+      - name: Build
+        run: |
+          source /opt/ros/jazzy/setup.bash
+          CC=clang CXX=clang++ colcon build --packages-select bagbridge_core \
+            --cmake-args -DBAGBRIDGE_FUZZ=ON -DBUILD_TESTING=OFF -DCMAKE_BUILD_TYPE=RelWithDebInfo
+      - name: Fuzz
+        run: scripts/fuzz.sh build/bagbridge_core 120
+      - name: Keep crashing inputs
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: fuzz-crashes
+          path: |
+            out/fuzz/*/crash-*
+            out/fuzz/*/oom-*
+            out/fuzz/*/timeout-*
+            out/fuzz/*/leak-*
 
   clang-tidy:
     runs-on: ubuntu-latest

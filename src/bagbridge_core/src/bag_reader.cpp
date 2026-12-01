@@ -4,6 +4,7 @@
 #include <lz4frame.h>
 
 #include <algorithm>
+#include <limits>
 #include <cstring>
 #include <map>
 #include <memory>
@@ -117,19 +118,62 @@ struct ChunkData {
   std::shared_ptr<const std::vector<std::byte>> owned;
 };
 
-void decompress_bz2(std::span<const std::byte> in, std::vector<std::byte>& out) {
-  auto dest_len = static_cast<unsigned int>(out.size());
+/// Output buffer for decompressing a chunk whose header claims `declared` bytes. It grows with
+/// the data actually produced instead of trusting the header, so a damaged or hostile bag
+/// claiming gigabytes cannot make the reader allocate them.
+class GrowingBuffer {
+public:
+  // One byte beyond the declared size: decoders may need free space to report the end of the
+  // stream, and finish() tells "exactly right" from "too much".
+  GrowingBuffer(std::size_t declared, std::size_t compressed)
+      : declared_(declared), limit_(declared + 1), data_(std::min(limit_, compressed * 4 + 4096)) {}
+
+  /// Free space after `used` bytes, growing the buffer if it is full.
+  std::span<std::byte> room(std::size_t used) {
+    if (used == data_.size()) {
+      if (data_.size() == limit_) throw FormatError("chunk decompresses to more than its declared size");
+      data_.resize(std::min(limit_, std::max<std::size_t>(data_.size() * 2, 4096)));
+    }
+    return std::span(data_).subspan(used);
+  }
+  std::vector<std::byte> finish(std::size_t used) {
+    if (used != declared_) throw FormatError("chunk decompresses to a different size than declared");
+    data_.resize(used);
+    return std::move(data_);
+  }
+
+private:
+  std::size_t declared_;
+  std::size_t limit_;
+  std::vector<std::byte> data_;
+};
+
+std::vector<std::byte> decompress_bz2(std::span<const std::byte> in, std::size_t declared) {
+  bz_stream stream{};
+  if (BZ2_bzDecompressInit(&stream, 0, 0) != BZ_OK) throw Error("cannot initialise bz2 decompression");
+  const std::unique_ptr<bz_stream, decltype(&BZ2_bzDecompressEnd)> guard(&stream, &BZ2_bzDecompressEnd);
   // bzlib's API is not const-correct; it does not modify the source.
   // NOLINTNEXTLINE(cppcoreguidelines-pro-type-const-cast)
-  auto* src = const_cast<char*>(reinterpret_cast<const char*>(in.data()));
-  const int rc = BZ2_bzBuffToBuffDecompress(reinterpret_cast<char*>(out.data()), &dest_len, src,
-                                            static_cast<unsigned int>(in.size()), 0, 0);
-  if (rc != BZ_OK || dest_len != out.size()) {
-    throw FormatError("bz2 chunk decompression failed (code " + std::to_string(rc) + ")");
+  stream.next_in = const_cast<char*>(reinterpret_cast<const char*>(in.data()));
+  stream.avail_in = static_cast<unsigned int>(in.size());
+
+  GrowingBuffer out(declared, in.size());
+  std::size_t used = 0;
+  for (;;) {
+    const auto room = out.room(used);
+    const auto chunk = std::min<std::size_t>(room.size(), std::numeric_limits<unsigned int>::max());
+    stream.next_out = reinterpret_cast<char*>(room.data());
+    stream.avail_out = static_cast<unsigned int>(chunk);
+    const int rc = BZ2_bzDecompress(&stream);
+    used += chunk - stream.avail_out;
+    if (rc == BZ_STREAM_END) break;
+    if (rc != BZ_OK) throw FormatError("bz2 chunk decompression failed (code " + std::to_string(rc) + ")");
+    if (stream.avail_in == 0 && stream.avail_out != 0) throw FormatError("bz2 chunk is truncated");
   }
+  return out.finish(used);
 }
 
-void decompress_lz4(std::span<const std::byte> in, std::vector<std::byte>& out) {
+std::vector<std::byte> decompress_lz4(std::span<const std::byte> in, std::size_t declared) {
   // roslz4 writes standard LZ4 frames.
   LZ4F_dctx* raw = nullptr;
   if (LZ4F_isError(LZ4F_createDecompressionContext(&raw, LZ4F_VERSION))) {
@@ -137,20 +181,21 @@ void decompress_lz4(std::span<const std::byte> in, std::vector<std::byte>& out) 
   }
   const std::unique_ptr<LZ4F_dctx, decltype(&LZ4F_freeDecompressionContext)> ctx(raw, &LZ4F_freeDecompressionContext);
 
+  GrowingBuffer out(declared, in.size());
   std::size_t src_off = 0;
-  std::size_t dst_off = 0;
+  std::size_t used = 0;
   while (src_off < in.size()) {
-    std::size_t dst_size = out.size() - dst_off;
+    const auto room = out.room(used);
+    std::size_t dst_size = room.size();
     std::size_t src_size = in.size() - src_off;
-    const std::size_t ret =
-        LZ4F_decompress(ctx.get(), out.data() + dst_off, &dst_size, in.data() + src_off, &src_size, nullptr);
+    const std::size_t ret = LZ4F_decompress(ctx.get(), room.data(), &dst_size, in.data() + src_off, &src_size, nullptr);
     if (LZ4F_isError(ret)) throw FormatError(std::string("lz4 chunk decompression failed: ") + LZ4F_getErrorName(ret));
     src_off += src_size;
-    dst_off += dst_size;
+    used += dst_size;
     if (ret == 0) break;
     if (src_size == 0 && dst_size == 0) throw FormatError("lz4 chunk decompression made no progress");
   }
-  if (dst_off != out.size()) throw FormatError("lz4 chunk has unexpected uncompressed size");
+  return out.finish(used);
 }
 
 ChunkData load_chunk(std::span<const std::byte> file, std::uint64_t position) {
@@ -161,12 +206,15 @@ ChunkData load_chunk(std::span<const std::byte> file, std::uint64_t position) {
 
   const auto compression = rec.header.str("compression");
   const auto size = rec.header.as<std::uint32_t>("size");
-  if (compression == "none") return {rec.data, nullptr};
-
-  auto buffer = std::make_shared<std::vector<std::byte>>(size);
-  if (compression == "bz2") decompress_bz2(rec.data, *buffer);
-  else if (compression == "lz4") decompress_lz4(rec.data, *buffer);
+  if (compression == "none") {
+    if (size != rec.data.size()) throw FormatError("uncompressed chunk size does not match its header");
+    return {rec.data, nullptr};
+  }
+  std::vector<std::byte> data;
+  if (compression == "bz2") data = decompress_bz2(rec.data, size);
+  else if (compression == "lz4") data = decompress_lz4(rec.data, size);
   else throw FormatError("unsupported chunk compression '" + compression + "'");
+  auto buffer = std::make_shared<const std::vector<std::byte>>(std::move(data));
   return {std::span<const std::byte>(*buffer), buffer};
 }
 
@@ -221,6 +269,8 @@ void Ros1Bag::read_index(std::uint64_t index_pos) {
         ci.start = rec.header.time("start_time");
         ci.end = rec.header.time("end_time");
         const auto n = rec.header.as<std::uint32_t>("count");
+        // Check the claimed count against the record before reserving memory for it.
+        if (static_cast<std::uint64_t>(n) * 8 > rec.data.size()) throw FormatError("chunk info count exceeds its record");
         ByteReader d(rec.data);
         ci.counts.reserve(n);
         for (std::uint32_t i = 0; i < n; ++i) {

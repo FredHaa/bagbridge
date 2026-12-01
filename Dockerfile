@@ -13,7 +13,7 @@ ENV DEBIAN_FRONTEND=noninteractive
 SHELL ["/bin/bash", "-o", "pipefail", "-c"]
 
 RUN apt-get update && apt-get install -y --no-install-recommends \
-        clang-tidy clang-format ccache gdb ffmpeg python3-pip \
+        clang clang-tidy clang-format libclang-rt-dev llvm ccache gdb ffmpeg python3-pip \
     && rm -rf /var/lib/apt/lists/*
 
 # Only the manifests are copied, so editing sources does not invalidate the dependency layer.
@@ -24,7 +24,7 @@ RUN apt-get update \
          ${ROSDEP_SKIP:+--skip-keys "${ROSDEP_SKIP}"} \
     && rm -rf /var/lib/apt/lists/* /tmp/ws
 
-# The container usually runs as the host user (see Makefile), who has no home directory here.
+# The container usually runs as the host user (see dev.sh), who has no home directory here.
 ENV HOME=/tmp/home \
     ROS_LOG_DIR=/tmp/home/.ros/log \
     CCACHE_DIR=/ws/.ccache
