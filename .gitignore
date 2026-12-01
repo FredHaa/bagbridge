@@ -1,10 +1,10 @@
-build/
-install/
-log/
+/build/
+/install/
+/log/
 .ccache/
-data/
-out/
+/data/
+/out/
 *.mcap
 compile_commands.json
-build-*/
-install-*/
+/build-*/
+/install-*/
