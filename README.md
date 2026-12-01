@@ -147,6 +147,15 @@ output also opens directly in [Foxglove](https://foxglove.dev).
 On a machine without a display, `bag_render` produces the same picture as a video.
 The GIFs above come from it.
 
+## The papers
+
+The data comes from two papers: a detection and tracking framework for mobile robots (ICINCO 2020)
+and context-aware social navigation (ICINCO 2021). [docs/papers](docs/papers) explains both with
+diagrams and animations rendered from the recordings, next to the numbers reproduced from the
+raw bags.
+
+<p align="center"><img src="docs/media/proxemics_straight.gif" width="80%" alt="A person walks straight at the robot: CASN (left) avoids early and wide, SNL (right) passes close"></p>
+
 ## Porting the original evaluation
 
 The thesis results came from Python scripts written against ROS1. [`bagbridge_eval`](src/bagbridge_eval)
