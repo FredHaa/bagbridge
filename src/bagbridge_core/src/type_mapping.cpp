@@ -13,18 +13,18 @@ TypeMapping TypeMapping::defaults() {
   return m;
 }
 
-void TypeMapping::add_rename(std::string ros1, std::string ros2) {
+void TypeMapping::add_rename(const std::string& ros1, const std::string& ros2) {
   renames_.insert_or_assign(normalize_type_name(ros1), normalize_type_name(ros2));
 }
 
 std::string TypeMapping::ros2_type(std::string_view ros1_type) const {
-  const auto n = normalize_type_name(ros1_type);
+  auto n = normalize_type_name(ros1_type);
   if (auto it = renames_.find(n); it != renames_.end()) return it->second;
   return n;
 }
 
 std::string to_ros2_interface_name(std::string_view type) {
-  const auto n = normalize_type_name(type);
+  auto n = normalize_type_name(type);
   const auto slash = n.find('/');
   if (slash == std::string::npos) return n;
   return n.substr(0, slash) + "/msg/" + n.substr(slash + 1);

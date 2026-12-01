@@ -1,0 +1,77 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  build-and-test:
+    name: ${{ matrix.ros_distro }}
+    strategy:
+      fail-fast: false
+      matrix:
+        ros_distro: [jazzy, lyrical]
+    runs-on: ubuntu-latest
+    container: ros:${{ matrix.ros_distro }}-ros-base
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install dependencies
+        run: |
+          apt-get update
+          rosdep update --rosdistro "${{ matrix.ros_distro }}"
+          rosdep install --from-paths src --ignore-src -y --rosdistro "${{ matrix.ros_distro }}"
+      - name: Build
+        run: |
+          source /opt/ros/${{ matrix.ros_distro }}/setup.bash
+          colcon build --cmake-args -DCMAKE_BUILD_TYPE=RelWithDebInfo -DBAGBRIDGE_WERROR=ON
+      - name: Test
+        run: |
+          source /opt/ros/${{ matrix.ros_distro }}/setup.bash
+          colcon test --event-handlers console_direct+
+          colcon test-result --verbose
+
+  sanitizers:
+    name: core with ASan + UBSan
+    runs-on: ubuntu-latest
+    container: ros:jazzy-ros-base
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install dependencies
+        run: |
+          apt-get update
+          rosdep update --rosdistro jazzy
+          rosdep install --from-paths src/bagbridge_core --ignore-src -y --rosdistro jazzy
+      - name: Build and test
+        env:
+          UBSAN_OPTIONS: halt_on_error=1:print_stacktrace=1
+        run: |
+          source /opt/ros/jazzy/setup.bash
+          colcon build --packages-select bagbridge_core \
+            --cmake-args -DCMAKE_BUILD_TYPE=Debug -DBAGBRIDGE_SANITIZE=ON -DBAGBRIDGE_WERROR=ON
+          colcon test --packages-select bagbridge_core --event-handlers console_direct+
+          colcon test-result --verbose
+
+  clang-tidy:
+    runs-on: ubuntu-latest
+    container: ros:jazzy-ros-base
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install dependencies
+        run: |
+          apt-get update && apt-get install -y clang-tidy
+          rosdep update --rosdistro jazzy
+          rosdep install --from-paths src/bagbridge_core --ignore-src -y --rosdistro jazzy
+      - name: Lint
+        run: |
+          source /opt/ros/jazzy/setup.bash
+          colcon build --packages-select bagbridge_core --cmake-args -DBUILD_TESTING=OFF
+          clang-tidy -p build/bagbridge_core --warnings-as-errors='*' src/bagbridge_core/src/*.cpp

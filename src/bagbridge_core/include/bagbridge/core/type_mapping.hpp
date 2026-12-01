@@ -20,7 +20,7 @@ public:
   /// Mapping with the renames needed for the common ROS1 ecosystem.
   [[nodiscard]] static TypeMapping defaults();
 
-  void add_rename(std::string ros1, std::string ros2);
+  void add_rename(const std::string& ros1, const std::string& ros2);
 
   /// "pkg/Type" (ROS1) -> "pkg/Type" (ROS2).
   [[nodiscard]] std::string ros2_type(std::string_view ros1_type) const;

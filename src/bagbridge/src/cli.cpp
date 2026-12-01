@@ -24,7 +24,7 @@
 #include "bagbridge/converter.hpp"
 #include "bagbridge/core/error.hpp"
 #include "bagbridge/msggen.hpp"
-#include "cli_args.hpp"
+#include "bagbridge/cli_args.hpp"
 
 namespace fs = std::filesystem;
 using bagbridge::cli::ArgParser;
@@ -52,6 +52,19 @@ std::string human_bytes(std::uint64_t n) {
 std::string utc(bagbridge::Time t) {
   const std::chrono::sys_seconds s{std::chrono::seconds(t.sec)};
   return std::format("{:%F %T} UTC", s);
+}
+
+std::string json_escape(std::string_view s) {
+  std::string out;
+  for (const char c : s) {
+    if (c == '"' || c == '\\') out += '\\';
+    if (static_cast<unsigned char>(c) < 0x20) {
+      out += std::format("\\u{:04x}", static_cast<int>(c));
+      continue;
+    }
+    out += c;
+  }
+  return out;
 }
 
 bool is_bag(const fs::path& p) {
@@ -144,6 +157,7 @@ const char* source_label(bagbridge::TypeSource s) {
 int cmd_info(std::span<char*> args) {
   auto opts = session_options();
   opts.push_back({"notes", 'n', "", "List lossy conversion steps per topic"});
+  opts.push_back({"json", 0, "", "Machine-readable output"});
   ArgParser a("bagbridge info <bag> [options]", "Show a ROS1 bag's contents and how each topic maps to ROS2.", opts);
   a.parse(args);
   if (a.help_requested()) return std::cout << a.help(), 0;
@@ -156,6 +170,19 @@ int cmd_info(std::span<char*> args) {
   for (const auto& c : bag.chunks()) ++compression[bag.chunk_compression(c)];
   std::string comp;
   for (const auto& [k, v] : compression) comp += std::format("{}{} {}", comp.empty() ? "" : ", ", v, k);
+
+  if (a.has("json")) {
+    std::string topics;
+    for (const auto& t : s.topics()) {
+      topics += std::format(
+          R"({}{{"topic":"{}","ros1_type":"{}","ros2_type":"{}","messages":{},"latching":{},"convertible":{},"notes":{}}})",
+          topics.empty() ? "" : ",", json_escape(t.ros2_topic), json_escape(t.ros1_type), json_escape(t.ros2_type),
+          t.message_count, t.latching, t.ok(), t.ok() ? t.plan->notes().size() : 0);
+    }
+    println(R"({{"path":"{}","start_ns":{},"end_ns":{},"messages":{},"topics":[{}]}})", json_escape(bag.path().string()),
+            bag.start_time().to_ns(), bag.end_time().to_ns(), bag.message_count(), topics);
+    return 0;
+  }
 
   println("path:      {}", bag.path().string());
   println("size:      {}", human_bytes(bag.file_size()));

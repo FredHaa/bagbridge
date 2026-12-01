@@ -30,11 +30,13 @@ ENV HOME=/tmp/home \
     CCACHE_DIR=/ws/.ccache
 RUN mkdir -p /tmp/home && chmod 1777 /tmp/home \
     && echo "source /opt/ros/${ROS_DISTRO}/setup.bash" >> /etc/bash.bashrc \
-    && echo '[ -f /ws/install/setup.bash ] && source /ws/install/setup.bash' >> /etc/bash.bashrc
+    && echo '[ -f /ws/install/setup.bash ] && source /ws/install/setup.bash' >> /etc/bash.bashrc \
+    && echo 'export PATH=/ws/install/bagbridge/lib/bagbridge:/ws/install/bagbridge_viz/lib/bagbridge_viz:$PATH' >> /etc/bash.bashrc
 WORKDIR /ws
 
 FROM dev AS desktop
 ARG ROS_DISTRO
+# xvfb lets RViz run (and be screenshotted) on headless machines too.
 RUN apt-get update && apt-get install -y --no-install-recommends \
-        ros-${ROS_DISTRO}-rviz2 \
+        ros-${ROS_DISTRO}-rviz2 ros-${ROS_DISTRO}-image-transport-plugins xvfb \
     && rm -rf /var/lib/apt/lists/*

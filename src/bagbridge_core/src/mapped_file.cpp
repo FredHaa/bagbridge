@@ -6,7 +6,7 @@
 #include <unistd.h>
 
 #include <cerrno>
-#include <cstring>
+#include <system_error>
 #include <string>
 #include <utility>
 
@@ -31,7 +31,7 @@ private:
 };
 
 [[noreturn]] void throw_errno(const std::string& what, const std::filesystem::path& path) {
-  throw Error(what + " '" + path.string() + "': " + std::strerror(errno));
+  throw Error(what + " '" + path.string() + "': " + std::system_category().message(errno));
 }
 
 }  // namespace

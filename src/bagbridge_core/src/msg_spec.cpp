@@ -381,7 +381,7 @@ SpecRegistry::Loader directory_loader(std::vector<std::filesystem::path> roots) 
   return [roots = std::move(roots)](std::string_view pkg, std::string_view type) -> std::optional<std::string> {
     for (const auto& root : roots) {
       const auto path = root / pkg / "msg" / (std::string(type) + ".msg");
-      std::ifstream in(path);
+      const std::ifstream in(path);
       if (!in) continue;
       std::ostringstream ss;
       ss << in.rdbuf();

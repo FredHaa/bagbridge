@@ -1,7 +1,7 @@
 #include "bagbridge/bag_session.hpp"
 
 #include <ament_index_cpp/get_package_prefix.hpp>
-#include <ament_index_cpp/get_package_share_directory.hpp>
+#include <ament_index_cpp/get_package_share_path.hpp>
 
 #include <algorithm>
 
@@ -18,7 +18,7 @@ SpecRegistry::Loader ament_loader() {
   return [](std::string_view pkg, std::string_view type) -> std::optional<std::string> {
     std::filesystem::path share;
     try {
-      share = ament_index_cpp::get_package_share_directory(std::string(pkg));
+      share = ament_index_cpp::get_package_share_path(std::string(pkg));
     } catch (const ament_index_cpp::PackageNotFoundError&) {
       return std::nullopt;
     }

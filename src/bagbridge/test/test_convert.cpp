@@ -5,7 +5,7 @@
 
 #include <gtest/gtest.h>
 
-#include <ament_index_cpp/get_package_share_directory.hpp>
+#include <ament_index_cpp/get_package_share_path.hpp>
 #include <fstream>
 #include <geometry_msgs/msg/pose_stamped.hpp>
 #include <nav_msgs/msg/occupancy_grid.hpp>
@@ -30,7 +30,7 @@ using test::Ros1Buffer;
 using test::TempDir;
 
 std::string real_definition(const std::string& file) {
-  const auto dir = std::filesystem::path(ament_index_cpp::get_package_share_directory("bagbridge_core")) / "test_data/ros1";
+  const auto dir = std::filesystem::path(ament_index_cpp::get_package_share_path("bagbridge_core")) / "test_data/ros1";
   std::ifstream in(dir / file);
   std::ostringstream ss;
   ss << in.rdbuf();
@@ -216,10 +216,8 @@ TEST_F(ConvertTest, ConvertedMessagesDeserializeWithRealTypeSupport) {
 TEST_F(ConvertTest, VerifyRoundTripsEveryInstalledTypeByteForByte) {
   ASSERT_NO_THROW(convert_bag(dir_ / "in.bag", dir_ / "out", {}));
   for (const auto& t : verify_bag(dir_ / "out")) {
-    if (t.topic == "/objects") {
-      EXPECT_FALSE(t.error.empty());  // custom type: no type support until generated and built
-      continue;
-    }
+    // Custom type: has type support only if the generated object_msgs package is built.
+    if (t.topic == "/objects" && t.error.find("type support not available") != std::string::npos) continue;
     EXPECT_TRUE(t.error.empty()) << t.topic << ": " << t.error;
     EXPECT_EQ(t.deserialized, t.messages) << t.topic;
     EXPECT_EQ(t.byte_identical, t.messages) << t.topic;
@@ -240,7 +238,12 @@ TEST_F(ConvertTest, FiltersRenamesAndRefusesToOverwrite) {
 }
 
 TEST_F(ConvertTest, MsggenWritesBuildableInterfacePackage) {
-  const auto r = generate_interface_packages({dir_ / "in.bag"}, dir_ / "src", {});
+  // Only count the distro's own packages as available, not a workspace that may already
+  // contain the generated object_msgs.
+  MsgGenOptions mo;
+  mo.use_installed_interfaces = false;
+  mo.msg_dirs = {ament_index_cpp::get_package_share_path("std_msgs").parent_path()};
+  const auto r = generate_interface_packages({dir_ / "in.bag"}, dir_ / "src", mo);
   ASSERT_EQ(r.packages.size(), 1U);  // only object_msgs lacks a ROS2 port
   const auto& pkg = r.packages[0];
   EXPECT_EQ(pkg.name, "object_msgs");
@@ -253,7 +256,7 @@ TEST_F(ConvertTest, MsggenWritesBuildableInterfacePackage) {
   EXPECT_NE(ss.str().find("uint8 HUMAN=0"), std::string::npos);
   EXPECT_NE(ss.str().find("std_msgs/Header header"), std::string::npos);
   EXPECT_NE(ss.str().find("sensor_msgs/CompressedImage image"), std::string::npos);
-  EXPECT_THROW((void)generate_interface_packages({dir_ / "in.bag"}, dir_ / "src", {}), Error);
+  EXPECT_THROW((void)generate_interface_packages({dir_ / "in.bag"}, dir_ / "src", mo), Error);
 }
 
 }  // namespace

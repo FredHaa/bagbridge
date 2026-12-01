@@ -168,7 +168,7 @@ void write_literal(Prim dst, const Literal& lit, CdrWriter& w) {
 void run_struct(const StructPlan& plan, ByteReader* r, CdrWriter& w);
 
 void write_default_element(const FieldPlan& f, const Literal& lit, CdrWriter& w) {
-  if (f.dst_type.is_primitive()) write_literal(*f.dst_type.prim, lit, w);
+  if (const auto p = f.dst_type.prim) write_literal(*p, lit, w);
   else run_struct(*f.default_struct, nullptr, w);
 }
 
@@ -269,6 +269,7 @@ void run_struct(const StructPlan& plan, ByteReader* r, CdrWriter& w) {
       write_default(f, w);
       continue;
     }
+    if (r == nullptr) throw std::logic_error("run_struct: source field without input");
     const auto idx = static_cast<std::size_t>(f.src_index);
     while (cursor < idx) skip_field(plan.src->fields[cursor++], *r);
     run_field(f, *r, w);
@@ -296,8 +297,8 @@ int match_field(const MsgSpec& src, std::string_view dst_name) {
     }
     return -1;
   };
-  if (int i = find([&](const std::string& n) { return n == dst_name; }); i >= 0) return i;
-  if (int i = find([&](const std::string& n) { return to_snake_case(n) == dst_name; }); i >= 0) return i;
+  if (const int i = find([&](const std::string& n) { return n == dst_name; }); i >= 0) return i;
+  if (const int i = find([&](const std::string& n) { return to_snake_case(n) == dst_name; }); i >= 0) return i;
   return find([&](const std::string& n) { return iequals(n, dst_name); });
 }
 
@@ -325,7 +326,7 @@ Literal parse_literal(Prim p, std::string_view text) {
 }
 
 std::vector<Literal> parse_defaults(const Field& f) {
-  if (f.default_value.empty() || !f.type.is_primitive()) return {};
+  if (f.default_value.empty() || !f.type.prim) return {};
   const auto p = *f.type.prim;
   if (!f.type.is_array()) return {parse_literal(p, f.default_value)};
 
@@ -413,7 +414,7 @@ MessagePlan Translator::plan(std::string_view ros1_type, std::string_view ros2_t
     collect_notes(root, seen, all);
     notes = std::make_shared<const std::vector<std::string>>(std::move(all));
   }
-  return MessagePlan(&root, notes);
+  return {&root, notes};
 }
 
 const SrcLayout& Translator::layout(const std::string& src_type) {
@@ -426,8 +427,8 @@ const SrcLayout& Translator::layout(const std::string& src_type) {
   for (const auto& f : spec.fields) {
     SrcField sf;
     sf.type = f.type;
-    if (f.type.is_primitive()) {
-      if (const auto n = prim_size(*f.type.prim); n > 0) sf.elem_fixed = n;
+    if (const auto prim = f.type.prim) {
+      if (const auto n = prim_size(*prim); n > 0) sf.elem_fixed = n;
     } else {
       const auto& sub = layout(f.type.complex);
       if (sub.is_fixed) sf.elem_fixed = sub.fixed_size;
@@ -539,6 +540,9 @@ const StructPlan& Translator::compile(const std::string& src_type, const std::st
   }
 
   for (std::size_t i = 0; i < used.size(); ++i) {
+    // Every ROS1 header carries `seq`, which ROS2 removed by design; noting it on every topic
+    // would drown out the notes that matter.
+    if (src_type == "std_msgs/Header" && src->fields[i].name == "seq") continue;
     const bool reported = std::ranges::any_of(plan->fields, [&](const FieldPlan& f) {
       return f.src_index < 0 && match_field(*src, f.name) == static_cast<int>(i);
     });

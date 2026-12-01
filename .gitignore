@@ -6,3 +6,5 @@ data/
 out/
 *.mcap
 compile_commands.json
+build-*/
+install-*/
