@@ -1,0 +1,384 @@
+#include "bagbridge/core/bag_reader.hpp"
+
+#include <bzlib.h>
+#include <lz4frame.h>
+
+#include <algorithm>
+#include <cstring>
+#include <map>
+#include <memory>
+#include <queue>
+#include <string_view>
+#include <unordered_map>
+#include <utility>
+
+#include "bagbridge/core/byte_io.hpp"
+#include "bagbridge/core/error.hpp"
+
+namespace bagbridge {
+
+namespace {
+
+constexpr std::string_view kMagic = "#ROSBAG V2.0\n";
+
+enum Op : std::uint8_t {
+  kMessageData = 0x02,
+  kBagHeader = 0x03,
+  kIndexData = 0x04,
+  kChunk = 0x05,
+  kChunkInfo = 0x06,
+  kConnection = 0x07,
+};
+
+/// The "name=value" fields of a record header (or of a connection record's data block).
+class FieldMap {
+public:
+  explicit FieldMap(std::span<const std::byte> bytes) {
+    ByteReader r(bytes);
+    while (!r.done()) {
+      const auto len = r.read<std::uint32_t>();
+      const auto field = r.take(len);
+      const auto* chars = reinterpret_cast<const char*>(field.data());
+      const std::string_view sv(chars, field.size());
+      const auto eq = sv.find('=');
+      if (eq == std::string_view::npos) throw FormatError("record header field without '='");
+      fields_.emplace_back(sv.substr(0, eq), field.subspan(eq + 1));
+    }
+  }
+
+  [[nodiscard]] std::optional<std::span<const std::byte>> find(std::string_view name) const {
+    for (const auto& [k, v] : fields_) {
+      if (k == name) return v;
+    }
+    return std::nullopt;
+  }
+
+  [[nodiscard]] std::span<const std::byte> get(std::string_view name) const {
+    if (auto v = find(name)) return *v;
+    throw FormatError("record header is missing field '" + std::string(name) + "'");
+  }
+
+  template <WirePrimitive T>
+  [[nodiscard]] T as(std::string_view name) const {
+    const auto v = get(name);
+    if (v.size() != sizeof(T)) throw FormatError("record header field '" + std::string(name) + "' has wrong size");
+    T out;
+    std::memcpy(&out, v.data(), sizeof(T));
+    return out;
+  }
+
+  [[nodiscard]] Time time(std::string_view name) const {
+    const auto v = get(name);
+    if (v.size() != 8) throw FormatError("record header field '" + std::string(name) + "' is not a time");
+    ByteReader r(v);
+    const auto sec = r.read<std::uint32_t>();
+    return {sec, r.read<std::uint32_t>()};
+  }
+
+  [[nodiscard]] std::string str(std::string_view name, std::string_view fallback = {}) const {
+    if (auto v = find(name)) return {reinterpret_cast<const char*>(v->data()), v->size()};
+    return std::string(fallback);
+  }
+
+  [[nodiscard]] std::uint8_t op() const { return as<std::uint8_t>("op"); }
+
+private:
+  std::vector<std::pair<std::string_view, std::span<const std::byte>>> fields_;
+};
+
+struct Record {
+  FieldMap header;
+  std::span<const std::byte> data;
+};
+
+Record read_record(ByteReader& r) {
+  const auto header_len = r.read<std::uint32_t>();
+  FieldMap header(r.take(header_len));
+  const auto data_len = r.read<std::uint32_t>();
+  return {std::move(header), r.take(data_len)};
+}
+
+Connection parse_connection(const Record& rec) {
+  const FieldMap data(rec.data);
+  Connection c;
+  c.id = rec.header.as<std::uint32_t>("conn");
+  c.topic = rec.header.str("topic");
+  c.type = data.str("type");
+  c.md5sum = data.str("md5sum");
+  c.message_definition = data.str("message_definition");
+  c.callerid = data.str("callerid");
+  c.latching = data.str("latching") == "1";
+  return c;
+}
+
+/// Bytes of a chunk, either a view into the mapped file or an owned decompressed buffer.
+struct ChunkData {
+  std::span<const std::byte> bytes;
+  std::shared_ptr<const std::vector<std::byte>> owned;
+};
+
+void decompress_bz2(std::span<const std::byte> in, std::vector<std::byte>& out) {
+  auto dest_len = static_cast<unsigned int>(out.size());
+  // bzlib's API is not const-correct; it does not modify the source.
+  // NOLINTNEXTLINE(cppcoreguidelines-pro-type-const-cast)
+  auto* src = const_cast<char*>(reinterpret_cast<const char*>(in.data()));
+  const int rc = BZ2_bzBuffToBuffDecompress(reinterpret_cast<char*>(out.data()), &dest_len, src,
+                                            static_cast<unsigned int>(in.size()), 0, 0);
+  if (rc != BZ_OK || dest_len != out.size()) {
+    throw FormatError("bz2 chunk decompression failed (code " + std::to_string(rc) + ")");
+  }
+}
+
+void decompress_lz4(std::span<const std::byte> in, std::vector<std::byte>& out) {
+  // roslz4 writes standard LZ4 frames.
+  LZ4F_dctx* raw = nullptr;
+  if (LZ4F_isError(LZ4F_createDecompressionContext(&raw, LZ4F_VERSION))) {
+    throw Error("cannot create lz4 decompression context");
+  }
+  const std::unique_ptr<LZ4F_dctx, decltype(&LZ4F_freeDecompressionContext)> ctx(raw, &LZ4F_freeDecompressionContext);
+
+  std::size_t src_off = 0;
+  std::size_t dst_off = 0;
+  while (src_off < in.size()) {
+    std::size_t dst_size = out.size() - dst_off;
+    std::size_t src_size = in.size() - src_off;
+    const std::size_t ret =
+        LZ4F_decompress(ctx.get(), out.data() + dst_off, &dst_size, in.data() + src_off, &src_size, nullptr);
+    if (LZ4F_isError(ret)) throw FormatError(std::string("lz4 chunk decompression failed: ") + LZ4F_getErrorName(ret));
+    src_off += src_size;
+    dst_off += dst_size;
+    if (ret == 0) break;
+    if (src_size == 0 && dst_size == 0) throw FormatError("lz4 chunk decompression made no progress");
+  }
+  if (dst_off != out.size()) throw FormatError("lz4 chunk has unexpected uncompressed size");
+}
+
+ChunkData load_chunk(std::span<const std::byte> file, std::uint64_t position) {
+  ByteReader r(file);
+  r.seek(position);
+  const auto rec = read_record(r);
+  if (rec.header.op() != kChunk) throw FormatError("index points at a record that is not a chunk");
+
+  const auto compression = rec.header.str("compression");
+  const auto size = rec.header.as<std::uint32_t>("size");
+  if (compression == "none") return {rec.data, nullptr};
+
+  auto buffer = std::make_shared<std::vector<std::byte>>(size);
+  if (compression == "bz2") decompress_bz2(rec.data, *buffer);
+  else if (compression == "lz4") decompress_lz4(rec.data, *buffer);
+  else throw FormatError("unsupported chunk compression '" + compression + "'");
+  return {std::span<const std::byte>(*buffer), buffer};
+}
+
+/// Calls `fn(record)` for each record inside a chunk.
+template <typename Fn>
+void for_each_record(std::span<const std::byte> chunk, Fn&& fn) {
+  ByteReader r(chunk);
+  while (!r.done()) fn(read_record(r));
+}
+
+}  // namespace
+
+Ros1Bag::Ros1Bag(const std::filesystem::path& path) : path_(path), file_(path) {
+  const auto bytes = file_.bytes();
+  if (bytes.size() < kMagic.size() ||
+      std::memcmp(bytes.data(), kMagic.data(), kMagic.size()) != 0) {
+    throw FormatError("'" + path.string() + "' is not a ROS1 bag (format 2.0)");
+  }
+  ByteReader r(bytes);
+  r.skip(kMagic.size());
+  const auto header = read_record(r);
+  if (header.header.op() != kBagHeader) throw FormatError("missing bag header record");
+  const auto index_pos = header.header.as<std::uint64_t>("index_pos");
+
+  if (index_pos == 0 || index_pos >= bytes.size()) {
+    reindex();
+    return;
+  }
+  try {
+    read_index(index_pos);
+  } catch (const FormatError&) {
+    reindex();
+  }
+}
+
+Ros1Bag::~Ros1Bag() = default;
+Ros1Bag::Ros1Bag(Ros1Bag&&) noexcept = default;
+Ros1Bag& Ros1Bag::operator=(Ros1Bag&&) noexcept = default;
+
+void Ros1Bag::read_index(std::uint64_t index_pos) {
+  std::vector<Connection> connections;
+  std::vector<ChunkInfo> chunks;
+  ByteReader r(file_.bytes());
+  r.seek(index_pos);
+  while (!r.done()) {
+    const auto rec = read_record(r);
+    switch (rec.header.op()) {
+      case kConnection: connections.push_back(parse_connection(rec)); break;
+      case kChunkInfo: {
+        ChunkInfo ci;
+        ci.position = rec.header.as<std::uint64_t>("chunk_pos");
+        ci.start = rec.header.time("start_time");
+        ci.end = rec.header.time("end_time");
+        const auto n = rec.header.as<std::uint32_t>("count");
+        ByteReader d(rec.data);
+        ci.counts.reserve(n);
+        for (std::uint32_t i = 0; i < n; ++i) {
+          const auto conn = d.read<std::uint32_t>();
+          ci.counts.emplace_back(conn, d.read<std::uint32_t>());
+        }
+        chunks.push_back(std::move(ci));
+        break;
+      }
+      default: break;
+    }
+  }
+  std::ranges::sort(connections, {}, &Connection::id);
+  std::ranges::sort(chunks, {}, &ChunkInfo::position);
+  connections_ = std::move(connections);
+  chunks_ = std::move(chunks);
+}
+
+void Ros1Bag::reindex() {
+  reindexed_ = true;
+  connections_.clear();
+  chunks_.clear();
+  std::map<std::uint32_t, Connection> connections;
+
+  ByteReader r(file_.bytes());
+  r.skip(kMagic.size());
+  (void)read_record(r);  // bag header
+
+  // Scan record by record; a truncated record marks where the recorder was killed.
+  while (!r.done()) {
+    const auto position = r.pos();
+    try {
+      const auto rec = read_record(r);
+      const auto op = rec.header.op();
+      if (op == kConnection) {
+        auto c = parse_connection(rec);
+        connections.try_emplace(c.id, std::move(c));
+      } else if (op == kChunk) {
+        const auto chunk = load_chunk(file_.bytes(), position);
+        ChunkInfo ci;
+        ci.position = position;
+        std::map<std::uint32_t, std::uint32_t> counts;
+        bool any = false;
+        for_each_record(chunk.bytes, [&](const Record& inner) {
+          const auto inner_op = inner.header.op();
+          if (inner_op == kConnection) {
+            auto c = parse_connection(inner);
+            connections.try_emplace(c.id, std::move(c));
+          } else if (inner_op == kMessageData) {
+            const auto t = inner.header.time("time");
+            ci.start = any ? std::min(ci.start, t) : t;
+            ci.end = any ? std::max(ci.end, t) : t;
+            any = true;
+            ++counts[inner.header.as<std::uint32_t>("conn")];
+          }
+        });
+        if (any) {
+          ci.counts.assign(counts.begin(), counts.end());
+          chunks_.push_back(std::move(ci));
+        }
+      }
+    } catch (const FormatError&) {
+      break;
+    }
+  }
+  for (auto& [id, c] : connections) connections_.push_back(std::move(c));
+}
+
+Time Ros1Bag::start_time() const noexcept {
+  if (chunks_.empty()) return {};
+  return std::ranges::min(chunks_, {}, &ChunkInfo::start).start;
+}
+
+Time Ros1Bag::end_time() const noexcept {
+  if (chunks_.empty()) return {};
+  return std::ranges::max(chunks_, {}, &ChunkInfo::end).end;
+}
+
+std::uint64_t Ros1Bag::message_count() const noexcept {
+  std::uint64_t n = 0;
+  for (const auto& c : chunks_) {
+    for (const auto& [id, count] : c.counts) n += count;
+  }
+  return n;
+}
+
+std::uint64_t Ros1Bag::message_count(std::uint32_t connection_id) const noexcept {
+  std::uint64_t n = 0;
+  for (const auto& c : chunks_) {
+    for (const auto& [id, count] : c.counts) {
+      if (id == connection_id) n += count;
+    }
+  }
+  return n;
+}
+
+std::string Ros1Bag::chunk_compression(const ChunkInfo& chunk) const {
+  ByteReader r(file_.bytes());
+  r.seek(chunk.position);
+  return read_record(r).header.str("compression", "none");
+}
+
+void Ros1Bag::read(const ReadOptions& options, const std::function<bool(const MessageView&)>& callback) const {
+  std::unordered_map<std::uint32_t, const Connection*> selected;
+  for (const auto& c : connections_) {
+    if (!options.connection_filter || options.connection_filter(c)) selected.emplace(c.id, &c);
+  }
+  if (selected.empty()) return;
+
+  const auto in_range = [&](Time t) {
+    return (!options.start || t >= *options.start) && (!options.end || t <= *options.end);
+  };
+
+  std::vector<const ChunkInfo*> chunks;
+  for (const auto& ci : chunks_) {
+    if (options.start && ci.end < *options.start) continue;
+    if (options.end && ci.start > *options.end) continue;
+    const bool relevant = std::ranges::any_of(ci.counts, [&](const auto& p) { return selected.contains(p.first); });
+    if (relevant) chunks.push_back(&ci);
+  }
+  std::ranges::sort(chunks, [](const ChunkInfo* a, const ChunkInfo* b) {
+    return std::tie(a->start, a->position) < std::tie(b->start, b->position);
+  });
+
+  // K-way merge: chunks may overlap in time, and messages inside a chunk are in arrival
+  // order, not timestamp order. A chunk is only decompressed once the merge reaches its start
+  // time, so memory stays bounded by the chunks that overlap in time.
+  struct Pending {
+    Time time;
+    std::uint64_t seq;
+    const Connection* connection;
+    std::span<const std::byte> data;
+    std::shared_ptr<const std::vector<std::byte>> keep_alive;
+  };
+  const auto later = [](const Pending& a, const Pending& b) { return std::tie(a.time, a.seq) > std::tie(b.time, b.seq); };
+  std::priority_queue<Pending, std::vector<Pending>, decltype(later)> heap(later);
+  std::uint64_t seq = 0;
+  std::size_t next = 0;
+
+  const auto load = [&](const ChunkInfo& ci) {
+    auto chunk = load_chunk(file_.bytes(), ci.position);
+    for_each_record(chunk.bytes, [&](const Record& rec) {
+      if (rec.header.op() != kMessageData) return;
+      const auto it = selected.find(rec.header.as<std::uint32_t>("conn"));
+      if (it == selected.end()) return;
+      const auto t = rec.header.time("time");
+      if (!in_range(t)) return;
+      heap.push({t, seq++, it->second, rec.data, chunk.owned});
+    });
+  };
+
+  for (;;) {
+    while (next < chunks.size() && (heap.empty() || chunks[next]->start <= heap.top().time)) load(*chunks[next++]);
+    if (heap.empty()) break;
+    const Pending top = heap.top();
+    heap.pop();
+    if (!callback(MessageView{*top.connection, top.time, top.data})) return;
+  }
+}
+
+}  // namespace bagbridge

@@ -1,0 +1,23 @@
+<?xml version="1.0"?>
+<?xml-model href="http://download.ros.org/schema/package_format3.xsd" schematypens="http://www.w3.org/2001/XMLSchema"?>
+<package format="3">
+  <name>bagbridge_core</name>
+  <version>0.1.0</version>
+  <description>
+    ROS-independent C++20 core: ROS1 bag v2.0 reader, .msg parser (ROS1 and ROS2 dialects)
+    and a compiled ROS1-wire to ROS2-CDR message translator.
+  </description>
+  <maintainer email="maintainer@example.com">Frederik Haarslev</maintainer>
+  <license>Apache-2.0</license>
+
+  <buildtool_depend>ament_cmake</buildtool_depend>
+
+  <depend>liblz4-dev</depend>
+  <depend>bzip2</depend>
+
+  <test_depend>ament_cmake_gtest</test_depend>
+
+  <export>
+    <build_type>ament_cmake</build_type>
+  </export>
+</package>
