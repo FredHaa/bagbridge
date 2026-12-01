@@ -16,12 +16,16 @@
   <depend>ament_index_cpp</depend>
   <depend>rclcpp</depend>
   <depend>rclcpp_components</depend>
+  <depend>rclcpp_lifecycle</depend>
+  <depend>lifecycle_msgs</depend>
   <depend>rcpputils</depend>
   <depend>rosidl_typesupport_introspection_cpp</depend>
   <depend>rosbag2_cpp</depend>
+  <depend>rosbag2_interfaces</depend>
   <depend>rosbag2_storage</depend>
   <depend>rosgraph_msgs</depend>
-  <depend>std_srvs</depend>
+  <depend>sensor_msgs</depend>
+  <depend>libopencv-dev</depend>
 
   <exec_depend>rosbag2_storage_mcap</exec_depend>
   <exec_depend>rosbag2_storage_default_plugins</exec_depend>
@@ -29,7 +33,6 @@
   <exec_depend>builtin_interfaces</exec_depend>
   <exec_depend>std_msgs</exec_depend>
   <exec_depend>geometry_msgs</exec_depend>
-  <exec_depend>sensor_msgs</exec_depend>
   <exec_depend>nav_msgs</exec_depend>
   <exec_depend>map_msgs</exec_depend>
   <exec_depend>tf2_msgs</exec_depend>
@@ -39,7 +42,6 @@
   <test_depend>launch_testing_ament_cmake</test_depend>
   <test_depend>std_msgs</test_depend>
   <test_depend>geometry_msgs</test_depend>
-  <test_depend>sensor_msgs</test_depend>
   <test_depend>nav_msgs</test_depend>
   <test_depend>tf2_msgs</test_depend>
   <test_depend>visualization_msgs</test_depend>

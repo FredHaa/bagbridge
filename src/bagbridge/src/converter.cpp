@@ -16,6 +16,8 @@
 #include <rosbag2_storage/serialized_bag_message.hpp>
 #include <rosidl_typesupport_introspection_cpp/message_introspection.hpp>
 
+#include <sensor_msgs/msg/image.hpp>
+
 #include "bagbridge/core/error.hpp"
 
 namespace bagbridge {
@@ -36,6 +38,25 @@ std::uint64_t directory_size(const std::filesystem::path& p) {
 rclcpp::QoS qos_for(const TopicPlan& t) {
   if (t.latching) return rclcpp::QoS(rclcpp::KeepLast(1)).reliable().transient_local();
   return rclcpp::QoS(rclcpp::KeepLast(10)).reliable();
+}
+
+/// The encoding of a sensor_msgs/Image topic's first message, which decides how image
+/// transforms treat the topic. Empty if the topic has no readable message.
+std::string first_image_encoding(const BagSession& session, const TopicPlan& topic) {
+  std::string encoding;
+  session.read(
+      std::nullopt, std::nullopt,
+      [&](const TopicPlan&, const MessageView&, std::span<const std::byte> cdr) {
+        rclcpp::SerializedMessage sm(cdr.size());
+        std::memcpy(sm.get_rcl_serialized_message().buffer, cdr.data(), cdr.size());
+        sm.get_rcl_serialized_message().buffer_length = cdr.size();
+        sensor_msgs::msg::Image img;
+        rclcpp::Serialization<sensor_msgs::msg::Image>().deserialize_message(&sm, &img);
+        encoding = img.encoding;
+        return false;
+      },
+      {}, [&](const TopicPlan& t) { return &t == &topic; });
+  return encoding;
 }
 
 }  // namespace
@@ -63,24 +84,40 @@ ConvertResult convert_bag(const std::filesystem::path& input, const std::filesys
   writer.open(storage, {"cdr", "cdr"});
 
   std::map<std::string, std::size_t> stats_index;
+  std::vector<std::optional<TopicPipeline>> pipelines;  // parallel to result.topics
   for (const auto& t : session.topics()) {
     if (!t.ok()) {
       result.skipped.emplace_back(t.ros1_topic, t.error);
       continue;
     }
+    Stream in{t.ros2_topic, t.ros2_type, ""};
+    std::optional<TopicPipeline> pipeline;
+    if (!options.transforms.empty()) {
+      if (t.ros2_type == "sensor_msgs/msg/Image") in.encoding = first_image_encoding(session, t);
+      pipeline = TopicPipeline::build(options.transforms, in);
+    }
+    const Stream out = pipeline ? pipeline->output() : in;
+
     rosbag2_storage::TopicMetadata meta;
-    meta.name = t.ros2_topic;
-    meta.type = t.ros2_type;
+    meta.name = out.topic;
+    meta.type = out.type;
     meta.serialization_format = "cdr";
     meta.offered_qos_profiles = {qos_for(t)};
     rosbag2_storage::MessageDefinition definition;
-    definition.topic_type = t.ros2_type;
+    definition.topic_type = out.type;
     definition.encoding = "ros2msg";
-    definition.encoded_message_definition = session.ros2_definition(t);
+    definition.encoded_message_definition = pipeline ? session.ros2_definition(out.type) : session.ros2_definition(t);
     writer.create_topic(meta, definition);
 
     stats_index[t.ros1_topic] = result.topics.size();
-    result.topics.push_back({t.ros2_topic, t.ros2_type, t.source, 0, 0, {}, t.plan->notes()});
+    TopicStats stats;
+    stats.topic = out.topic;
+    stats.ros2_type = out.type;
+    stats.transform = pipeline ? pipeline->describe() : "";
+    stats.source = t.source;
+    stats.notes = t.plan->notes();
+    result.topics.push_back(std::move(stats));
+    pipelines.push_back(std::move(pipeline));
   }
 
   const auto bag_start = session.bag().start_time();
@@ -96,13 +133,31 @@ ConvertResult convert_bag(const std::filesystem::path& input, const std::filesys
   session.read(
       start, end,
       [&](const TopicPlan& t, const MessageView& m, std::span<const std::byte> cdr) {
+        const auto index = stats_index.at(t.ros1_topic);
+        auto& stats = result.topics[index];
+        const auto time = static_cast<rcutils_time_point_value_t>(m.time.to_ns());
+        std::span<const std::byte> data = cdr;
+        if (auto& pipeline = pipelines[index]) {
+          try {
+            const auto transformed = pipeline->apply(time, cdr);
+            if (!transformed) {
+              ++stats.dropped;
+              return true;
+            }
+            data = *transformed;
+          } catch (const std::exception& e) {
+            if (stats.failed++ == 0) stats.first_error = e.what();
+            ++result.failed;
+            return true;
+          }
+        }
         auto msg = std::make_shared<rosbag2_storage::SerializedBagMessage>();
-        msg->topic_name = t.ros2_topic;
-        msg->recv_timestamp = static_cast<rcutils_time_point_value_t>(m.time.to_ns());
-        msg->send_timestamp = msg->recv_timestamp;
-        msg->serialized_data = rosbag2_storage::make_serialized_message(cdr.data(), cdr.size());
+        msg->topic_name = stats.topic;
+        msg->recv_timestamp = time;
+        msg->send_timestamp = time;
+        msg->serialized_data = rosbag2_storage::make_serialized_message(data.data(), data.size());
         writer.write(msg);
-        ++result.topics[stats_index.at(t.ros1_topic)].written;
+        ++stats.written;
         ++result.messages;
         if (progress && (++count % 256) == 0) {
           progress(std::clamp(static_cast<double>(m.time.to_ns() - first) / span, 0.0, 1.0));

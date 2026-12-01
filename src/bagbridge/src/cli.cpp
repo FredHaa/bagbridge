@@ -114,6 +114,7 @@ std::vector<Option> convert_options() {
                               {"rename", 'r', "FROM:=TO", "Rename a topic", true},
                               {"start", 0, "SEC", "Start this many seconds into the bag"},
                               {"end", 0, "SEC", "Stop this many seconds into the bag"},
+                              {"transform", 't', "SPEC", "Transform messages (repeatable, see below)", true},
                               {"force", 'f', "", "Overwrite existing output"},
                           });
   return opts;
@@ -145,8 +146,24 @@ bagbridge::ConvertOptions parse_convert(const ArgParser& a) {
   co.start = a.get_double("start");
   co.end = a.get_double("end");
   co.overwrite = a.has("force");
+  for (const auto& t : a.all("transform")) {
+    try {
+      co.transforms.push_back(bagbridge::TransformSpec::parse(t));
+    } catch (const std::invalid_argument& e) {
+      throw UsageError(e.what());
+    }
+  }
   return co;
 }
+
+constexpr std::string_view kTransformHelp =
+    "\n"
+    "Transforms (--transform NAME[=ARG][@TOPIC_REGEX], applied in the order given):\n"
+    "  jpeg[=QUALITY]  8-bit sensor_msgs/Image -> CompressedImage on <topic>/compressed (default 90)\n"
+    "  png[=LEVEL]     lossless; 8-bit -> <topic>/compressed, 16-bit depth -> <topic>/compressedDepth\n"
+    "  voxel=SIZE      PointCloud2: one point per SIZE m voxel, NaNs dropped\n"
+    "  throttle=HZ     any topic: at most HZ messages per second of bag time\n"
+    "Example: -t jpeg -t png -t voxel=0.02 -t 'throttle=5@/camera/.*'  (colour as JPEG, depth as PNG)\n";
 
 const char* source_label(bagbridge::TypeSource s) {
   return s == bagbridge::TypeSource::Installed ? "installed" : "derived from bag";
@@ -215,6 +232,9 @@ void print_result(const bagbridge::ConvertResult& r) {
   for (const auto& t : r.topics) {
     println("  {:<44} {:>7} msgs  {}{}", t.topic, t.written, t.ros2_type,
             t.source == bagbridge::TypeSource::Derived ? "  (derived)" : "");
+    if (!t.transform.empty()) {
+      println("      {}{}", t.transform, t.dropped > 0 ? std::format(", {} message(s) dropped", t.dropped) : "");
+    }
     if (t.failed > 0) println("      {} message(s) failed, first error: {}", t.failed, t.first_error);
   }
   for (const auto& [topic, why] : r.skipped) println("  skipped {}: {}", topic, why);
@@ -222,7 +242,8 @@ void print_result(const bagbridge::ConvertResult& r) {
 
 int cmd_convert(std::span<char*> args) {
   ArgParser a("bagbridge convert <bag> [-o OUT] [options]",
-              "Convert a ROS1 bag to a rosbag2. OUT defaults to the bag's name without the .bag extension.",
+              std::string("Convert a ROS1 bag to a rosbag2. OUT defaults to the bag's name without the .bag extension.\n") +
+                  std::string(kTransformHelp),
               [] {
                 auto o = convert_options();
                 o.insert(o.begin(), {"output", 'o', "OUT", "Output rosbag2 directory"});
@@ -249,8 +270,9 @@ int cmd_batch(std::span<char*> args) {
                              {"jobs", 'j', "N", "Parallel conversions (default: hardware threads / 2)"},
                              {"dry-run", 'n', "", "Only list what would be converted"}});
   ArgParser a("bagbridge batch <dir|bag>... -o DIR [options]",
-              "Convert many bags in parallel, mirroring the input directory layout under DIR. Bags whose\n"
-              "output is newer than the input are skipped unless --force is given.",
+              std::string("Convert many bags in parallel, mirroring the input directory layout under DIR. Bags whose\n"
+                          "output is newer than the input are skipped unless --force is given.\n") +
+                  std::string(kTransformHelp),
               opts);
   a.parse(args);
   if (a.help_requested()) return std::cout << a.help(), 0;

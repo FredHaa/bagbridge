@@ -111,6 +111,10 @@ std::string BagSession::ros2_definition(const TopicPlan& topic) const {
   return encode_ros2msg_bundle(ros2_, topic.ros2_type);
 }
 
+std::string BagSession::ros2_definition(std::string_view ros2_type) const {
+  return encode_ros2msg_bundle(ros2_, ros2_type);
+}
+
 void BagSession::read(std::optional<Time> start, std::optional<Time> end, const Callback& callback,
                       const ErrorCallback& on_error, const TopicSelector& select) const {
   ReadOptions opts;

@@ -8,6 +8,7 @@
 #include <vector>
 
 #include "bagbridge/bag_session.hpp"
+#include "bagbridge/transforms.hpp"
 
 namespace bagbridge {
 
@@ -18,11 +19,15 @@ struct ConvertOptions {
   std::optional<double> start;      ///< Seconds from the start of the bag.
   std::optional<double> end;        ///< Seconds from the start of the bag.
   bool overwrite = false;
+  /// Applied per topic in this order, see TransformSpec (e.g. compress images, thin out clouds).
+  std::vector<TransformSpec> transforms;
 };
 
 struct TopicStats {
-  std::string topic;
-  std::string ros2_type;
+  std::string topic;      ///< As written (a transform may have renamed it).
+  std::string ros2_type;  ///< As written.
+  std::string transform;  ///< Description of the transforms applied, empty if none.
+  std::uint64_t dropped = 0;  ///< Messages a transform dropped (e.g. throttle).
   TypeSource source = TypeSource::Installed;
   std::uint64_t written = 0;
   std::uint64_t failed = 0;

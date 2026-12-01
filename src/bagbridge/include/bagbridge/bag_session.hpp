@@ -81,6 +81,8 @@ public:
 
   /// The topic's ROS2 type and its dependencies in the "ros2msg" encoding (MCAP schemas).
   [[nodiscard]] std::string ros2_definition(const TopicPlan& topic) const;
+  /// Same for any installed ROS2 type ("pkg/msg/Type").
+  [[nodiscard]] std::string ros2_definition(std::string_view ros2_type) const;
 
   /// Reads convertible topics in timestamp order and hands each message over as CDR. Messages
   /// that fail to translate go to `on_error` and are skipped. Return false to stop. Topics
