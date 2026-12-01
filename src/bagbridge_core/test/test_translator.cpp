@@ -8,7 +8,7 @@
 #include "bagbridge/core/byte_io.hpp"
 #include "bagbridge/core/error.hpp"
 #include "bagbridge/core/translator.hpp"
-#include "test_helpers.hpp"
+#include "bagbridge/core/testing.hpp"
 
 namespace bagbridge {
 namespace {

@@ -87,8 +87,10 @@ MsgSpec derive_ros2_spec(const MsgSpec& ros1, const TypeMapping& mapping) {
 MsgSpec merge_versions(std::span<const MsgSpec> versions, std::vector<std::string>* notes) {
   if (versions.empty()) throw std::invalid_argument("merge_versions: no versions given");
   MsgSpec merged = versions.front();
-  const auto note = [&](std::string s) {
-    if (notes != nullptr) notes->push_back(merged.full_name() + ": " + std::move(s));
+  const auto note = [&](const std::string& s) {
+    if (notes == nullptr) return;
+    auto line = merged.full_name() + ": " + s;
+    if (std::ranges::find(*notes, line) == notes->end()) notes->push_back(std::move(line));
   };
 
   for (const auto& version : versions.subspan(1)) {

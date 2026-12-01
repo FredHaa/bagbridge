@@ -5,7 +5,7 @@
 
 #include "bagbridge/core/bag_reader.hpp"
 #include "bagbridge/core/error.hpp"
-#include "test_helpers.hpp"
+#include "bagbridge/core/testing.hpp"
 
 namespace bagbridge {
 namespace {

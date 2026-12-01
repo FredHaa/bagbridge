@@ -39,7 +39,10 @@ target_compile_features(bagbridge_core PUBLIC cxx_std_20)
 # Compression libraries are implementation details of the shared library, so they stay private.
 target_link_libraries(bagbridge_core PRIVATE BZip2::BZip2 PkgConfig::LZ4 $<BUILD_INTERFACE:bagbridge_core_options>)
 
+# bagbridge/core/testing.hpp (a ROS1 bag writer for tests) is installed too; code that includes
+# it must link bz2 and lz4 itself.
 install(DIRECTORY include/ DESTINATION include/${PROJECT_NAME})
+install(DIRECTORY test/data/ DESTINATION share/${PROJECT_NAME}/test_data)
 install(TARGETS bagbridge_core EXPORT export_${PROJECT_NAME}
   LIBRARY DESTINATION lib ARCHIVE DESTINATION lib RUNTIME DESTINATION bin)
 ament_export_targets(export_${PROJECT_NAME} HAS_LIBRARY_TARGET)
@@ -51,7 +54,6 @@ if(BUILD_TESTING)
     test/test_type_mapping.cpp
     test/test_translator.cpp
     test/test_bag_reader.cpp)
-  target_include_directories(test_bagbridge_core PRIVATE test)
   target_link_libraries(test_bagbridge_core bagbridge_core BZip2::BZip2 PkgConfig::LZ4 bagbridge_core_options)
   target_compile_definitions(test_bagbridge_core PRIVATE
     BAGBRIDGE_TEST_DATA_DIR="${CMAKE_CURRENT_SOURCE_DIR}/test/data")
